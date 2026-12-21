@@ -447,6 +447,7 @@ function renderToday(){
   if(dups.length) h+='<div class="alert"><b>Możliwe duplikaty</b> (np. ta sama krowa dodana na dwóch urządzeniach):<br>'+dups.slice(0,5).map(esc).join("<br>")+'<br>Otwórz jedną z nich i usuń ją przyciskiem „Usuń z ewidencji”.</div>';
   if(urgent.length) h+='<div class="card" style="border-left:5px solid var(--red)"><div class="ct red">🐮 Termin wycielenia – dziś, jutro lub po terminie</div>'+urgent.map(function(r){ var n=diff(t,r.expCalv); return rowHtml(r,'<b>'+(n<0?dni(n)+' po':(n===0?'dziś':'jutro'))+'</b>'+fds(r.expCalv), r.status==="Jałówka"?"jałówka – pierwsze wycielenie":(r.calvings+1)+". wycielenie"); }).join("")+'</div>';
   h='<div class="bigacts"><button class="hot" data-big="heat"><span class="i">💗</span>Widzę ruję</button><button class="hot" data-big="insem"><span class="i">💉</span>Pokryłem</button><button data-big="preg"><span class="i">🔎</span>Badanie</button><button data-big="calving"><span class="i">🐮</span>Wycielenie</button></div>'+h;
+  h+=thiCard(); loadTHI();
   if(insS.length) h+='<div class="card" style="border-left:5px solid var(--red)"><div class="ct red">💉 Do inseminacji – ruja zauważona</div>'+srt(insS).join("")+'<div style="font-size:12px;color:var(--mut);margin-top:6px">Zasada rano–wieczór: ruja rano → inseminacja wieczorem, ruja wieczorem → następnego dnia rano. Przy nasieniu seksowanym lepiej trzymać się tej pory dokładnie.</div></div>';
   h+='<div class="stats">'+
     '<div class="st"><b>'+cnt.dojna+'</b><span>dojne</span></div><div class="st"><b>'+cnt.zas+'</b><span>zasuszone</span></div>'+
@@ -454,7 +455,7 @@ function renderToday(){
     (lastDay?'<div class="st"><b>'+Math.round(all.reduce(function(s3,r){ return s3+(r.lastMilk&&r.lastMilk.date===lastDay?r.lastMilk.kg:0); },0))+'<small style="font-size:14px;color:var(--mut)"> kg</small></b><span>mleko '+fds(lastDay)+'</span></div>':'')+'<div class="st"><b>'+cnt.byk+'</b><span>byki / opas</span></div><div class="st"><b>'+cnt.a2d+'<small style="font-size:14px;color:var(--mut)"> / '+cnt.a2+'</small></b><span>A2A2: dojne / całe stado</span></div></div>';
   if(!all.length) h+='<div class="card"><div class="ct">Zacznij tutaj</div><p style="font-size:15px;line-height:1.5">Stado jest puste. Dodaj zwierzęta przyciskiem <b>+</b> na dole albo zaimportuj listę z pliku CSV (np. wykaz z IRZplus) w zakładce <b>Więcej</b>.</p></div>';
   h+='<div class="cols"><div>';
-  h+=sectionC("heat","💗 Spodziewane ruje (±3 dni)","red",srt(heatS));
+  if(heatS.length) h+=sectionC("heat","💗 Spodziewane ruje (±3 dni)","red",srt(heatS));
   h+=section("🐮 Spodziewane wycielenia (3 tyg.)","grn",srt(calvS));
   h+=section("⏸ Do zasuszenia (10 dni)","pur",srt(dryS));
   h+=sectionC("chk","🔎 Do badania cielności","blue",srt(checkS));
@@ -726,6 +727,29 @@ function openAnimalForm(a){
     undoToast("Usunięto "+label(a), function(){ a.deleted=false; put("a",a); for(var k in db.e){ var e=db.e[k]; if(e.aid===a.id && e.byAnimal){ e.deleted=false; e.byAnimal=false; put("e",e); } } render(); }); } };
 }
 
+var TPL={
+  heat:["stoi na skok","skacze na inne","śluz rujowy","niespokojna","ryczy","spadek mleka","obroża / aktywność"],
+  preg:["USG","badanie ręczne","test z mleka (PFHBiPM)","weterynarz"],
+  calving:["łatwe, samodzielne","z pomocą","trudne – weterynarz","cesarskie cięcie","łożysko odeszło","zatrzymanie łożyska"],
+  note:["nie je","kuleje","spadek mleka","biegunka","kaszle","do obserwacji","do sprzedaży","do brakowania"],
+  dry:["z antybiotykiem zasuszeniowym","z uszczelniaczem strzyków","bez leków"],
+  abort:["wczesne","późne","weterynarz powiadomiony"],
+  treat:[["Zapalenie wymienia (mastitis)","dowymieniowo"],["Zatrzymanie łożyska","dodomacicznie"],["Zapalenie macicy","dodomacicznie"],["Ketoza","doustnie"],["Gorączka mleczna (zaleganie)","dożylnie"],["Biegunka","doustnie"],["Kulawizna / racice","zewnętrznie"],["Zapalenie płuc","domięśniowo"],["Gorączka","domięśniowo"],["Torbiele jajnika","domięśniowo"]],
+  vacc:[["BVD (biegunka wirusowa)","domięśniowo"],["IBR (otręt)","domięśniowo"],["Biegunka cieląt (krowy przed porodem)","domięśniowo"],["Choroby oddechowe cieląt","podskórnie"],["Odrobaczanie","doustnie"],["Witaminy / selen","domięśniowo"],["Przycinanie / znakowanie",""]]
+};
+function tplHtml(type){ var L=TPL[type]; if(!L) return "";
+  return '<label class="f">Szybki wybór</label><div class="chips">'+L.map(function(x,i){ var n=x instanceof Array?x[0]:x; return '<button type="button" class="chip" data-tpl="'+i+'">'+esc(n)+'</button>'; }).join("")+'</div>'; }
+function bindTpl(type){
+  var b=document.querySelectorAll("[data-tpl]"); for(var i=0;i<b.length;i++) b[i].onclick=function(){
+    var x=TPL[type][+this.getAttribute("data-tpl")];
+    if(x instanceof Array){ $("eDiag").value=x[0]; if(x[1]) $("eRoute").value=x[1];
+      var last=null, d=x[0].toLowerCase(); for(var k in db.e){ var e=db.e[k]; if(!e.deleted && e.diag && e.diag.toLowerCase()===d && (!last||e.date>last.date)) last=e; }
+      if(last){ if(!$("eDrug").value) $("eDrug").value=last.drug||""; if(!$("eDose").value) $("eDose").value=last.dose||""; if(!$("eMilk").value) $("eMilk").value=last.milkDays||""; if(!$("eMeat").value) $("eMeat").value=last.meatDays||""; if(last.route) $("eRoute").value=last.route; toast("Uzupełniono z ostatniego leczenia: "+(last.drug||x[0])+" – sprawdź dawkę i karencję"); }
+      else toast("Wpisz lek i karencję – przy następnym razie podpowiem je sam");
+      this.className="chip on"; return; }
+    if(type==="calving"){ if(/trudne|cesar|pomoc/.test(x)) $("eHard").checked=true; }
+    var t=$("eText"), cur=t.value.trim(); if(cur.indexOf(x)<0) t.value=cur?cur+", "+x:x; this.className="chip on"; };
+}
 function openEventForm(list, type, ev){
   if(!(list instanceof Array)) list=[list];
   var a=list[0], multi=list.length>1, r=info(a), e=ev||{type:type,date:today()}, T=ET[type];
@@ -795,10 +819,12 @@ function openEventForm(list, type, ev){
   if(type==="test") h+='<div class="two"><div><label class="f">Mleko (kg)</label><input type="number" id="eKg" step="0.1" inputmode="decimal" value="'+esc(e.kg==null?"":e.kg)+'"></div><div><label class="f">LKS (tys./ml)</label><input type="number" id="eScc" inputmode="numeric" value="'+esc(e.scc==null?"":e.scc)+'"></div></div>'+
     '<div class="two"><div><label class="f">Tłuszcz %</label><input type="number" id="eFat" step="0.01" inputmode="decimal" value="'+esc(e.fat||"")+'"></div><div><label class="f">Białko %</label><input type="number" id="eProt" step="0.01" inputmode="decimal" value="'+esc(e.prot||"")+'"></div></div>'+
     '<label class="f">Mocznik (mg/l)</label><input type="number" id="eUrea" inputmode="numeric" value="'+esc(e.urea||"")+'">';
+  if(type==="treat"||type==="vacc") h=h.replace('<label class="f">'+(type==="treat"?"Choroba / powód":"Zabieg")+'</label>', tplHtml(type)+'<label class="f">'+(type==="treat"?"Choroba / powód":"Zabieg")+'</label>');
+  else h+=tplHtml(type);
   h+='<label class="f">Uwagi</label><input type="text" id="eText" value="'+esc(e.text||"")+'">';
   if(ev) h+='<button class="btn red wide" id="eDel" style="margin-top:14px">🗑 Usuń ten wpis</button>';
   h+='<button class="btn wide big" id="eSave">Zapisz'+(multi?' ('+list.length+' szt.)':'')+'</button>';
-  openModal(h); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex"); if($("eSem")) bindSeg("eSem"); if($("eTod")) bindSeg("eTod"); if($("eCSex2")) bindSeg("eCSex2");
+  openModal(h); bindTpl(type); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex"); if($("eSem")) bindSeg("eSem"); if($("eTod")) bindSeg("eTod"); if($("eCSex2")) bindSeg("eCSex2");
   if($("eTwin")) $("eTwin").onchange=function(){ $("twinBox").style.display=this.checked?"block":"none"; };
   if($("eDel")) $("eDel").onclick=function(){ ev.deleted=true; put("e",ev); closeModal(); render(); undoToast("Usunięto: "+ET[type].n+" "+fd(ev.date), function(){ ev.deleted=false; put("e",ev); render(); }); };
   var pregNeg={};
@@ -1013,15 +1039,16 @@ function computeAlerts(){
     if(r.hoofCare) add(r.hoofCheck,"hoof","Kontrola racic",r);
     r.irzTodo.forEach(function(e){ add(addD(e.date,5),"irz","Zgłoś urodzenie do IRZplus (termin 7 dni)",r); });
   });
-  var IC={karencja:"💊",irz:"📋",cycle:"📅",milkq:"🧪",insem:"💉"}, nm=function(a){ return a.nr?"nr "+nrTxt(a):(a.name||shortEar(a.ear)); };
+  var td=thiData(); if(td && N.heatst!==false) td.days.forEach(function(x){ if(x.thi>=72) { var k=x.date+"|"+N.hour+"|heatst"; out[k]={date:x.date,hour:N.hour,kind:"heatst",txt:"Upał (THI "+x.thi+") – wentylatory, woda, cień",cows:[]}; } });
+  var IC={heatst:"🌡",karencja:"💊",irz:"📋",cycle:"📅",milkq:"🧪",insem:"💉"}, nm=function(a){ return a.nr?"nr "+nrTxt(a):(a.name||shortEar(a.ear)); };
   var items=[]; for(var k in out){ var o=out[k], p=o.date.split("-"), at=new Date(+p[0],+p[1]-1,+p[2],o.hour,0,0).getTime();
     if(at<Date.now()) continue;
     items.push({at:at, kind:o.kind, date:o.date, hour:o.hour, icon:IC[o.kind]||ET[o.kind].i, txt:o.txt, cows:o.cows}); }
   var list=[];
   if(N.digest){ var byT={};
     items.forEach(function(it){ if(it.hour===N.hour && it.kind!=="insem") (byT[it.at]=byT[it.at]||[]).push(it); else list.push({at:it.at, date:it.date, title:it.icon+" "+it.txt, text:it.cows.map(nm).join(", "), cow:it.cows.length===1?it.cows[0].id:""}); });
-    for(var at in byT){ var L=byT[at], n=L.reduce(function(s2,x){ return s2+x.cows.length; },0);
-      list.push({at:+at, date:L[0].date, title:"🐄 Stado – "+(L[0].date===t?"dziś":fd(L[0].date))+": "+n+(n===1?" sprawa":(n<5?" sprawy":" spraw")), text:L.map(function(x){ return x.icon+" "+x.txt+": "+x.cows.map(nm).join(", "); }).join("\n"), cow:(L.length===1&&L[0].cows.length===1)?L[0].cows[0].id:""}); }
+    for(var at in byT){ var L=byT[at], n=L.reduce(function(s2,x){ return s2+Math.max(1,x.cows.length); },0);
+      list.push({at:+at, date:L[0].date, title:"🐄 Stado – "+(L[0].date===t?"dziś":fd(L[0].date))+": "+n+(n===1?" sprawa":(n<5?" sprawy":" spraw")), text:L.map(function(x){ return x.icon+" "+x.txt+(x.cows.length?": "+x.cows.map(nm).join(", "):""); }).join("\n"), cow:(L.length===1&&L[0].cows.length===1)?L[0].cows[0].id:""}); }
   } else items.forEach(function(it){ list.push({at:it.at, date:it.date, title:it.icon+" "+it.txt, text:it.cows.map(nm).join(", "), cow:it.cows.length===1?it.cows[0].id:""}); });
   list.sort(function(a,b){return a.at-b.at;});
   return list.slice(0,60);
@@ -1031,6 +1058,22 @@ function scheduleAlerts(){ clearTimeout(alertT); alertT=setTimeout(function(){
   if(!(APP && Android.scheduleAlerts)) return;
   var N=alertCfg(); try{ Android.scheduleAlerts(N.on?JSON.stringify(computeAlerts()):"[]"); }catch(e){} }, 2000); }
 window.openCow=function(id){ if(db.a[id]){ closeModal(); stack=["today"]; view="cow:"+id; render(); } };
+
+/* ---------- STRES CIEPLNY (THI) ---------- */
+function thiData(){ try{ var d=JSON.parse(localStorage.getItem("stado_thi")||"null"); return d && d.day===today() ? d : null; }catch(e){ return null; } }
+function loadTHI(force){
+  var C=db.cfg; if(!C.lat || (!force && thiData())) return;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+C.lat+"&longitude="+C.lon+"&hourly=temperature_2m,relative_humidity_2m&forecast_days=4&timezone=auto").then(function(r){ return r.json(); }).then(function(j){
+    var H=j.hourly, days={}; for(var i=0;i<H.time.length;i++){ var T=H.temperature_2m[i], RH=H.relative_humidity_2m[i], thi=0.8*T+RH/100*(T-14.4)+46.4, d=H.time[i].slice(0,10);
+      if(!days[d]||thi>days[d].thi) days[d]={date:d,thi:Math.round(thi),t:Math.round(T)}; }
+    var L=Object.keys(days).sort().map(function(k){ return days[k]; });
+    try{ localStorage.setItem("stado_thi",JSON.stringify({day:today(),days:L})); }catch(e){}
+    if(view==="today") renderToday(); scheduleAlerts(); }).catch(function(){});
+}
+function thiLevel(v){ return v>=80?["silny stres cieplny","red"]:(v>=72?["umiarkowany stres cieplny","red"]:(v>=68?["początek stresu cieplnego",""]:null)); }
+function thiCard(){ var d=thiData(); if(!d) return ""; var hot=d.days.filter(function(x){ return thiLevel(x.thi); }); if(!hot.length) return "";
+  var mx=hot.reduce(function(a,b){ return b.thi>a.thi?b:a; });
+  return '<div class="alert'+(mx.thi>=72?' red':'')+'">🌡 <b>Upał: '+thiLevel(mx.thi)[0]+' (THI '+mx.thi+', do '+mx.t+'°C) – '+hot.map(function(x){ return fds(x.date); }).join(", ")+'.</b> Krowy jedzą mniej, spada mleko i zacielenia. Włącz wentylatory i zraszacze, zapewnij dużo wody i cień, zadawaj paszę rano i wieczorem, ruje sprawdzaj częściej (słabiej widoczne).</div>'; }
 
 /* ---------- PORZĄDKI PO IMPORCIE ---------- */
 function openCleanup(){
@@ -1111,6 +1154,7 @@ function renderSettings(){
     '<div style="font-size:13px;color:var(--mut);margin-top:8px" id="sInfo">Niewysłanych zmian: '+pend+(lastSyncAt?" · ostatnia synchronizacja "+lastSyncAt:"")+'</div></div>';
   h+='<div class="card"><div class="ct">Gospodarstwo i parametry</div>'+
     '<label class="f">Nazwa (nagłówek)</label><input type="text" id="sFarm" value="'+esc(C.farm)+'">'+
+    '<label class="f">Miejscowość gospodarstwa (ostrzeżenia o upale)</label><div class="two"><input type="text" id="sPlace" placeholder="np. Łomża" value="'+esc(C.place||"")+'"><button class="btn sec" id="sPlaceOk" style="margin-top:0">Ustaw</button></div><div style="font-size:12px;color:var(--mut);margin-top:4px" id="sPlaceInfo">'+(C.lat?"Ustawiono: "+esc(C.place)+" ("+(+C.lat).toFixed(2)+", "+(+C.lon).toFixed(2)+")":"Latem aplikacja ostrzeże przed stresem cieplnym krów (wskaźnik THI).")+'</div>'+
     '<div class="two"><div><label class="f">Długość ciąży (dni)</label><input type="number" id="sGest" value="'+C.gest+'"></div><div><label class="f">Zasuszenie przed wyc. (dni)</label><input type="number" id="sDry" value="'+C.dry+'"></div></div>'+
     '<div class="two"><div><label class="f">Okres spoczynku (dni)</label><input type="number" id="sVwp" value="'+C.vwp+'"></div><div><label class="f">Cykl rujowy (dni)</label><input type="number" id="sCycle" value="'+C.cycle+'"></div></div>'+
     '<div class="two"><div><label class="f">Badanie cielności od (dni)</label><input type="number" id="sCheck" value="'+C.checkFrom+'"></div><div><label class="f">Krycie jałówek od (mies.)</label><input type="number" id="sHeif" value="'+C.heiferMonths+'"></div></div>'+
@@ -1134,6 +1178,9 @@ function renderSettings(){
   h+='<div class="card" style="font-size:13px;color:var(--mut);line-height:1.5">Stado v3 · zwierząt w ewidencji: '+animals(false).length+' · zdarzeń: '+Object.keys(db.e).length+
     '<br>Terminy (ruje, zasuszenie, wycielenia) są szacunkowe i liczone z Twoich wpisów. Karencje zawsze sprawdzaj z ulotką leku i lekarzem weterynarii.</div>';
   $("view").innerHTML=h;
+  $("sPlaceOk").onclick=function(){ var q=$("sPlace").value.trim(); if(!q) return; $("sPlaceInfo").textContent="Szukam…";
+    fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=pl&name="+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(j){ var g=j.results&&j.results[0]; if(!g){ $("sPlaceInfo").textContent="Nie znalazłem tej miejscowości"; return; }
+      C.place=g.name+(g.admin1?", "+g.admin1:""); C.lat=g.latitude; C.lon=g.longitude; persist(); try{ localStorage.removeItem("stado_thi"); }catch(e){} $("sPlaceInfo").textContent="Ustawiono: "+C.place; loadTHI(true); }).catch(function(){ $("sPlaceInfo").textContent="Brak internetu – spróbuj później"; }); };
   $("sSave").onclick=function(){ C.farm=$("sFarm").value.trim(); C.gest=+$("sGest").value||283; C.dry=+$("sDry").value||60; C.vwp=+$("sVwp").value||50; C.cycle=+$("sCycle").value||21;
     C.checkFrom=+$("sCheck").value||35; C.heiferMonths=+$("sHeif").value||15; persist(); toast("Zapisano ustawienia"); };
   $("sSrv").onchange=function(){ C.server=this.value.trim().replace(/^https?:\/\//,"").replace(/\/$/,""); persist(); };
@@ -1299,7 +1346,7 @@ $("sync").onclick=function(){ sync(true); };
 
 /* =================== POMOCNICZE =================== */
 function undoToast(m, fn){ var t=$("toast"); t.innerHTML=esc(m)+' <button id="undoBtn" style="margin-left:10px;background:#fff;color:#2b2a24;border:none;border-radius:8px;padding:6px 12px;font-weight:700">Cofnij</button>'; t.style.display="block";
-  $("undoBtn").onclick=function(){ t.style.display="none"; fn(); toast("Cofnięto"); }; clearTimeout(toastT); toastT=setTimeout(function(){ t.style.display="none"; },7000); }
+  $("undoBtn").onclick=function(){ t.style.display="none"; fn(); toast("Cofnięto"); }; clearTimeout(toastT); toastT=setTimeout(function(){ t.style.display="none"; },5000); }
 var toastT=null;
 function toast(m){ var t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(toastT); toastT=setTimeout(function(){ t.style.display="none"; },2800); }
 
