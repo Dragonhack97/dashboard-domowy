@@ -40,7 +40,8 @@ nav .plus .i{background:var(--acc);color:#fff;width:46px;height:46px;border-radi
 .row{display:flex;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .row:last-child{border-bottom:none}
 .racts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
-.racts button{border:none;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;background:var(--card2);color:var(--txt);min-height:40px}
+.racts button{border:none;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;background:var(--card2);color:var(--txt);min-height:48px;min-width:96px}
+.racts{margin-top:9px} .chips .chip{min-height:44px} .dchips button{min-height:46px}
 .racts button.g{background:#dcebd2;color:#24502c} .racts button.r{background:#f6dcd6;color:#9b2d1f} .racts button.b{background:#dbe6f2;color:#22466e}
 .bigacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .bigacts button{border:none;border-radius:16px;padding:16px 10px;font-size:17px;font-weight:800;background:var(--card);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08);min-height:64px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -396,15 +397,22 @@ function quickAct(k, a){
   if(!a) return;
   if(k==="ins"){ openEventForm(a,"insem"); return; }
   if(k==="calv"){ openEventForm(a,"calving"); return; }
+  if(k==="heat" && !arguments[2]){ openModal('<h3>💗 Ruja – '+esc(label(a))+'</h3><div style="color:var(--mut);font-size:14px;margin-bottom:10px">Kiedy zauważyłeś ruję?</div><div class="bigacts"><button class="hot" id="hAm"><span class="i">☀</span>Dziś rano</button><button class="hot" id="hPm"><span class="i">🌙</span>Dziś po południu / wieczorem</button></div><div style="font-size:13px;color:var(--mut)">Rano → inseminacja wieczorem. Wieczorem → jutro rano. Przypomnę powiadomieniem.</div>');
+    $("hAm").onclick=function(){ closeModal(); quickAct("heat",a,"am"); }; $("hPm").onclick=function(){ closeModal(); quickAct("heat",a,"pm"); }; return; }
   var e={id:uid(), aid:a.id, date:today(), text:""};
-  if(k==="heat"){ e.type="heat"; e.tod=new Date().getHours()<12?"am":"pm"; }
+  if(k==="heat"){ e.type="heat"; e.tod=arguments[2]||"am"; }
   if(k==="pp"||k==="pn"){ e.type="preg"; e.result=k==="pp"?"+":"-"; }
   if(k==="dry") e.type="dry";
-  put("e",e); touch(a.id); render();
+  put("e",e); touch(a.id); render(); if(k==="heat") window.scrollTo(0,0);
   var msg={heat:"Ruja zapisana – "+(e.tod==="am"?"inseminuj wieczorem":"inseminuj jutro rano"),pp:"Zapisano: cielna",pn:"Zapisano: pusta – wraca do krycia",dry:"Zapisano: zasuszona"}[k];
   undoToast((a.nr?"nr "+nrTxt(a)+": ":"")+msg, function(){ e.deleted=true; put("e",e); render(); });
 }
 function bindRows(root){ var l=(root||document).querySelectorAll("[data-cow]"); for(var i=0;i<l.length;i++) l[i].onclick=function(){ nav("cow:"+this.getAttribute("data-cow")); }; }
+var expanded={};
+function sectionC(key, title, cls, items, empty){
+  if(items.length<=6 || expanded[key]) return section(title, cls, items, empty);
+  return section(title, cls, items.slice(0,5).concat(['<button class="btn sec wide" data-more="'+key+'" style="margin-top:8px">Pokaż wszystkie ('+items.length+')</button>']), empty).replace('<span class="n">'+(items.length-items.length+6)+'</span>','<span class="n">'+items.length+'</span>');
+}
 function section(title, cls, items, empty){
   return '<div class="card"><div class="ct '+(cls||"")+'">'+title+(items.length?'<span class="n">'+items.length+'</span>':'')+'</div>'+(items.length?items.join(""):'<div class="empty">'+(empty||"Brak")+'</div>')+'</div>';
 }
@@ -422,11 +430,11 @@ function renderToday(){
     if(r.wMeat) meatW.push([r.wMeat.until, rowHtml(r,'<b>od '+fds(r.wMeat.ok)+'</b>', esc(r.wMeat.drug||""))]);
     if(r.milkDrop) dropS.push([String(100-r.milkDrop), rowHtml(r,'<b style="color:var(--red)">−'+r.milkDrop+'%</b>'+r.lastMilk.kg+' kg', "średnio "+r.milkAvg.toFixed(1)+" kg · "+fd(r.lastMilk.date))]);
     if(r.lastMilk){ if(!lastDay||r.lastMilk.date>lastDay) lastDay=r.lastMilk.date; }
-    if(r.dryDue && diff(t,r.dryDue)<=10) dryS.push([r.dryDue, rowAct(r,'<b>'+fds(r.dryDue)+'</b>'+due(r.dryDue),"wycielenie "+fd(r.expCalv),["dry"])]);
+    if(r.dryDue && diff(t,r.dryDue)<=10) dryS.push([r.dryDue, rowAct(r,'<b>'+fds(r.dryDue)+'</b>'+due(r.dryDue),"wycielenie "+fd(r.expCalv)+(r.preg!=="cielna"?' · <span style="color:var(--warn)">najpierw potwierdź cielność</span>':''),r.preg==="cielna"?["dry"]:["pp","pn"])]);
     if(r.expCalv && r.preg!=="niecielna" && diff(t,r.expCalv)<=21 && diff(t,r.expCalv)>=-20) calvS.push([r.expCalv, rowAct(r,'<b>'+fds(r.expCalv)+'</b>'+rel(r.expCalv), (r.status==="Jałówka"?"jałówka · ":"")+(r.lastInsBull?"buhaj: "+esc(r.lastInsBull):"")+(r.semen&&r.semen!=="konw"?" · "+SEMEN[r.semen].s:""),diff(t,r.expCalv)<=3?["calv"]:[])]);
     if(r.nextHeat && Math.abs(diff(t,r.nextHeat))<=3) heatS.push([r.nextHeat, rowAct(r,'<b>'+fds(r.nextHeat)+'</b>'+rel(r.nextHeat), r.status+(r.insCount?" · "+r.insCount+". insem.":""),["heat","ins"])]);
     if(r.checkDue) checkS.push([r.lastIns, rowAct(r,'<b>'+diff(r.lastIns,t)+' dni</b>po insem.', "inseminacja "+fd(r.lastIns)+(diff(r.lastIns,t)>60?' · <span style="color:var(--red)">dawno niezbadana</span>':''),["pp","pn"])]);
-    if(r.ready) readyS.push([r.a.ear||"", rowAct(r, r.dim!==undefined?'<b>'+r.dim+' dni</b>po wycieleniu':'<b>'+ageTxt(r.a.born)+'</b>', r.ready,["heat","ins"])]);
+    if(r.ready) readyS.push([String(100000-(r.dim!==undefined?r.dim:0)), rowAct(r, r.dim!==undefined?'<b'+(r.dim>100?' style="color:var(--red)"':'')+'>'+r.dim+' dni</b>po wycieleniu':'<b>'+ageTxt(r.a.born)+'</b>', r.ready+(r.dim>100?' · <span style="color:var(--red)">długo pusta</span>':''),["heat","ins"])]);
     if(r.insemDue) insS.push([r.insemDue.date+pad(r.insemDue.hour), rowAct(r,'<b style="color:var(--red)">'+esc(r.insemDue.txt)+'</b>','ruja '+fd(r.insemDue.heat.date)+(r.insemDue.heat.tod==="pm"?" wieczorem":" rano"),["ins"])]);
     r.irzTodo.forEach(function(e){ var dl=addD(e.date,7); irzS.push([dl, '<div class="row" data-cow="'+r.a.id+'">'+nrBadge(r.a)+'<div class="main"><b>'+esc(r.a.name||"nr "+nrTxt(r.a))+'</b><small>wycielenie '+fd(e.date)+' · termin '+fds(dl)+' – '+due(dl)+'</small></div><button class="btn" data-irz="'+e.id+'" style="padding:9px 12px">✓ zgłoszone</button></div>']); });
   });
@@ -446,12 +454,14 @@ function renderToday(){
     (lastDay?'<div class="st"><b>'+Math.round(all.reduce(function(s3,r){ return s3+(r.lastMilk&&r.lastMilk.date===lastDay?r.lastMilk.kg:0); },0))+'<small style="font-size:14px;color:var(--mut)"> kg</small></b><span>mleko '+fds(lastDay)+'</span></div>':'')+'<div class="st"><b>'+cnt.byk+'</b><span>byki / opas</span></div><div class="st"><b>'+cnt.a2d+'<small style="font-size:14px;color:var(--mut)"> / '+cnt.a2+'</small></b><span>A2A2: dojne / całe stado</span></div></div>';
   if(!all.length) h+='<div class="card"><div class="ct">Zacznij tutaj</div><p style="font-size:15px;line-height:1.5">Stado jest puste. Dodaj zwierzęta przyciskiem <b>+</b> na dole albo zaimportuj listę z pliku CSV (np. wykaz z IRZplus) w zakładce <b>Więcej</b>.</p></div>';
   h+='<div class="cols"><div>';
-  h+=section("🥛 Karencja – mleko nie do odbioru","red",srt(milkW),"Żadna krowa nie ma karencji na mleko");
-  if(dropS.length) h+=section("📉 Spadek mleka (ponad 20% poniżej średniej)","red",srt(dropS));
-  h+=section("⏸ Do zasuszenia (10 dni)","pur",srt(dryS));
+  h+=sectionC("heat","💗 Spodziewane ruje (±3 dni)","red",srt(heatS));
   h+=section("🐮 Spodziewane wycielenia (3 tyg.)","grn",srt(calvS));
-  h+=section("📋 Zgłoszenie urodzenia do IRZplus","warn",srt(irzS),"Wszystko zgłoszone");
+  h+=section("⏸ Do zasuszenia (10 dni)","pur",srt(dryS));
+  h+=sectionC("chk","🔎 Do badania cielności","blue",srt(checkS));
   h+='</div><div>';
+  h+=sectionC("rdy","✅ Gotowe do krycia","grn",srt(readyS));
+  if(milkW.length) h+=section("🥛 Karencja – mleko nie do odbioru","red",srt(milkW),"Żadna krowa nie ma karencji na mleko");
+  if(dropS.length) h+=section("📉 Spadek mleka (ponad 20% poniżej średniej)","red",srt(dropS));
   var hoofS=[], lastHoofAll=null; all.forEach(function(r){ if(r.hoofCare) hoofS.push([r.hoofCheck, rowHtml(r,'<b>'+fds(r.hoofCheck)+'</b>'+(diff(t,r.hoofCheck)<=0?'<span style="color:var(--red)">kontrola!</span>':'kontrola'), esc([r.hoofCare.diag||"kiepskie racice",r.hoofCare.leg?r.hoofCare.leg.split(" ")[0]:""].filter(Boolean).join(" · ")))]); if(r.lastHoof && (!lastHoofAll||r.lastHoof.date>lastHoofAll)) lastHoofAll=r.lastHoof.date; });
   h+=section("🦶 Racice – do opieki"+(lastHoofAll?' <span style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px">ostatnie werkowanie '+fd(lastHoofAll)+' ('+rel(lastHoofAll)+')</span>':''),"warn",srt(hoofS),"Brak krów pod opieką");
   var sccS=[], ketS=[], lastTestDay=null, sccSum=0, sccN=0, urSum=0, urN=0;
@@ -462,12 +472,12 @@ function renderToday(){
   if(sccS.length||lastTestDay) h+=section("🧪 Komórki somatyczne (LKS)"+(sccN?' <span style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px">średnio '+Math.round(sccSum/sccN)+' tys. · próbny udój '+fd(lastTestDay)+'</span>':''),"red",srt(sccS),"Żadna dojna krowa nie ma podwyższonych komórek");
   if(urN>=5){ var ua=Math.round(urSum/urN); if(ua<150||ua>300) h+='<div class="alert" style="margin-top:0">🧪 Średni mocznik na próbnym udoju '+fd(lastTestDay)+': <b>'+ua+' mg/l</b> – '+(ua<150?'za mało białka w dawce (norma ok. 150–300)':'za dużo białka lub za mało energii w dawce (norma ok. 150–300)')+'. Warto sprawdzić dawkę z doradcą żywieniowym.</div>'; }
   if(ketS.length) h+=section("⚠ Ryzyko ketozy (tł/bi ≥ 1,5)","warn",srt(ketS));
-  h+=section("💗 Spodziewane ruje (±3 dni)","red",srt(heatS));
-  h+=section("🔎 Do badania cielności","blue",srt(checkS));
-  h+=section("✅ Gotowe do krycia","grn",srt(readyS));
+
+  h+=section("📋 Zgłoszenie urodzenia do IRZplus","warn",srt(irzS),"Wszystko zgłoszone");
   if(meatW.length) h+=section("🥩 Karencja – mięso","warn",srt(meatW));
   h+='</div></div>';
   $("view").innerHTML=h; bindRows(); bindQA();
+  var mo=document.querySelectorAll("[data-more]"); for(var m2=0;m2<mo.length;m2++) mo[m2].onclick=function(){ expanded[this.getAttribute("data-more")]=true; renderToday(); };
   var bb=document.querySelectorAll("[data-big]"); for(var q=0;q<bb.length;q++) bb[q].onclick=function(){ openModal(""); pickCows(this.getAttribute("data-big"),[]); };
   var ib=document.querySelectorAll("[data-irz]"); for(var i=0;i<ib.length;i++) ib[i].onclick=function(ev2){ ev2.stopPropagation(); var e=db.e[this.getAttribute("data-irz")]; e.irz=true; put("e",e); toast("Oznaczono jako zgłoszone do IRZplus"); render(); };
 }
@@ -968,7 +978,7 @@ function renderCalendar(){
 }
 
 /* ---------- POWIADOMIENIA ---------- */
-function alertCfg(){ var C=db.cfg; C.notif=C.notif||{on:true,hour:7,calving:true,dry:true,preg:true,heat:true,karencja:true,irz:true}; var N=C.notif; if(N.hoof===undefined) N.hoof=true;
+function alertCfg(){ var C=db.cfg; C.notif=C.notif||{on:true,hour:6,calving:true,dry:true,preg:true,heat:true,karencja:true,irz:true}; var N=C.notif; if(N.hoof===undefined) N.hoof=true;
   if(!N.v2){ N.v2=true; N.heat=true; N.insem=true; N.cycle=true; N.milkq=true; N.digest=true; N.eve=true; } return N; }
 function computeAlerts(){
   var N=alertCfg(), t=today(), out={}, all=animals(false).map(info), C=db.cfg;
@@ -981,17 +991,19 @@ function computeAlerts(){
       if(N.eve) add(r.expCalv,"calving","Termin wycielenia – sprawdź wieczorem",r,20);
       add(addD(r.expCalv,3),"calving","3 dni po terminie wycielenia – sprawdź krowę",r);
     }
-    if(r.dryDue){ add(addD(r.dryDue,-2),"dry","Za 2 dni zasuszenie",r); add(r.dryDue,"dry","Dziś zasuszenie",r); }
-    if(r.lastIns && r.preg==="po inseminacji"){ add(addD(r.lastIns,C.checkFrom),"preg","Do badania cielności",r); add(addD(r.lastIns,C.checkFrom+14),"preg","Wciąż niezbadana – zbadaj cielność",r); }
-    if(r.preg==="po inseminacji" && r.lastIns){ add(addD(r.lastIns,C.cycle-2),"heat","Możliwy powrót rui (18–24 dni po inseminacji) – obserwuj",r); }
+    if(r.dryDue && r.preg==="cielna"){ add(addD(r.dryDue,-2),"dry","Za 2 dni zasuszenie",r); add(r.dryDue,"dry","Dziś zasuszenie",r); }
+    else if(r.dryDue) add(addD(r.dryDue,-7),"preg","Zbliża się zasuszenie, a cielność niepotwierdzona – zbadaj",r);
+    if(r.lastIns && r.preg==="po inseminacji"){ add(addD(r.lastIns,C.checkFrom),"preg","Do badania cielności",r); for(var cd=C.checkFrom+14; cd<=C.checkFrom+134; cd+=30) add(addD(r.lastIns,cd),"preg","Wciąż niezbadana ("+cd+" dni po inseminacji) – zbadaj cielność",r); }
+    if(r.preg==="po inseminacji" && r.lastIns){ add(addD(r.lastIns,C.cycle-2),"heat","Możliwy powrót rui (18–24 dni po inseminacji) – obserwuj",r); add(addD(r.lastIns,2*C.cycle-2),"heat","Możliwy powrót rui (ok. 42 dni po inseminacji) – obserwuj",r); }
     else if(r.nextHeat) add(addD(r.nextHeat,-1),"heat","Jutro spodziewana ruja – obserwuj",r);
     if(r.insemDue){ add(r.insemDue.date,"insem","Czas na inseminację – ruja "+(r.insemDue.heat.tod==="pm"?"wczoraj wieczorem":"rano"),r,r.insemDue.hour); }
     if(r.status==="Dojna" && r.lastCalv && !r.lastIns){
       var hs=r.ev.filter(function(e){ return e.type==="heat" && e.date>r.lastCalv; });
       if(!hs.length) add(addD(r.lastCalv,60),"cycle","Brak rui 60 dni po wycieleniu – zgłoś do weterynarza",r);
-      add(addD(r.lastCalv,C.vwp),"cycle","Koniec okresu spoczynku – można kryć, obserwuj ruje",r); }
+      add(addD(r.lastCalv,C.vwp),"cycle","Koniec okresu spoczynku – można kryć, obserwuj ruje",r);
+      add(addD(r.lastCalv,100),"cycle","100 dni po wycieleniu bez inseminacji – pilnie do krycia / weterynarza",r); }
     if(r.status==="Jałówka" && r.a.born && !r.lastIns){ var hb=addD(r.a.born,Math.round(C.heiferMonths*30.44)); add(hb,"cycle","Jałówka osiąga wiek do krycia – obserwuj ruje",r); }
-    if(r.repeat) add(addD(r.lastIns,1),"cycle",r.repeat+" inseminacje bez ciąży – zbadaj u weterynarza",r);
+    if(r.repeat && r.preg==="niecielna") add(t,"cycle",r.repeat+" inseminacje bez ciąży – zbadaj u weterynarza",r);
     if(r.sccHigh) add(addD(ymd(new Date(r.lastTest.updated||Date.now())),1),"milkq","Wysokie komórki somatyczne (LKS "+r.sccHigh+" tys.) – zrób test TOK",r);
     if(r.wMilk) add(addD(r.wMilk.until,1),"karencja","Koniec karencji – mleko znów do odbioru",r);
     if(r.hoofCare) add(r.hoofCheck,"hoof","Kontrola racic",r);
@@ -1000,10 +1012,10 @@ function computeAlerts(){
   var IC={karencja:"💊",irz:"📋",cycle:"📅",milkq:"🧪",insem:"💉"}, nm=function(a){ return a.nr?"nr "+nrTxt(a):(a.name||shortEar(a.ear)); };
   var items=[]; for(var k in out){ var o=out[k], p=o.date.split("-"), at=new Date(+p[0],+p[1]-1,+p[2],o.hour,0,0).getTime();
     if(at<Date.now()) continue;
-    items.push({at:at, date:o.date, hour:o.hour, icon:IC[o.kind]||ET[o.kind].i, txt:o.txt, cows:o.cows}); }
+    items.push({at:at, kind:o.kind, date:o.date, hour:o.hour, icon:IC[o.kind]||ET[o.kind].i, txt:o.txt, cows:o.cows}); }
   var list=[];
   if(N.digest){ var byT={};
-    items.forEach(function(it){ if(it.hour===N.hour) (byT[it.at]=byT[it.at]||[]).push(it); else list.push({at:it.at, date:it.date, title:it.icon+" "+it.txt, text:it.cows.map(nm).join(", "), cow:it.cows.length===1?it.cows[0].id:""}); });
+    items.forEach(function(it){ if(it.hour===N.hour && it.kind!=="insem") (byT[it.at]=byT[it.at]||[]).push(it); else list.push({at:it.at, date:it.date, title:it.icon+" "+it.txt, text:it.cows.map(nm).join(", "), cow:it.cows.length===1?it.cows[0].id:""}); });
     for(var at in byT){ var L=byT[at], n=L.reduce(function(s2,x){ return s2+x.cows.length; },0);
       list.push({at:+at, date:L[0].date, title:"🐄 Stado – "+(L[0].date===t?"dziś":fd(L[0].date))+": "+n+(n===1?" sprawa":(n<5?" sprawy":" spraw")), text:L.map(function(x){ return x.icon+" "+x.txt+": "+x.cows.map(nm).join(", "); }).join("\n"), cow:(L.length===1&&L[0].cows.length===1)?L[0].cows[0].id:""}); }
   } else items.forEach(function(it){ list.push({at:it.at, date:it.date, title:it.icon+" "+it.txt, text:it.cows.map(nm).join(", "), cow:it.cows.length===1?it.cows[0].id:""}); });
