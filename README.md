@@ -1,7 +1,7 @@
 # Dashboard Domowy
 
 Aplikacja na tablet Lenovo TB-X104L (Android 8.1): pełnoekranowy domowy dashboard
-(zegar, pogoda, kalendarz ze świętami, imieniny, księżyc, smog) z przyciskami
+(4 ekrany: Start, Pogoda z wykresem i warunkami lotowymi, Kalendarz, Dom z listą zakupów, notatkami i radiem; 3 motywy: Comfy, IT, Szybowce) z przyciskami
 **Soundbar** (łączenie Bluetooth jednym dotknięciem) i **YouTube**.
 
 ## Pobranie
