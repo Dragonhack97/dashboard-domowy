@@ -205,6 +205,8 @@ var ET = {
   calving:{n:"Wycielenie",i:"🐮"}, heat:{n:"Ruja",i:"💗"}, insem:{n:"Inseminacja",i:"💉"}, preg:{n:"Badanie cielności",i:"🔎"},
   dry:{n:"Zasuszenie",i:"⏸"}, treat:{n:"Leczenie",i:"💊"}, milk:{n:"Mleko",i:"🥛"}, note:{n:"Notatka",i:"📝"}, vacc:{n:"Szczepienie / zabieg",i:"🩺"}
 };
+var SEMEN={konw:{n:"konwencjonalne",s:"",pF:0.5},sexF:{n:"seksowane ♀ (jałówka)",s:"♀ seks.",pF:0.9},sexM:{n:"seksowane ♂ (byczek)",s:"♂ seks.",pF:0.1},beef:{n:"mięsne (krzyżówka)",s:"mięsne",pF:0.5}};
+function semTag(code){ var x=SEMEN[code||"konw"]; return x&&x.s?'<span class="tag '+(code==="sexF"?"a2":(code==="sexM"?"ciel":"a1"))+'">'+x.s+'</span>':''; }
 var A2L = {"A2A2":"A2A2","A1A2":"A1A2","A1A1":"A1A1","":"nie badano"};
 function info(a){
   var C=db.cfg, t=today(), ev=eventsOf(a.id), r={a:a, ev:ev};
@@ -223,7 +225,7 @@ function info(a){
   if(r.status==="Dojna" && lastCalv) r.dim = diff(lastCalv,t);
   // rozród
   var ins=ev.filter(function(e){return e.type==="insem" && after(e);}), lastIns=ins.length?ins[ins.length-1]:null;
-  r.insCount=ins.length; r.lastIns=lastIns?lastIns.date:null; r.lastInsBull=lastIns?lastIns.bull:"";
+  r.insCount=ins.length; r.lastIns=lastIns?lastIns.date:null; r.lastInsBull=lastIns?lastIns.bull:""; r.semen=lastIns?(lastIns.semen||"konw"):"";
   var checks=ev.filter(function(e){return e.type==="preg" && lastIns && e.date>=lastIns.date;}), lastCheck=checks.length?checks[checks.length-1]:null;
   r.preg = lastIns ? (lastCheck ? (lastCheck.result==="+"?"cielna":"niecielna") : "po inseminacji") : "";
   if(lastIns && r.preg!=="niecielna"){ r.expCalv=addD(lastIns.date,C.gest); if(r.status==="Dojna") r.dryDue=addD(r.expCalv,-C.dry); }
@@ -308,7 +310,7 @@ function renderToday(){
     if(r.wMilk) milkW.push([r.wMilk.until, rowHtml(r,'<b>do '+fds(r.wMilk.until)+'</b>'+rel(r.wMilk.until), esc(r.wMilk.drug||"leczenie"))]);
     if(r.wMeat) meatW.push([r.wMeat.until, rowHtml(r,'<b>do '+fds(r.wMeat.until)+'</b>', esc(r.wMeat.drug||""))]);
     if(r.dryDue && diff(t,r.dryDue)<=10) dryS.push([r.dryDue, rowHtml(r,'<b>'+fds(r.dryDue)+'</b>'+rel(r.dryDue),"wycielenie "+fd(r.expCalv))]);
-    if(r.expCalv && r.preg!=="niecielna" && diff(t,r.expCalv)<=21 && diff(t,r.expCalv)>=-20) calvS.push([r.expCalv, rowHtml(r,'<b>'+fds(r.expCalv)+'</b>'+rel(r.expCalv), r.status==="Jałówka"?"jałówka":(r.lastInsBull?"buhaj: "+esc(r.lastInsBull):""))]);
+    if(r.expCalv && r.preg!=="niecielna" && diff(t,r.expCalv)<=21 && diff(t,r.expCalv)>=-20) calvS.push([r.expCalv, rowHtml(r,'<b>'+fds(r.expCalv)+'</b>'+rel(r.expCalv), (r.status==="Jałówka"?"jałówka · ":"")+(r.lastInsBull?"buhaj: "+esc(r.lastInsBull):"")+(r.semen&&r.semen!=="konw"?" · "+SEMEN[r.semen].s:""))]);
     if(r.nextHeat && Math.abs(diff(t,r.nextHeat))<=3) heatS.push([r.nextHeat, rowHtml(r,'<b>'+fds(r.nextHeat)+'</b>'+rel(r.nextHeat), r.status+(r.insCount?" · "+r.insCount+". insem.":""))]);
     if(r.checkDue) checkS.push([r.lastIns, rowHtml(r,'<b>'+diff(r.lastIns,t)+' dni</b>po insem.', "inseminacja "+fd(r.lastIns))]);
     if(r.ready) readyS.push([r.a.ear||"", rowHtml(r, r.dim!==undefined?'<b>'+r.dim+' dni</b>po wycieleniu':'<b>'+ageTxt(r.a.born)+'</b>', r.ready)]);
@@ -385,7 +387,7 @@ function renderRepro(){
   var t=today(), all=animals(false).map(info).filter(function(r){ return r.female && (r.status==="Dojna"||r.status==="Zasuszona"||r.status==="Jałówka"); });
   var preg=[], ins=[], open=[];
   all.forEach(function(r){
-    if(r.preg==="cielna") preg.push([r.expCalv, rowHtml(r,'<b>'+fd(r.expCalv)+'</b>wycielenie', (r.lastInsBull?"buhaj "+esc(r.lastInsBull)+" · ":"")+diff(r.lastIns,t)+" dni cielności")]);
+    if(r.preg==="cielna") preg.push([r.expCalv, rowHtml(r,'<b>'+fd(r.expCalv)+'</b>wycielenie', (r.semen&&r.semen!=="konw"?SEMEN[r.semen].s+" · ":"")+(r.lastInsBull?"buhaj "+esc(r.lastInsBull)+" · ":"")+diff(r.lastIns,t)+" dni cielności")]);
     else if(r.preg==="po inseminacji") ins.push([r.lastIns, rowHtml(r,'<b>'+diff(r.lastIns,t)+' dni</b>od insem.', r.insCount+". inseminacja · "+fd(r.lastIns))]);
     else open.push([r.lastCalv||"0", rowHtml(r, r.dim!==undefined?'<b>'+r.dim+' dni</b>laktacji':'<b>'+ageTxt(r.a.born)+'</b>', r.status+(r.preg==="niecielna"?" · niecielna po "+r.insCount+" insem.":"")+(r.nextHeat?" · ruja ~"+fds(r.nextHeat):""))]);
   });
@@ -418,6 +420,7 @@ function renderCow(id){
     '<div><span>Ojciec</span>'+esc(a.father||"–")+'</div><div><span>Ostatnie mleko</span>'+(r.lastMilk?r.lastMilk.kg+" kg ("+fd(r.lastMilk.date)+")"+(r.prevMilk?(+r.lastMilk.kg>=+r.prevMilk.kg?" ↗":" ↘"):""):"–")+'</div>';
   if(r.female && r.status!=="Cielę"){
     h+='<div><span>Cielność</span>'+(r.preg||"–")+(r.lastIns?" · insem. "+fd(r.lastIns):"")+'</div>';
+    if(r.lastIns) h+='<div><span>Nasienie</span>'+SEMEN[r.semen].n+(r.preg!=="niecielna"?" → "+(r.semen==="sexF"?"prawdopodobnie jałówka":(r.semen==="sexM"?"prawdopodobnie byczek":(r.semen==="beef"?"cielę mięsne":"50/50"))):"")+'</div>';
     h+='<div><span>Wycielenie (przewid.)</span>'+(r.expCalv?fd(r.expCalv)+" ("+rel(r.expCalv)+")":"–")+'</div>';
     if(r.dryDue) h+='<div><span>Zasuszenie</span>'+fd(r.dryDue)+" ("+rel(r.dryDue)+")"+'</div>';
     if(r.nextHeat) h+='<div><span>Następna ruja (szac.)</span>'+fd(r.nextHeat)+" ("+rel(r.nextHeat)+")"+'</div>';
@@ -447,7 +450,7 @@ function renderCow(id){
 function evText(e){
   var s="<b>"+ET[e.type].n+"</b>";
   if(e.type==="calving") s+='<small>'+(e.calfSex==="M"?"byczek":"jałówka")+(e.calfEar?" "+esc(e.calfEar):"")+(e.hard?" · poród trudny":"")+(e.irz?" · zgłoszone IRZ ✓":" · <span style=\"color:var(--warn)\">niezgłoszone do IRZ</span>")+'</small>';
-  if(e.type==="insem") s+='<small>buhaj: '+esc(e.bull||"–")+(e.bullA2?" (A2A2)":"")+(e.who?" · "+esc(e.who):"")+'</small>';
+  if(e.type==="insem") s+='<small>buhaj: '+esc(e.bull||"–")+(e.bullA2?" (A2A2)":"")+" · nasienie "+SEMEN[e.semen||"konw"].n+(e.who?" · "+esc(e.who):"")+'</small>';
   if(e.type==="preg") s+='<small>'+(e.result==="+"?"cielna":"niecielna")+(e.who?" · "+esc(e.who):"")+'</small>';
   if(e.type==="treat"||e.type==="vacc") s+='<small>'+esc([e.diag,e.drug].filter(Boolean).join(" – "))+(+e.milkDays?" · karencja mleko "+e.milkDays+" dni":"")+(+e.meatDays?" · mięso "+e.meatDays+" dni":"")+'</small>';
   if(e.type==="milk") s+='<small>'+esc(e.kg)+' kg/dzień</small>';
@@ -514,6 +517,8 @@ function openEventForm(list, type, ev){
   if(type==="insem"){
     h+='<label class="f">Buhaj (nazwa / kod)</label><input type="text" id="eBull" value="'+esc(e.bull||lastBull()||"")+'" list="bulls">'+bullList()+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eBullA2" style="width:auto;margin-right:8px"'+((e.bullA2||(!ev&&lastBullA2()))?" checked":"")+'> Buhaj A2A2</label>'+
+      '<label class="f">Nasienie</label>'+seg("eSem",[["konw","zwykłe"],["sexF","seks. ♀"],["sexM","seks. ♂"],["beef","mięsne"]],e.semen||lastSemen())+
+      '<div style="font-size:12px;color:var(--mut);margin-top:4px">Seksowane ♀ – zwykle ok. 90% jałówek. Mięsne – cielę na opas (krzyżówka).</div>'+
       '<label class="f">Inseminator</label><input type="text" id="eWho" value="'+esc(e.who||lastWho())+'">';
   }
   if(type==="preg") h+='<label class="f">Wynik'+(multi?' (dla wszystkich wybranych)':'')+'</label>'+seg("eRes",[["+","✔ cielna"],["-","✘ niecielna"]],e.result||"+")+'<label class="f">Kto badał</label><input type="text" id="eWho" value="'+esc(e.who||"")+'">';
@@ -522,7 +527,9 @@ function openEventForm(list, type, ev){
     if(a.a2==="A2A2"){ var ins=r.ev.filter(function(x){return x.type==="insem";}).pop(); if(ins&&ins.bullA2) pred="A2A2"; }
     var recentCalv=r.lastCalv && diff(r.lastCalv,today())<280;
     if(recentCalv && !ev) h+='<div class="alert" style="margin-top:10px">Uwaga: ta krowa cieliła się '+fd(r.lastCalv)+' (mniej niż 280 dni temu). Sprawdź, czy to właściwa krowa.</div>';
-    h+='<label class="f">Płeć cielęcia</label>'+seg("eCSex",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe / brak"]],e.calfSex||"F")+
+    var defSex = e.calfSex || (r.semen==="sexM"||r.semen==="beef"?"M":"F");
+    if(!ev && r.semen && r.semen!=="konw") h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Inseminacja: nasienie '+SEMEN[r.semen].n+(r.lastInsBull?', buhaj '+esc(r.lastInsBull):'')+'</div>';
+    h+='<label class="f">Płeć cielęcia</label>'+seg("eCSex",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe / brak"]],defSex)+
       '<label class="f">Kolczyk cielęcia (można dopisać później)</label><input type="text" id="eCalfEar" value="'+esc(e.calfEar||"")+'" placeholder="PL…">'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eHard" style="width:auto;margin-right:8px"'+(e.hard?" checked":"")+'> Poród trudny / z pomocą</label>'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eIrz" style="width:auto;margin-right:8px"'+(e.irz?" checked":"")+'> Zgłoszone do IRZplus</label>'+
@@ -538,7 +545,7 @@ function openEventForm(list, type, ev){
   if(type==="milk") h+='<label class="f">Mleko (kg / dzień)</label><input type="number" id="eKg" step="0.1" inputmode="decimal" value="'+esc(e.kg||"")+'">';
   h+='<label class="f">Uwagi</label><input type="text" id="eText" value="'+esc(e.text||"")+'">';
   h+='<button class="btn wide big" id="eSave">Zapisz'+(multi?' ('+list.length+' szt.)':'')+'</button>';
-  openModal(h); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex");
+  openModal(h); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex"); if($("eSem")) bindSeg("eSem");
   var dc=document.querySelectorAll(".dchips button"); for(var i=0;i<dc.length;i++) dc[i].onclick=function(){ $("eDate").value=addD(today(),+this.getAttribute("data-d")); };
   if($("eBull")) $("eBull").onchange=function(){ var bn=this.value.trim().toLowerCase(), last=null; for(var k in db.e){ var x=db.e[k]; if(!x.deleted&&x.type==="insem"&&(x.bull||"").toLowerCase()===bn&&(!last||x.updated>last.updated)) last=x; } $("eBullA2").checked=last?!!last.bullA2:false; };
   if($("eDrug")) $("eDrug").onchange=function(){ var d=this.value.trim().toLowerCase(); if(!d) return; var last=null;
@@ -551,7 +558,7 @@ function openEventForm(list, type, ev){
     list.forEach(function(an){
       var rec=ev||{id:uid(),aid:an.id,type:type};
       rec.date=date; rec.text=$("eText").value.trim();
-      if(type==="insem"){ rec.bull=$("eBull").value.trim(); rec.bullA2=$("eBullA2").checked; rec.who=$("eWho").value.trim(); }
+      if(type==="insem"){ rec.bull=$("eBull").value.trim(); rec.bullA2=$("eBullA2").checked; rec.who=$("eWho").value.trim(); rec.semen=segVal("eSem")||"konw"; }
       if(type==="preg"){ rec.result=segVal("eRes"); rec.who=$("eWho").value.trim(); }
       if(type==="calving"){ rec.calfSex=segVal("eCSex"); rec.calfEar=$("eCalfEar").value.replace(/\s/g,"").toUpperCase(); rec.hard=$("eHard").checked; rec.irz=$("eIrz").checked; }
       if(type==="treat"||type==="vacc"){ rec.diag=$("eDiag").value.trim(); rec.drug=$("eDrug").value.trim(); rec.milkDays=$("eMilk").value; rec.meatDays=$("eMeat").value; }
@@ -567,6 +574,7 @@ function openEventForm(list, type, ev){
     closeModal(); toast("Zapisano: "+ET[type].n+(multi?" · "+list.length+" szt.":"")); render(); scheduleAlerts();
   };
 }
+function lastSemen(){ var last=null; for(var k in db.e){ var x=db.e[k]; if(!x.deleted&&x.type==="insem"&&(!last||x.updated>last.updated)) last=x; } return last&&last.semen?last.semen:"konw"; }
 function lastBull(){ var b=uniq("bull","insem"); return b.length?b[b.length-1]:""; }
 function lastBullA2(){ var last=null; for(var k in db.e){ var x=db.e[k]; if(!x.deleted&&x.type==="insem"&&(!last||x.updated>last.updated)) last=x; } return last?!!last.bullA2:false; }
 function uniq(field, type){ var s={}, o=[]; for(var k in db.e){ var e=db.e[k]; if(!e.deleted && (!type||e.type===type) && e[field] && !s[e[field]]){ s[e[field]]=1; o.push(e[field]); } } return o.slice(-40); }
@@ -660,13 +668,16 @@ function renderCalendar(){
   var h='<div class="seg" style="margin-bottom:12px"><button class="on">📅 Kalendarz</button><button id="toRepro">♀ Rozród</button></div>';
   // prognoza wycieleń na 12 miesięcy
   var months=[], start=new Date(+t.slice(0,4), +t.slice(5,7)-1, 1), all=animals(false).map(info);
-  for(var i=0;i<12;i++){ var d=new Date(start.getFullYear(), start.getMonth()+i, 1); months.push({k:ymd(d).slice(0,7), n:MN[d.getMonth()].slice(0,3), c:0, u:0, j:0}); }
-  all.forEach(function(r){ if(!r.expCalv||r.preg==="niecielna"||r.expCalv<t.slice(0,7)) return; months.forEach(function(mo){ if(r.expCalv.slice(0,7)===mo.k){ if(r.preg==="cielna") mo.c++; else mo.u++; if(r.status==="Jałówka") mo.j++; } }); });
+  for(var i=0;i<12;i++){ var d=new Date(start.getFullYear(), start.getMonth()+i, 1); months.push({k:ymd(d).slice(0,7), n:MN[d.getMonth()].slice(0,3), c:0, u:0, j:0, f:0}); }
+  var semCnt={konw:0,sexF:0,sexM:0,beef:0};
+  all.forEach(function(r){ if(!r.expCalv||r.preg==="niecielna"||r.expCalv<t.slice(0,7)) return; months.forEach(function(mo){ if(r.expCalv.slice(0,7)===mo.k){ if(r.preg==="cielna") mo.c++; else mo.u++; if(r.status==="Jałówka") mo.j++; mo.f+=SEMEN[r.semen||"konw"].pF; semCnt[r.semen||"konw"]++; } }); });
+  var fTot=months.reduce(function(s,mo){return s+mo.f;},0), cTot=months.reduce(function(s,mo){return s+mo.c+mo.u;},0);
   var mx=Math.max.apply(null,months.map(function(mo){return mo.c+mo.u;}).concat([1]));
   h+='<div class="card"><div class="ct">Wycielenia w najbliższych 12 miesiącach</div><div class="bars">';
   months.forEach(function(mo){ var tot=mo.c+mo.u;
     h+='<div class="bar" data-mo="'+mo.k+'-01"><div class="bv">'+(tot||"")+'</div><div class="bcol"><i class="b1" style="height:'+(mo.c/mx*100)+'%"></i><i class="b2" style="height:'+(mo.u/mx*100)+'%"></i></div><div class="bl">'+mo.n+'</div></div>'; });
-  h+='</div><div style="font-size:12px;color:var(--mut);margin-top:6px"><span class="lg b1"></span>cielne (potwierdzone) &nbsp; <span class="lg b2"></span>po inseminacji, niezbadane</div></div>';
+  h+='</div><div style="font-size:12px;color:var(--mut);margin-top:6px"><span class="lg b1"></span>cielne (potwierdzone) &nbsp; <span class="lg b2"></span>po inseminacji, niezbadane</div>'+
+    (cTot?'<div class="kv" style="margin-top:8px"><div><span>Spodziewane jałówki</span><b style="font-size:20px">~'+Math.round(fTot)+'</b> z '+cTot+' wycieleń</div><div><span>Nasienie</span>♀ seks.: '+semCnt.sexF+' · zwykłe: '+semCnt.konw+(semCnt.sexM?' · ♂ seks.: '+semCnt.sexM:'')+(semCnt.beef?' · mięsne: '+semCnt.beef:'')+'</div></div><div style="font-size:11px;color:var(--mut)">Szacunek: seksowane ♀ ≈ 90% jałówek, zwykłe ≈ 50%.</div>':'')+'</div>';
   // miesiąc
   var first=new Date(y,m,1), off=(first.getDay()+6)%7, cnt={calving:0,dry:0,preg:0};
   for(var k in map) if(k.slice(0,7)===calM.slice(0,7)) map[k].forEach(function(o){ if(!o.done && cnt[o.t]!==undefined) cnt[o.t]++; });
@@ -805,8 +816,8 @@ function saveOut(name, text, mime){
 }
 function csvCell(v){ v=String(v==null?"":v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 function exportCsv(){
-  var rows=[["nr","nr_tymczasowy","kolczyk","imie","data_urodzenia","plec","rasa","matka","ojciec","a2","status","ostatnie_wycielenie","dni_laktacji","cielnosc","przewid_wycielenie","karencja_mleko_do","ostatnie_mleko_kg"]];
-  animals(true).map(info).forEach(function(r){ var a=r.a; rows.push([a.nr||"",a.nrTmp?"tak":"",a.ear,a.name,a.born,a.sex==="M"?"M":"F",a.breed,a.mother,a.father,a.a2,r.status,r.lastCalv||"",r.dim!==undefined?r.dim:"",r.preg,r.expCalv||"",r.wMilk?r.wMilk.until:"",r.lastMilk?r.lastMilk.kg:""]); });
+  var rows=[["nr","nr_tymczasowy","kolczyk","imie","data_urodzenia","plec","rasa","matka","ojciec","a2","status","ostatnie_wycielenie","dni_laktacji","cielnosc","przewid_wycielenie","nasienie","karencja_mleko_do","ostatnie_mleko_kg"]];
+  animals(true).map(info).forEach(function(r){ var a=r.a; rows.push([a.nr||"",a.nrTmp?"tak":"",a.ear,a.name,a.born,a.sex==="M"?"M":"F",a.breed,a.mother,a.father,a.a2,r.status,r.lastCalv||"",r.dim!==undefined?r.dim:"",r.preg,r.expCalv||"",r.semen?SEMEN[r.semen].n:"",r.wMilk?r.wMilk.until:"",r.lastMilk?r.lastMilk.kg:""]); });
   saveOut("stado_"+today()+".csv", rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n"), "text/csv");
 }
 function exportJson(){ saveOut("stado_kopia_"+today()+".json", JSON.stringify({app:"stado",v:1,a:db.a,e:db.e,cfg:db.cfg}), "application/json"); }
