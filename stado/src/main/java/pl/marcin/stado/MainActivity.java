@@ -21,6 +21,7 @@ import android.widget.Toast;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 
 /** Stado – ewidencja stada bydła mlecznego. Interfejs w assets/stado.html. */
@@ -80,6 +81,7 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Bridge(), "Android");
+        Alerty.kanal(this);
         web.loadUrl("file:///android_asset/stado.html");
         pendingCow = getIntent() != null ? getIntent().getStringExtra("cow") : null;
     }
@@ -101,6 +103,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
+        if (req == REQ_CREATE) {
+            if (res == RESULT_OK && data != null && data.getData() != null) writeTo(data.getData());
+            else { pendName = null; pendText = null; }
+            return;
+        }
         if (req == REQ_FILE && fileCb != null) {
             Uri[] r = null;
             if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
@@ -123,11 +130,37 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); web.onResume(); }
     @Override protected void onPause() { web.onPause(); super.onPause(); }
 
-    // ---------- zapis pliku do „Pobrane” ----------
+    // ---------- zapis pliku: systemowe okno „Zapisz jako” (działa na każdym Androidzie) ----------
+    private static final int REQ_CREATE = 13;
     private void saveFile(String name, String text) {
+        pendName = name; pendText = text;
+        if (Build.VERSION.SDK_INT >= 19) {
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType(name.endsWith(".json") ? "application/json" : "text/csv");
+            i.putExtra(Intent.EXTRA_TITLE, name);
+            try { startActivityForResult(i, REQ_CREATE); return; } catch (Exception e) { /* brak – stara metoda */ }
+        }
+        saveLegacy(name, text);
+    }
+
+    private void writeTo(Uri uri) {
+        try {
+            OutputStream os = getContentResolver().openOutputStream(uri);
+            OutputStreamWriter w = new OutputStreamWriter(os, "UTF-8");
+            w.write("\ufeff");
+            w.write(pendText);
+            w.close();
+            toast("Zapisano: " + pendName);
+        } catch (Exception e) {
+            toast("Nie udało się zapisać pliku");
+        }
+        pendName = null; pendText = null;
+    }
+
+    private void saveLegacy(String name, String text) {
         if (Build.VERSION.SDK_INT >= 23 && Build.VERSION.SDK_INT <= 28
                 && checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            pendName = name; pendText = text;
             requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_PERM);
             return;
         }
@@ -141,12 +174,7 @@ public class MainActivity extends Activity {
             w.close();
             toast("Zapisano w Pobrane: " + name);
         } catch (Exception e) {
-            // np. Android 10+ bez dostępu – udostępnij jako tekst
-            Intent i = new Intent(Intent.ACTION_SEND);
-            i.setType("text/plain");
-            i.putExtra(Intent.EXTRA_SUBJECT, name);
-            i.putExtra(Intent.EXTRA_TEXT, text);
-            startActivity(Intent.createChooser(i, "Wyślij " + name));
+            toast("Nie udało się zapisać pliku");
         }
     }
 
@@ -154,7 +182,7 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         if (req == REQ_PERM && pendName != null) {
             String n = pendName, t = pendText; pendName = null; pendText = null;
-            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) saveFile(n, t);
+            if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) saveLegacy(n, t);
             else toast("Brak zgody na zapis plików");
         }
     }
@@ -167,6 +195,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void shareText(final String name, final String text, String mime) {
             main.post(new Runnable() { @Override public void run() { saveFile(name, text); } });
+        }
+
+        @JavascriptInterface
+        public void print(final String title) {
+            main.post(new Runnable() { @Override public void run() {
+                try {
+                    android.print.PrintManager pm = (android.print.PrintManager) getSystemService(PRINT_SERVICE);
+                    pm.print(title, web.createPrintDocumentAdapter(title), null);
+                } catch (Exception e) { toast("Drukowanie niedostępne"); }
+            } });
         }
 
         @JavascriptInterface

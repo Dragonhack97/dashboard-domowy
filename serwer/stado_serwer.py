@@ -4,7 +4,7 @@ Stado Serwer – wspólne dane aplikacji „Stado” dla telefonu i tabletu.
 Uruchom na mini PC; telefon i tablet w tym samym Wi-Fi łączą się z adresem, który pokaże okno.
 Dane: folder „StadoDane” obok programu (stado.json + codzienne kopie w „kopie”).
 """
-import json, os, sys, socket, threading, shutil, time, datetime
+import json, os, sys, socket, threading, shutil, time, datetime, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
@@ -27,12 +27,13 @@ def wczytaj():
         try:
             with open(PLIK, "r", encoding="utf-8") as f:
                 d = json.load(f)
-                d.setdefault("rev", 0); d.setdefault("a", {}); d.setdefault("e", {})
+                d.setdefault("rev", 0); d.setdefault("a", {}); d.setdefault("e", {}); d.setdefault("m", {})
+                d.setdefault("dbId", uuid.uuid4().hex[:12])
                 return d
         except Exception as ex:
             print("!! Nie mogę odczytać bazy:", ex)
             shutil.copy(PLIK, PLIK + ".uszkodzony-" + str(int(time.time())))
-    return {"rev": 0, "a": {}, "e": {}}
+    return {"rev": 0, "a": {}, "e": {}, "m": {}, "dbId": uuid.uuid4().hex[:12]}
 
 dane = wczytaj()
 
@@ -83,7 +84,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/ping"):
             with lock:
-                self._json({"ok": True, "name": NAZWA, "rev": dane["rev"], "zwierzat": sum(1 for x in dane["a"].values() if not x.get("deleted"))})
+                self._json({"ok": True, "name": NAZWA, "rev": dane["rev"], "dbId": dane["dbId"], "now": int(time.time()*1000), "zwierzat": sum(1 for x in dane["a"].values() if not x.get("deleted"))})
         elif self.path in ("/", "/index.html", "/stado.html"):
             b = strona_html()
             self.send_response(200)
@@ -106,7 +107,7 @@ class H(BaseHTTPRequestHandler):
             zmienione = 0
             for ch in req.get("changes", []):
                 k, r = ch.get("k"), ch.get("r")
-                if k not in ("a", "e") or not isinstance(r, dict) or "id" not in r:
+                if k not in ("a", "e", "m") or not isinstance(r, dict) or "id" not in r:
                     continue
                 ist = dane[k].get(r["id"])
                 if ist is None or (r.get("updated") or 0) >= (ist.get("updated") or 0):
@@ -118,11 +119,11 @@ class H(BaseHTTPRequestHandler):
                 zapisz()
                 print(time.strftime("%H:%M:%S"), "zapisano zmian:", zmienione, "od", self.client_address[0])
             out = []
-            for k in ("a", "e"):
+            for k in ("a", "e", "m"):
                 for r in dane[k].values():
                     if (r.get("_rev") or 0) > since:
                         out.append({"k": k, "r": r})
-            self._json({"rev": dane["rev"], "changes": out})
+            self._json({"rev": dane["rev"], "dbId": dane["dbId"], "now": int(time.time()*1000), "changes": out})
 
 def adresy_ip():
     ips = set()
@@ -139,6 +140,8 @@ def adresy_ip():
     return sorted(ips)
 
 if __name__ == "__main__":
+    if not os.path.exists(PLIK):
+        zapisz()
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), H)
     print("=" * 56)
     print("  STADO SERWER – działa. Nie zamykaj tego okna.")

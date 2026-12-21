@@ -64,6 +64,16 @@ public class Alerty extends BroadcastReceiver {
         pokaz(c, it.getStringExtra("title"), it.getStringExtra("text"), it.getStringExtra("cow"));
     }
 
+    /** Kanał tworzony od razu przy starcie aplikacji – wtedy Android 13+ zapyta o zgodę na powiadomienia. */
+    static void kanal(Context c) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            NotificationChannel ch = new NotificationChannel(KANAL, "Przypomnienia o stadzie", NotificationManager.IMPORTANCE_HIGH);
+            ch.setDescription("Wycielenia, zasuszenia, badania, karencje, racice");
+            nm.createNotificationChannel(ch);
+        }
+    }
+
     static void pokaz(Context c, String title, String text, String cow) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         Notification.Builder b;
