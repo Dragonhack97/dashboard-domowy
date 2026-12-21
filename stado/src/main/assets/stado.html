@@ -49,6 +49,10 @@ nav .plus .i{background:var(--acc);color:#fff;width:46px;height:46px;border-radi
 .tag.a2{background:#e1efd6;color:#2f6a24} .tag.a1{background:#f6e3d7;color:#9a4a1f} .tag.k{background:#f8dcd6;color:var(--red)}
 .tag.ciel{background:#dfeaf5;color:var(--blue)} .tag.dry{background:#ece3f4;color:var(--pur)}
 .ear{font-family:Consolas,"Roboto Mono",monospace;font-size:13px;color:var(--mut)}
+.nr{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--acc);color:#fff;font-weight:800;font-size:18px;margin-right:12px;flex-shrink:0}
+.nr.tmp{background:#fff;color:var(--warn);border:2px dashed var(--warn)}
+.nr.none{background:var(--card2);color:var(--mut);font-size:13px}
+.nrbig{min-width:64px;height:64px;font-size:28px;border-radius:16px}
 
 .toolbar{display:flex;margin-bottom:10px}
 .toolbar input{flex:1}
@@ -200,7 +204,11 @@ function info(a){
   r.irzTodo = calv.filter(function(e){ return !e.irz && diff(e.date,t)<=30; });
   return r;
 }
-function label(a){ return (a.name?a.name+" ":"")+(a.ear?"("+shortEar(a.ear)+")":""); }
+function nrTxt(a){ return a.nr ? (a.nrTmp?"T":"")+a.nr : ""; }
+function nrBadge(a, big){ return '<span class="nr'+(a.nr?(a.nrTmp?" tmp":""):" none")+(big?" nrbig":"")+'" title="'+(a.nrTmp?"numer tymczasowy":"numer w oborze")+'">'+(a.nr?esc(nrTxt(a)):"–")+'</span>'; }
+function byNr(nr, tmp, exceptId){ nr=String(nr||"").trim(); if(!nr) return null; for(var k in db.a){ var a=db.a[k]; if(!a.deleted && !a.out && a.id!==exceptId && String(a.nr||"")===nr && !!a.nrTmp===!!tmp) return a; } return null; }
+function firstFree(tmp){ for(var i=1;i<1000;i++) if(!byNr(String(i),tmp)) return String(i); return ""; }
+function label(a){ return (a.nr?"nr "+nrTxt(a)+" ":"")+(a.name?a.name+" ":"")+(a.ear?"("+shortEar(a.ear)+")":""); }
 function shortEar(e){ e=(e||"").replace(/\s/g,""); return e.length>5 ? "…"+e.slice(-5) : e; }
 function earOk(e){ return /^PL\d{12}$/.test((e||"").replace(/\s/g,"").toUpperCase()); }
 function tags(r){
@@ -213,7 +221,7 @@ function tags(r){
 }
 
 /* =================== WIDOKI =================== */
-var view="today", stack=[], herdFilter={q:"",g:"all",a2:false,sort:"ear"};
+var view="today", stack=[], herdFilter={q:"",g:"all",a2:false,sort:"nr"};
 function $(id){ return document.getElementById(id); }
 function setTitle(t, back){ $("title").textContent=t; $("backBtn").style.display=back?"block":"none"; }
 function nav(v, push){
@@ -233,7 +241,7 @@ function render(){
 }
 function rowHtml(r, side, sub){
   var a=r.a;
-  return '<div class="row" data-cow="'+a.id+'"><div class="main"><b>'+esc(a.name||"bez imienia")+'</b>'+tags(r)+
+  return '<div class="row" data-cow="'+a.id+'">'+nrBadge(a)+'<div class="main"><b>'+esc(a.name||(a.nr?"nr "+nrTxt(a):"bez imienia"))+'</b>'+tags(r)+
     '<small><span class="ear">'+esc(a.ear||"brak kolczyka")+'</span>'+(sub?" · "+sub:"")+'</small></div>'+(side?'<div class="side">'+side+'</div>':'')+'</div>';
 }
 function bindRows(root){ var l=(root||document).querySelectorAll("[data-cow]"); for(var i=0;i<l.length;i++) l[i].onclick=function(){ nav("cow:"+this.getAttribute("data-cow")); }; }
@@ -283,11 +291,11 @@ function renderToday(){
 var GROUPS=[["all","Wszystkie"],["Dojna","Dojne"],["Zasuszona","Zasuszone"],["Jałówka","Jałówki"],["Cielę","Cielęta"],["Byk / opas","Byki"],["Wycofana","Wycofane"]];
 function renderHerd(){
   setTitle("Stado", false);
-  var h='<div class="toolbar"><input type="text" id="q" placeholder="Szukaj: imię lub końcówka kolczyka" value="'+esc(herdFilter.q)+'"></div><div class="chips">';
+  var h='<div class="toolbar"><input type="text" id="q" placeholder="Szukaj: numer, imię lub końcówka kolczyka" inputmode="search" value="'+esc(herdFilter.q)+'"></div><div class="chips">';
   GROUPS.forEach(function(g){ h+='<button class="chip'+(herdFilter.g===g[0]?" on":"")+'" data-g="'+g[0]+'">'+g[1]+'</button>'; });
   h+='<button class="chip'+(herdFilter.a2?" on":"")+'" id="fa2">A2A2</button></div>';
   h+='<div class="chips"><span style="font-size:13px;color:var(--mut);margin:7px 8px 0 2px">Sortuj:</span>';
-  [["ear","kolczyk"],["name","imię"],["dim","dni laktacji"],["milk","mleko"],["calv","wycielenie"]].forEach(function(s){ h+='<button class="chip'+(herdFilter.sort===s[0]?" on":"")+'" data-s="'+s[0]+'">'+s[1]+'</button>'; });
+  [["nr","numer"],["ear","kolczyk"],["name","imię"],["dim","dni laktacji"],["milk","mleko"],["calv","wycielenie"]].forEach(function(s){ h+='<button class="chip'+(herdFilter.sort===s[0]?" on":"")+'" data-s="'+s[0]+'">'+s[1]+'</button>'; });
   h+='</div><div class="card" id="list"></div>';
   $("view").innerHTML=h;
   $("q").oninput=function(){ herdFilter.q=this.value; fillHerd(); };
@@ -301,13 +309,15 @@ function fillHerd(){
   var list=animals(f.g==="Wycofana").map(info).filter(function(r){
     if(f.g!=="all" && r.status!==f.g) return false;
     if(f.a2 && r.a.a2!=="A2A2") return false;
-    if(q){ var hay=((r.a.name||"")+" "+(r.a.ear||"")).toLowerCase().replace(/\s/g,""); if(hay.indexOf(q)<0) return false; }
+    if(q){ var nq=q.replace(/^(nr|#)/,""); if(/^t?\d+$/.test(nq)){ var n=nrTxt(r.a).toLowerCase(); var e=(r.a.ear||""); if(n!==nq && !(nq.length>=3 && e.slice(-nq.length)===nq)) return false; }
+      else { var hay=((r.a.name||"")+" "+(r.a.ear||"")).toLowerCase().replace(/\s/g,""); if(hay.indexOf(q)<0) return false; } }
     return true; });
   list.sort(function(x,y){
     if(f.sort==="name") return (x.a.name||"~").localeCompare(y.a.name||"~","pl");
     if(f.sort==="dim") return (y.dim||-1)-(x.dim||-1);
     if(f.sort==="milk") return ((y.lastMilk&&+y.lastMilk.kg)||0)-((x.lastMilk&&+x.lastMilk.kg)||0);
     if(f.sort==="calv") return (y.lastCalv||"").localeCompare(x.lastCalv||"");
+    if(f.sort==="nr"){ var nx=x.a.nr?(x.a.nrTmp?1000:0)+(+x.a.nr||999):5000, ny=y.a.nr?(y.a.nrTmp?1000:0)+(+y.a.nr||999):5000; if(nx!==ny) return nx-ny; }
     return (x.a.ear||"~").slice(-5).localeCompare((y.a.ear||"~").slice(-5)); });
   var h=list.map(function(r){
     var side = r.dim!==undefined ? '<b>'+r.dim+' dni</b>laktacji' : '<b>'+ageTxt(r.a.born)+'</b>'+r.status.toLowerCase();
@@ -341,9 +351,9 @@ function renderRepro(){
 function renderCow(id){
   var a=db.a[id]; if(!a){ back(); return; }
   var r=info(a), t=today();
-  setTitle(a.name||shortEar(a.ear)||"Zwierzę", true);
+  setTitle((a.nr?"Nr "+nrTxt(a)+" ":"")+(a.name||(a.nr?"":shortEar(a.ear))||"Zwierzę"), true);
   var mother=a.mother?byEar(a.mother):null;
-  var h='<div class="card"><div class="head"><div style="flex:1"><h2>'+esc(a.name||"bez imienia")+tags(r)+'</h2><div class="meta"><span class="ear">'+esc(a.ear||"brak kolczyka")+'</span>'+
+  var h='<div class="card"><div class="head">'+nrBadge(a,true)+'<div style="flex:1"><h2>'+esc(a.name||(a.nr?"Nr "+nrTxt(a):"bez imienia"))+tags(r)+'</h2>'+(a.nrTmp?'<div style="font-size:13px;color:var(--warn);font-weight:600">numer tymczasowy</div>':'')+'<div class="meta"><span class="ear">'+esc(a.ear||"brak kolczyka")+'</span>'+
     (a.ear&&!earOk(a.ear)?' <span style="color:var(--warn)">(sprawdź format: PL + 12 cyfr)</span>':'')+'</div></div><button class="btn sec" id="edit">Edytuj</button></div>';
   if(r.wMilk) h+='<div class="alert red" style="margin-top:10px">🥛 <b>Karencja na mleko do '+fd(r.wMilk.until)+'</b> ('+esc(r.wMilk.drug||"leczenie")+') – mleko nie do odbioru</div>';
   if(r.wMeat) h+='<div class="alert">🥩 Karencja na mięso do '+fd(r.wMeat.until)+'</div>';
@@ -402,6 +412,10 @@ function bindSeg(id){ var b=$(id).querySelectorAll("button"); for(var i=0;i<b.le
 function openAnimalForm(a){
   var n=!a; a=a||{sex:"F",a2:""};
   var h='<h3>'+(n?"Nowe zwierzę":"Edycja")+'</h3>'+
+    '<label class="f">Numer w oborze</label><div class="two" style="align-items:center"><input type="text" id="fNr" inputmode="numeric" placeholder="np. 12" value="'+esc(a.nr||"")+'" style="max-width:110px;font-size:20px;font-weight:700">'+
+    '<label style="display:flex;align-items:center;font-size:14px;flex:0 0 auto"><input type="checkbox" id="fTmp" style="width:auto;margin-right:6px"'+(a.nrTmp?" checked":"")+'> tymczasowy</label>'+
+    '<button type="button" class="btn sec" id="fFree" style="flex:0 0 auto;padding:10px 12px">Pierwszy wolny</button></div>'+
+    '<div style="font-size:12px;color:var(--mut);margin-top:4px">Tymczasowe numery (np. dla jałówek) mają osobną pulę i literę T: T1, T2…</div>'+
     '<label class="f">Numer kolczyka</label><input type="text" id="fEar" placeholder="PL000000000000" value="'+esc(a.ear||"")+'" autocapitalize="characters">'+
     '<div class="two"><div><label class="f">Imię</label><input type="text" id="fName" value="'+esc(a.name||"")+'"></div>'+
     '<div><label class="f">Data urodzenia</label><input type="date" id="fBorn" value="'+esc(a.born||"")+'"></div></div>'+
@@ -418,12 +432,15 @@ function openAnimalForm(a){
   } else h+='<label class="f">Stan na dziś (opcjonalnie)</label><div class="hint" style="font-size:13px;color:var(--mut)">Dla krów dojnych dodaj potem zdarzenie „Wycielenie” z datą ostatniego wycielenia, a dla cielnych „Inseminacja” – wtedy aplikacja policzy terminy.</div>';
   h+='<button class="btn wide" id="fSave">Zapisz</button>'+(n?'':'<button class="btn sec wide" id="fDel" style="margin-top:8px">Usuń z ewidencji (pomyłka)</button>');
   openModal(h); bindSeg("fSex"); bindSeg("fA2");
+  $("fFree").onclick=function(){ $("fNr").value=firstFree($("fTmp").checked); };
+  $("fTmp").onchange=function(){ if(!$("fNr").value || byNr($("fNr").value,this.checked,a.id)) $("fNr").value=firstFree(this.checked); };
   $("fSave").onclick=function(){
-    var ear=$("fEar").value.replace(/\s/g,"").toUpperCase(), name=$("fName").value.trim();
-    if(!ear && !name){ toast("Podaj kolczyk albo imię"); return; }
+    var ear=$("fEar").value.replace(/\s/g,"").toUpperCase(), name=$("fName").value.trim(), nr=$("fNr").value.replace(/^[tT#]/,"").trim(), tmp=$("fTmp").checked;
+    if(!ear && !name && !nr){ toast("Podaj numer, kolczyk albo imię"); return; }
+    var dn=byNr(nr,tmp,a.id); if(nr && dn){ if(!confirm("Numer "+(tmp?"T":"")+nr+" ma już: "+label(dn)+".\nZapisać mimo to?")) return; }
     var dup=byEar(ear); if(ear && dup && dup.id!==a.id){ toast("Ten kolczyk już jest w stadzie: "+label(dup)); return; }
     var rec=n?{id:uid()}:a;
-    rec.ear=ear; rec.name=name; rec.born=$("fBorn").value; rec.sex=segVal("fSex"); rec.a2=segVal("fA2"); rec.breed=$("fBreed").value.trim();
+    rec.nr=nr; rec.nrTmp=nr?tmp:false; rec.ear=ear; rec.name=name; rec.born=$("fBorn").value; rec.sex=segVal("fSex"); rec.a2=segVal("fA2"); rec.breed=$("fBreed").value.trim();
     rec.father=$("fFather").value.trim(); rec.mother=$("fMother").value.replace(/\s/g,"").toUpperCase(); rec.notes=$("fNotes").value.trim();
     if(!n){ rec.out=$("fOut").value; rec.outDate=rec.out?$("fOutDate").value:""; }
     put("a",rec); closeModal(); toast("Zapisano"+(ear&&!earOk(ear)?" (uwaga: nietypowy format kolczyka)":""));
@@ -508,7 +525,7 @@ function renderSettings(){
     '<input type="file" id="sFile" accept=".csv,.txt,.json" style="display:none">'+
     '<div class="two"><button class="btn" id="sImp">Importuj plik</button><button class="btn sec" id="sCsv">Eksport CSV</button></div>'+
     '<button class="btn sec wide" id="sJson">Pełna kopia zapasowa (JSON)</button>'+
-    '<p style="font-size:13px;color:var(--mut);line-height:1.45;margin-top:10px">Dane z hali udojowej: plik CSV z kolumnami <b>numer krowy lub kolczyk</b>, <b>data</b> i <b>mleko (kg)</b>. Kilka udojów z jednego dnia sumuję. Numer z hali dopasowuję do końcówki kolczyka albo imienia.</p></div>';
+    '<p style="font-size:13px;color:var(--mut);line-height:1.45;margin-top:10px">Dane z hali udojowej: plik CSV z kolumnami <b>numer krowy lub kolczyk</b>, <b>data</b> i <b>mleko (kg)</b>. Kilka udojów z jednego dnia sumuję. Numer z hali dopasowuję najpierw do <b>numeru w oborze</b>, potem do końcówki kolczyka albo imienia.</p></div>';
   if(APP && Android.setKeepScreenOn) h+='<div class="card"><div class="ct">Tablet w oborze</div><label class="f" style="display:flex;align-items:center;font-size:15px;color:var(--txt)"><input type="checkbox" id="sKeep" style="width:auto;margin-right:10px"'+(C.keepOn?" checked":"")+'> Ekran zawsze włączony (tryb ścienny)</label></div>';
   h+='<div class="card" style="font-size:13px;color:var(--mut);line-height:1.5">Stado v1 · zwierząt w ewidencji: '+animals(false).length+' · zdarzeń: '+Object.keys(db.e).length+
     '<br>Terminy (ruje, zasuszenie, wycielenia) są szacunkowe i liczone z Twoich wpisów. Karencje zawsze sprawdzaj z ulotką leku i lekarzem weterynarii.</div>';
@@ -534,8 +551,8 @@ function saveOut(name, text, mime){
 }
 function csvCell(v){ v=String(v==null?"":v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 function exportCsv(){
-  var rows=[["kolczyk","imie","data_urodzenia","plec","rasa","matka","ojciec","a2","status","ostatnie_wycielenie","dni_laktacji","cielnosc","przewid_wycielenie","karencja_mleko_do","ostatnie_mleko_kg"]];
-  animals(true).map(info).forEach(function(r){ var a=r.a; rows.push([a.ear,a.name,a.born,a.sex==="M"?"M":"F",a.breed,a.mother,a.father,a.a2,r.status,r.lastCalv||"",r.dim!==undefined?r.dim:"",r.preg,r.expCalv||"",r.wMilk?r.wMilk.until:"",r.lastMilk?r.lastMilk.kg:""]); });
+  var rows=[["nr","nr_tymczasowy","kolczyk","imie","data_urodzenia","plec","rasa","matka","ojciec","a2","status","ostatnie_wycielenie","dni_laktacji","cielnosc","przewid_wycielenie","karencja_mleko_do","ostatnie_mleko_kg"]];
+  animals(true).map(info).forEach(function(r){ var a=r.a; rows.push([a.nr||"",a.nrTmp?"tak":"",a.ear,a.name,a.born,a.sex==="M"?"M":"F",a.breed,a.mother,a.father,a.a2,r.status,r.lastCalv||"",r.dim!==undefined?r.dim:"",r.preg,r.expCalv||"",r.wMilk?r.wMilk.until:"",r.lastMilk?r.lastMilk.kg:""]); });
   saveOut("stado_"+today()+".csv", rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n"), "text/csv");
 }
 function exportJson(){ saveOut("stado_kopia_"+today()+".json", JSON.stringify({app:"stado",v:1,a:db.a,e:db.e,cfg:db.cfg}), "application/json"); }
@@ -566,16 +583,17 @@ function importText(text, name){
   // --- dane z hali udojowej: kolumna z mlekiem + data ---
   var cKg=col(["mleko","wydajn","kg","litr","milk","yield"]), cDt=col(["data","date","dzień","dzien","day"]);
   if(cKg>=0){ importMilk(rows, cKg, cDt, col(["kolczyk","ear","tag","identyf"]), col(["numer","nr","krowa","cow","respond","id"]), col(["imie","imię","nazwa","name"])); return; }
-  var cEar=col(["kolczyk","numeridentyfikacyjny","numerzwierz","identyfikator","ear","tag","numer"]), cName=col(["imie","imię","nazwa","name"]),
+  var cEar=col(["kolczyk","numeridentyfikacyjny","numerzwierz","identyfikator","ear","tag"]), cNr=col(["nrwoborze","numerwoborze","nrkrowy","numerkrowy","nr","numer","stanowisko"]), cName=col(["imie","imię","nazwa","name"]),
       cBorn=col(["dataurodz","urodz","born","birth"]), cSex=col(["płeć","plec","sex"]), cBreed=col(["rasa","breed"]), cMother=col(["matk","mother","dam"]),
       cFather=col(["ojciec","buhaj","father","sire"]), cA2=col(["a2","kazein","casein"]);
-  if(cEar<0){ // spróbuj znaleźć kolumnę z PL + cyfry
-    for(var c=0;c<rows[1].length;c++) if(/^PL\d{12}$/i.test((rows[1][c]||"").replace(/\s/g,""))){ cEar=c; break; } }
-  if(cEar<0 && cName<0){ toast("Nie rozpoznano kolumn – potrzebny jest kolczyk lub imię"); return; }
+  for(var c=0;c<rows[1].length;c++) if(/^PL\d{12}$/i.test((rows[1][c]||"").replace(/\s/g,""))){ if(cNr===c) cNr=-1; if(cEar<0) cEar=c; break; }
+  if(cNr===cEar) cNr=-1;
+  if(cEar<0 && cName<0 && cNr<0){ toast("Nie rozpoznano kolumn – potrzebny numer, kolczyk lub imię"); return; }
   var add=0, upd=0;
   for(var r=1;r<rows.length;r++){ var R=rows[r], g=function(i){ return i>=0?(R[i]||"").trim():""; };
-    var ear=g(cEar).replace(/\s/g,"").toUpperCase(), nm=g(cName); if(!ear&&!nm) continue;
-    var ex=ear?byEar(ear):null, rec=ex||{id:uid(),a2:""};
+    var ear=g(cEar).replace(/\s/g,"").toUpperCase(), nm=g(cName), nrv=g(cNr).replace(/^[#]/,""), tmpv=/^t/i.test(nrv); nrv=nrv.replace(/^t/i,""); if(!ear&&!nm&&!nrv) continue;
+    var ex=ear?byEar(ear):(nrv?byNr(nrv,tmpv):null), rec=ex||{id:uid(),a2:""};
+    if(nrv){ rec.nr=nrv; rec.nrTmp=tmpv; }
     rec.ear=ear||rec.ear||""; if(nm) rec.name=nm; var b=normDate(g(cBorn)); if(b) rec.born=b;
     var sx=g(cSex).toUpperCase(); if(sx) rec.sex=(/^(M|B|BYK|SAMIEC|XY)/.test(sx)?"M":"F"); else if(!rec.sex) rec.sex="F";
     if(g(cBreed)) rec.breed=g(cBreed); if(g(cMother)) rec.mother=g(cMother).replace(/\s/g,"").toUpperCase(); if(g(cFather)) rec.father=g(cFather);
@@ -589,6 +607,7 @@ function findCow(ear, num, name){
   ear=(ear||"").replace(/\s/g,"").toUpperCase(); num=(num||"").replace(/\s/g,"").toUpperCase(); name=(name||"").trim().toLowerCase();
   if(ear){ var a=byEar(ear); if(a) return a; }
   var key=num||ear;
+  if(num && /^\d{1,4}$/.test(num)){ var bn=byNr(String(+num),false); if(bn) return bn; }
   if(key){
     if(/^PL\d{12}$/.test(key)){ var b=byEar(key); if(b) return b; }
     // numer w hali = zwykle końcówka kolczyka (4–5 cyfr) albo imię/numer krowy
