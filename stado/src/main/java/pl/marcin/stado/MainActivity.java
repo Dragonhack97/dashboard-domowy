@@ -50,6 +50,11 @@ public class MainActivity extends Activity {
 
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageFinished(WebView v, String url) {
+                if (pendingCow != null) { openCow(pendingCow); pendingCow = null; }
+            }
+
+            @Override
             @SuppressWarnings("deprecation")
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
                 if (url.startsWith("file:")) return false;
@@ -76,6 +81,22 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(), "Android");
         web.loadUrl("file:///android_asset/stado.html");
+        pendingCow = getIntent() != null ? getIntent().getStringExtra("cow") : null;
+    }
+
+    private String pendingCow;
+
+    @Override
+    protected void onNewIntent(Intent it) {
+        super.onNewIntent(it);
+        String cow = it.getStringExtra("cow");
+        if (cow != null) openCow(cow);
+    }
+
+    private void openCow(final String id) {
+        main.postDelayed(new Runnable() { @Override public void run() {
+            web.evaluateJavascript("window.openCow && window.openCow(" + org.json.JSONObject.quote(id) + ")", null);
+        } }, 400);
     }
 
     @Override
@@ -146,6 +167,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void shareText(final String name, final String text, String mime) {
             main.post(new Runnable() { @Override public void run() { saveFile(name, text); } });
+        }
+
+        @JavascriptInterface
+        public void scheduleAlerts(String json) {
+            Alerty.zaplanuj(MainActivity.this, json);
         }
 
         @JavascriptInterface

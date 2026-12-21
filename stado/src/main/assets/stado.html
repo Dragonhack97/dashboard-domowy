@@ -94,6 +94,53 @@ label.f{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:10p
 #modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(30,25,15,.45);z-index:30;display:none;align-items:flex-end;justify-content:center}
 #modal .sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 22px}
 #modal h3{font-size:20px;margin-bottom:4px}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:10px}
+.qbtn{background:var(--card2);border:none;border-radius:14px;padding:16px 4px;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.qbtn .i{font-size:30px;margin-bottom:6px}
+.qbtn:active,.keypad button:active{transform:scale(.96)}
+.pad-top{display:flex;align-items:center;margin:12px 0}
+.typed{min-width:110px;height:64px;border-radius:14px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;background:#fff}
+.typed.ok{border-color:var(--acc);color:var(--acc)}
+.match{flex:1;margin-left:12px;font-weight:600;font-size:15px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}
+.keypad button{height:58px;border:none;border-radius:12px;background:var(--card2);font-size:26px;font-weight:700;cursor:pointer}
+.keypad button.on{background:var(--warn);color:#fff}
+.btn.big{padding:16px;font-size:18px}
+.pick{display:flex;flex-wrap:wrap;margin-top:6px}
+.pchip{background:var(--acc);color:#fff;border-radius:99px;padding:6px 12px;margin:0 6px 6px 0;font-weight:700;font-size:15px}
+.pchip b{margin-left:6px;opacity:.8;cursor:pointer}
+.row.sel{background:#e7f1e3;border-radius:10px}
+.sticky{position:sticky;bottom:-22px;background:var(--card);padding:10px 0 4px;margin-bottom:-10px}
+.dchips{display:flex;margin-bottom:6px}
+.dchips button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px;margin-right:6px;font-weight:600;font-size:14px}
+.dchips button:last-child{margin-right:0}
+.calhead{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:8px}
+.calhead button{background:var(--card2);border:none;width:42px;height:42px;border-radius:50%;font-size:24px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);grid-gap:4px}
+.cw{text-align:center;font-size:12px;color:var(--mut);font-weight:700}
+.cd{min-height:58px;border-radius:10px;background:var(--card2);padding:4px 2px;text-align:center;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center}
+.cd b{font-size:14px}
+.cd.past{opacity:.55}
+.cd.td{outline:2px solid var(--acc)}
+.cd.sel{background:var(--acc);color:#fff}
+.cb{font-size:11px;font-weight:700;border-radius:6px;padding:0 3px;margin-top:2px;white-space:nowrap}
+.cb.c1{background:#dcebd5;color:#2f6a24}.cb.c2{background:#ece3f4;color:var(--pur)}.cb.c3{background:#dfeaf5;color:var(--blue)}
+.cd .dot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--mut)}
+.bars{display:flex;align-items:flex-end;height:150px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;cursor:pointer}
+.bcol{flex:1;width:70%;display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;background:var(--card2)}
+.bcol i{display:block;width:100%}
+.b1{background:var(--acc2)} .b2{background:#c9dcb9}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.bv{font-size:13px;font-weight:700;height:18px}
+.bl{font-size:11px;color:var(--mut);margin-top:3px}
+#tour{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60}
+.tour-dim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(20,15,5,.6)}
+.tour-hl{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,15,5,.6);border:3px solid #ffd36b;pointer-events:none}
+.tour-card{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,460px);width:92vw;max-width:460px;background:var(--card);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.tour-card h3{font-size:20px;margin:4px 0 6px}
+.tour-card p{font-size:15px;line-height:1.5}
+.tour-n{font-size:12px;color:var(--mut);font-weight:700}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#2b2a24;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;display:none;max-width:90vw;text-align:center}
 
 @media (min-width:900px){
@@ -108,8 +155,8 @@ label.f{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:10p
 <nav>
   <button data-v="today" class="on"><span class="i">☀</span>Dziś</button>
   <button data-v="herd"><span class="i">🐄</span>Stado</button>
-  <button data-v="add" class="plus"><span class="i">+</span>Dodaj</button>
-  <button data-v="repro"><span class="i">♀</span>Rozród</button>
+  <button data-v="add" class="plus"><span class="i">+</span>Wpis</button>
+  <button data-v="cal"><span class="i">📅</span>Kalendarz</button>
   <button data-v="settings"><span class="i">⚙</span>Więcej</button>
 </nav>
 <div id="modal"><div class="sheet" id="sheet"></div></div>
@@ -134,7 +181,7 @@ function load(){
 function persist(){ try{ localStorage.setItem(DBKEY, JSON.stringify(db)); }catch(e){ toast("Brak miejsca w pamięci!"); } }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function put(kind, rec){
-  rec.updated = Date.now(); db[kind][rec.id]=rec; db.pending[kind+":"+rec.id]=rec; persist(); scheduleSync(1500);
+  rec.updated = Date.now(); db[kind][rec.id]=rec; db.pending[kind+":"+rec.id]=rec; persist(); scheduleSync(1500); if(typeof scheduleAlerts==="function") scheduleAlerts();
 }
 function animals(includeOut){ var r=[]; for(var k in db.a){ var a=db.a[k]; if(a.deleted) continue; if(!includeOut && a.out) continue; r.push(a);} return r; }
 function eventsOf(aid){ var r=[]; for(var k in db.e){ var e=db.e[k]; if(!e.deleted && e.aid===aid) r.push(e);} r.sort(function(x,y){ return x.date<y.date?-1:(x.date>y.date?1:(x.updated-y.updated)); }); return r; }
@@ -227,16 +274,16 @@ function setTitle(t, back){ $("title").textContent=t; $("backBtn").style.display
 function nav(v, push){
   if(push!==false && view!==v) stack.push(view);
   view=v; render();
-  var btns=document.querySelectorAll("nav button"); for(var i=0;i<btns.length;i++) btns[i].className=(btns[i].getAttribute("data-v")===v.split(":")[0]?"on":"")+(btns[i].getAttribute("data-v")==="add"?" plus":"");
+  var btns=document.querySelectorAll("nav button"); for(var i=0;i<btns.length;i++) btns[i].className=(btns[i].getAttribute("data-v")===(v==="repro"?"cal":v.split(":")[0])?"on":"")+(btns[i].getAttribute("data-v")==="add"?" plus":"");
   window.scrollTo(0,0);
 }
 function back(){ closeModal(); if(stack.length){ view=stack.pop(); render(); } else nav("today",false); }
 window.onBack = function(){ if($("modal").style.display==="flex"){ closeModal(); return true; } if(stack.length){ back(); return true; } return false; };
 $("backBtn").onclick=back;
-(function(){ var b=document.querySelectorAll("nav button"); for(var i=0;i<b.length;i++) (function(btn){ btn.onclick=function(){ stack=[]; var v=btn.getAttribute("data-v"); if(v==="add"){ openAnimalForm(null); return; } nav(v,false); }; })(b[i]); })();
+(function(){ var b=document.querySelectorAll("nav button"); for(var i=0;i<b.length;i++) (function(btn){ btn.onclick=function(){ stack=[]; var v=btn.getAttribute("data-v"); if(v==="add"){ openQuick(); return; } nav(v,false); }; })(b[i]); })();
 function render(){
   var v=view.split(":");
-  if(v[0]==="today") renderToday(); else if(v[0]==="herd") renderHerd(); else if(v[0]==="repro") renderRepro();
+  if(v[0]==="today") renderToday(); else if(v[0]==="herd") renderHerd(); else if(v[0]==="repro") renderRepro(); else if(v[0]==="cal") renderCalendar();
   else if(v[0]==="settings") renderSettings(); else if(v[0]==="cow") renderCow(v[1]);
 }
 function rowHtml(r, side, sub){
@@ -268,7 +315,10 @@ function renderToday(){
     r.irzTodo.forEach(function(e){ var dl=addD(e.date,7); irzS.push([dl, rowHtml(r,'<b>do '+fds(dl)+'</b>'+rel(dl),"wycielenie "+fd(e.date))]); });
   });
   function srt(l){ return l.sort(function(x,y){return x[0]<y[0]?-1:1;}).map(function(x){return x[1];}); }
-  var h='<div class="stats">'+
+  var urgent=all.filter(function(r){ return r.expCalv && r.preg!=="niecielna" && diff(t,r.expCalv)<=1; }).sort(function(a,b){ return a.expCalv<b.expCalv?-1:1; });
+  var h='';
+  if(urgent.length) h+='<div class="card" style="border-left:5px solid var(--red)"><div class="ct red">🐮 Termin wycielenia – dziś, jutro lub po terminie</div>'+urgent.map(function(r){ var n=diff(t,r.expCalv); return rowHtml(r,'<b>'+(n<0?(-n)+' dni po':(n===0?'dziś':'jutro'))+'</b>'+fds(r.expCalv), r.status==="Jałówka"?"jałówka – pierwsze wycielenie":(r.calvings+1)+". wycielenie"); }).join("")+'</div>';
+  h+='<div class="stats">'+
     '<div class="st"><b>'+cnt.dojna+'</b><span>dojne</span></div><div class="st"><b>'+cnt.zas+'</b><span>zasuszone</span></div>'+
     '<div class="st"><b>'+cnt.jal+'</b><span>jałówki</span></div><div class="st"><b>'+cnt.ciel+'</b><span>cielęta</span></div>'+
     '<div class="st"><b>'+cnt.byk+'</b><span>byki / opas</span></div><div class="st"><b>'+cnt.a2d+'<small style="font-size:14px;color:var(--mut)"> / '+cnt.a2+'</small></b><span>A2A2 dojne / wszystkie</span></div></div>';
@@ -331,6 +381,7 @@ function fillHerd(){
 /* ---------- ROZRÓD ---------- */
 function renderRepro(){
   setTitle("Rozród", false);
+  var segH='<div class="seg" style="margin-bottom:12px"><button id="toCal">📅 Kalendarz</button><button class="on">♀ Rozród</button></div>';
   var t=today(), all=animals(false).map(info).filter(function(r){ return r.female && (r.status==="Dojna"||r.status==="Zasuszona"||r.status==="Jałówka"); });
   var preg=[], ins=[], open=[];
   all.forEach(function(r){
@@ -342,9 +393,12 @@ function renderRepro(){
   var avgIns=0,n=0; all.forEach(function(r){ if(r.preg==="cielna"){ avgIns+=r.insCount; n++; } });
   var h='<div class="stats"><div class="st"><b>'+preg.length+'</b><span>cielne</span></div><div class="st"><b>'+ins.length+'</b><span>czekają na badanie</span></div>'+
     '<div class="st"><b>'+open.length+'</b><span>jałowe / do krycia</span></div><div class="st"><b>'+(n?(avgIns/n).toFixed(1):"–")+'</b><span>insem. na ciążę</span></div></div>';
+  h=segH+h;
+  var noHeat=[]; all.forEach(function(r){ if(r.status==="Dojna" && r.dim>=42 && !r.lastIns && !r.ev.some(function(e){ return e.type==="heat" && e.date>r.lastCalv; })) noHeat.push([String(1000-r.dim), rowHtml(r,'<b>'+r.dim+' dni</b>po wycieleniu','bez rui od wycielenia')]); });
+  if(noHeat.length) h+=section("⚠ Brak rui 42+ dni po wycieleniu","warn",srt(noHeat));
   h+='<div class="cols"><div>'+section("Cielne – wg terminu wycielenia","grn",srt(preg))+'</div><div>'+
      section("Po inseminacji, niezbadane","blue",srt(ins))+section("Niecielne / do krycia","red",srt(open,true))+'</div></div>';
-  $("view").innerHTML=h; bindRows();
+  $("view").innerHTML=h; bindRows(); $("toCal").onclick=function(){ view="cal"; render(); };
 }
 
 /* ---------- KARTA ZWIERZĘCIA ---------- */
@@ -449,61 +503,250 @@ function openAnimalForm(a){
   if(!n) $("fDel").onclick=function(){ if(confirm("Usunąć "+label(a)+" całkowicie z ewidencji? (Sprzedaż/padnięcie zapisz jako wycofanie)")){ a.deleted=true; put("a",a); closeModal(); back(); } };
 }
 
-function openEventForm(a, type, ev){
-  var r=info(a), e=ev||{type:type,date:today()}, T=ET[type];
-  var h='<h3>'+T.i+' '+T.n+'</h3><div style="color:var(--mut);font-size:14px">'+esc(label(a))+'</div>'+
-    '<label class="f">Data</label><input type="date" id="eDate" value="'+e.date+'">';
+function openEventForm(list, type, ev){
+  if(!(list instanceof Array)) list=[list];
+  var a=list[0], multi=list.length>1, r=info(a), e=ev||{type:type,date:today()}, T=ET[type];
+  var who = multi ? '<div class="pick">'+list.map(function(x){ return '<span class="pchip">'+esc(x.nr?nrTxt(x):(x.name||shortEar(x.ear)))+'</span>'; }).join("")+'</div>'
+                  : '<div style="color:var(--mut);font-size:14px">'+esc(label(a))+'</div>';
+  var h='<h3>'+T.i+' '+T.n+(multi?' <span style="color:var(--mut);font-size:15px">· '+list.length+' szt.</span>':'')+'</h3>'+who+
+    '<label class="f">Data</label><div class="dchips"><button type="button" data-d="0">Dziś</button><button type="button" data-d="-1">Wczoraj</button><button type="button" data-d="-2">Przedwczoraj</button></div>'+
+    '<input type="date" id="eDate" value="'+e.date+'">';
   if(type==="insem"){
-    h+='<label class="f">Buhaj (nazwa / kod)</label><input type="text" id="eBull" value="'+esc(e.bull||r.lastInsBull||"")+'" list="bulls">'+bullList()+
-      '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eBullA2" style="width:auto;margin-right:8px"'+(e.bullA2?" checked":"")+'> Buhaj A2A2</label>'+
+    h+='<label class="f">Buhaj (nazwa / kod)</label><input type="text" id="eBull" value="'+esc(e.bull||lastBull()||"")+'" list="bulls">'+bullList()+
+      '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eBullA2" style="width:auto;margin-right:8px"'+((e.bullA2||(!ev&&lastBullA2()))?" checked":"")+'> Buhaj A2A2</label>'+
       '<label class="f">Inseminator</label><input type="text" id="eWho" value="'+esc(e.who||lastWho())+'">';
   }
-  if(type==="preg") h+='<label class="f">Wynik</label>'+seg("eRes",[["+","✔ cielna"],["-","✘ niecielna"]],e.result||"+")+'<label class="f">Kto badał</label><input type="text" id="eWho" value="'+esc(e.who||"")+'">';
+  if(type==="preg") h+='<label class="f">Wynik'+(multi?' (dla wszystkich wybranych)':'')+'</label>'+seg("eRes",[["+","✔ cielna"],["-","✘ niecielna"]],e.result||"+")+'<label class="f">Kto badał</label><input type="text" id="eWho" value="'+esc(e.who||"")+'">';
   if(type==="calving"){
     var pred="";
     if(a.a2==="A2A2"){ var ins=r.ev.filter(function(x){return x.type==="insem";}).pop(); if(ins&&ins.bullA2) pred="A2A2"; }
+    var recentCalv=r.lastCalv && diff(r.lastCalv,today())<280;
+    if(recentCalv && !ev) h+='<div class="alert" style="margin-top:10px">Uwaga: ta krowa cieliła się '+fd(r.lastCalv)+' (mniej niż 280 dni temu). Sprawdź, czy to właściwa krowa.</div>';
     h+='<label class="f">Płeć cielęcia</label>'+seg("eCSex",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe / brak"]],e.calfSex||"F")+
       '<label class="f">Kolczyk cielęcia (można dopisać później)</label><input type="text" id="eCalfEar" value="'+esc(e.calfEar||"")+'" placeholder="PL…">'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eHard" style="width:auto;margin-right:8px"'+(e.hard?" checked":"")+'> Poród trudny / z pomocą</label>'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eIrz" style="width:auto;margin-right:8px"'+(e.irz?" checked":"")+'> Zgłoszone do IRZplus</label>'+
-      (!ev?'<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eAddCalf" checked style="width:auto;margin-right:8px"> Dodaj cielę do ewidencji'+(pred?' (matka i buhaj A2A2 → cielę prawdopodobnie A2A2)':'')+'</label>':'');
+      (!ev?'<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eAddCalf" checked style="width:auto;margin-right:8px"> Dodaj cielę do ewidencji (z numerem tymczasowym)'+(pred?' – matka i buhaj A2A2 → cielę prawdopodobnie A2A2':'')+'</label>':'');
   }
   if(type==="treat"||type==="vacc"){
     h+='<label class="f">'+(type==="treat"?"Choroba / powód":"Zabieg")+'</label><input type="text" id="eDiag" value="'+esc(e.diag||"")+'" list="diags">'+diagList()+
       '<label class="f">Lek / preparat</label><input type="text" id="eDrug" value="'+esc(e.drug||"")+'" list="drugs">'+drugList()+
-      '<div class="two"><div><label class="f">Karencja mleko (dni)</label><input type="number" id="eMilk" min="0" value="'+esc(e.milkDays||"")+'"></div>'+
-      '<div><label class="f">Karencja mięso (dni)</label><input type="number" id="eMeat" min="0" value="'+esc(e.meatDays||"")+'"></div></div>'+
-      '<div style="font-size:12px;color:var(--mut);margin-top:6px">Karencję liczę od daty zabiegu. Przy kilku dawkach wpisz datę ostatniej. Zawsze sprawdź ulotkę i zalecenia lekarza weterynarii.</div>';
+      '<div class="two"><div><label class="f">Karencja mleko (dni)</label><input type="number" id="eMilk" min="0" inputmode="numeric" value="'+esc(e.milkDays||"")+'"></div>'+
+      '<div><label class="f">Karencja mięso (dni)</label><input type="number" id="eMeat" min="0" inputmode="numeric" value="'+esc(e.meatDays||"")+'"></div></div>'+
+      '<div style="font-size:12px;color:var(--mut);margin-top:6px">Po wybraniu leku z listy podpowiem karencje z Twojego poprzedniego wpisu. Karencję liczę od daty zabiegu – przy kilku dawkach wpisz datę ostatniej. Zawsze sprawdź ulotkę i zalecenia lekarza weterynarii.</div>';
   }
-  if(type==="milk") h+='<label class="f">Mleko (kg / dzień)</label><input type="number" id="eKg" step="0.1" value="'+esc(e.kg||"")+'">';
+  if(type==="milk") h+='<label class="f">Mleko (kg / dzień)</label><input type="number" id="eKg" step="0.1" inputmode="decimal" value="'+esc(e.kg||"")+'">';
   h+='<label class="f">Uwagi</label><input type="text" id="eText" value="'+esc(e.text||"")+'">';
-  h+='<button class="btn wide" id="eSave">Zapisz</button>';
+  h+='<button class="btn wide big" id="eSave">Zapisz'+(multi?' ('+list.length+' szt.)':'')+'</button>';
   openModal(h); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex");
+  var dc=document.querySelectorAll(".dchips button"); for(var i=0;i<dc.length;i++) dc[i].onclick=function(){ $("eDate").value=addD(today(),+this.getAttribute("data-d")); };
+  if($("eBull")) $("eBull").onchange=function(){ var bn=this.value.trim().toLowerCase(), last=null; for(var k in db.e){ var x=db.e[k]; if(!x.deleted&&x.type==="insem"&&(x.bull||"").toLowerCase()===bn&&(!last||x.updated>last.updated)) last=x; } $("eBullA2").checked=last?!!last.bullA2:false; };
+  if($("eDrug")) $("eDrug").onchange=function(){ var d=this.value.trim().toLowerCase(); if(!d) return; var last=null;
+    for(var k in db.e){ var x=db.e[k]; if(!x.deleted && x.drug && x.drug.toLowerCase()===d && (!last||x.date>last.date)) last=x; }
+    if(last){ if(!$("eMilk").value) $("eMilk").value=last.milkDays||""; if(!$("eMeat").value) $("eMeat").value=last.meatDays||""; } };
   $("eSave").onclick=function(){
-    var rec=ev||{id:uid(),aid:a.id,type:type};
-    rec.date=$("eDate").value||today(); rec.text=$("eText").value.trim();
-    if(rec.date>today() && type!=="note"){ if(!confirm("Data jest w przyszłości. Zapisać mimo to?")) return; }
-    if(type==="insem"){ rec.bull=$("eBull").value.trim(); rec.bullA2=$("eBullA2").checked; rec.who=$("eWho").value.trim(); }
-    if(type==="preg"){ rec.result=segVal("eRes"); rec.who=$("eWho").value.trim(); }
-    if(type==="calving"){ rec.calfSex=segVal("eCSex"); rec.calfEar=$("eCalfEar").value.replace(/\s/g,"").toUpperCase(); rec.hard=$("eHard").checked; rec.irz=$("eIrz").checked; }
-    if(type==="treat"||type==="vacc"){ rec.diag=$("eDiag").value.trim(); rec.drug=$("eDrug").value.trim(); rec.milkDays=$("eMilk").value; rec.meatDays=$("eMeat").value; }
-    if(type==="milk"){ rec.kg=$("eKg").value; if(!rec.kg){ toast("Wpisz ilość mleka"); return; } }
-    put("e",rec);
-    if(type==="calving" && !ev && $("eAddCalf") && $("eAddCalf").checked && rec.calfSex!=="X"){
-      var ins=info(a).ev.filter(function(x){return x.type==="insem" && x.date<rec.date;}).pop();
-      var calf={id:uid(), ear:rec.calfEar, name:"", born:rec.date, sex:rec.calfSex, mother:a.ear||"", father:ins?ins.bull||"":"", breed:a.breed||"",
-        a2:"", notes:(a.a2==="A2A2"&&ins&&ins.bullA2)?"Matka i ojciec A2A2 – prawdopodobnie A2A2 (potwierdź badaniem)":""};
-      put("a",calf);
-    }
-    closeModal(); toast("Zapisano: "+ET[type].n); render();
+    var date=$("eDate").value||today();
+    if(date>today() && type!=="note"){ if(!confirm("Data jest w przyszłości. Zapisać mimo to?")) return; }
+    if(type==="milk" && !$("eKg").value){ toast("Wpisz ilość mleka"); return; }
+    list.forEach(function(an){
+      var rec=ev||{id:uid(),aid:an.id,type:type};
+      rec.date=date; rec.text=$("eText").value.trim();
+      if(type==="insem"){ rec.bull=$("eBull").value.trim(); rec.bullA2=$("eBullA2").checked; rec.who=$("eWho").value.trim(); }
+      if(type==="preg"){ rec.result=segVal("eRes"); rec.who=$("eWho").value.trim(); }
+      if(type==="calving"){ rec.calfSex=segVal("eCSex"); rec.calfEar=$("eCalfEar").value.replace(/\s/g,"").toUpperCase(); rec.hard=$("eHard").checked; rec.irz=$("eIrz").checked; }
+      if(type==="treat"||type==="vacc"){ rec.diag=$("eDiag").value.trim(); rec.drug=$("eDrug").value.trim(); rec.milkDays=$("eMilk").value; rec.meatDays=$("eMeat").value; }
+      if(type==="milk") rec.kg=$("eKg").value;
+      put("e",rec); touch(an.id);
+      if(type==="calving" && !ev && $("eAddCalf") && $("eAddCalf").checked && rec.calfSex!=="X"){
+        var ins=info(an).ev.filter(function(x){return x.type==="insem" && x.date<rec.date;}).pop();
+        var calf={id:uid(), nr:firstFree(true), nrTmp:true, ear:rec.calfEar, name:"", born:rec.date, sex:rec.calfSex, mother:an.ear||"", father:ins?ins.bull||"":"", breed:an.breed||"",
+          a2:"", notes:(an.a2==="A2A2"&&ins&&ins.bullA2)?"Matka i ojciec A2A2 – prawdopodobnie A2A2 (potwierdź badaniem)":""};
+        put("a",calf);
+      }
+    });
+    closeModal(); toast("Zapisano: "+ET[type].n+(multi?" · "+list.length+" szt.":"")); render(); scheduleAlerts();
   };
 }
+function lastBull(){ var b=uniq("bull","insem"); return b.length?b[b.length-1]:""; }
+function lastBullA2(){ var last=null; for(var k in db.e){ var x=db.e[k]; if(!x.deleted&&x.type==="insem"&&(!last||x.updated>last.updated)) last=x; } return last?!!last.bullA2:false; }
 function uniq(field, type){ var s={}, o=[]; for(var k in db.e){ var e=db.e[k]; if(!e.deleted && (!type||e.type===type) && e[field] && !s[e[field]]){ s[e[field]]=1; o.push(e[field]); } } return o.slice(-40); }
 function dl(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(x){return '<option value="'+esc(x)+'">';}).join("")+'</datalist>'; }
 function bullList(){ return dl("bulls",uniq("bull","insem")); }
 function drugList(){ return dl("drugs",uniq("drug")); }
 function diagList(){ return dl("diags",["Mastitis","Zatrzymanie łożyska","Kulawizna","Gorączka mleczna","Ketoza","Biegunka","Zapalenie płuc","Torbiele jajnika","Zasuszanie (antybiotyk)","Odrobaczanie"].concat(uniq("diag"))); }
 function lastWho(){ var w=uniq("who","insem"); return w.length?w[w.length-1]:""; }
+
+/* ---------- OSTATNIO UŻYWANE ---------- */
+function recentIds(){ try{ return JSON.parse(localStorage.getItem("stado_recent"))||[]; }catch(e){ return []; } }
+function touch(id){ var r=recentIds().filter(function(x){return x!==id;}); r.unshift(id); try{ localStorage.setItem("stado_recent",JSON.stringify(r.slice(0,10))); }catch(e){} }
+
+/* ---------- SZYBKI WPIS ---------- */
+var QTYPES=[["calving",0],["heat",1],["insem",1],["preg",1],["dry",1],["treat",1],["milk",0],["vacc",1],["note",1]];
+function openQuick(){
+  var h='<h3>Szybki wpis</h3><div style="color:var(--mut);font-size:14px;margin-bottom:12px">Co chcesz zapisać?</div><div class="qgrid">';
+  QTYPES.forEach(function(t){ h+='<button class="qbtn" data-qt="'+t[0]+'"><span class="i">'+ET[t[0]].i+'</span>'+ET[t[0]].n.replace(" / zabieg","")+'</button>'; });
+  h+='<button class="qbtn" data-qt="new"><span class="i">➕</span>Nowe zwierzę</button></div>';
+  openModal(h);
+  var b=document.querySelectorAll("[data-qt]"); for(var i=0;i<b.length;i++) b[i].onclick=function(){ var t=this.getAttribute("data-qt"); if(t==="new"){ closeModal(); openAnimalForm(null); } else pickCows(t,[]); };
+}
+function suggestFor(type){
+  var t=today(), all=animals(false).map(info), out=[];
+  all.forEach(function(r){ var s=null;
+    if(type==="calving" && r.expCalv && r.preg!=="niecielna" && Math.abs(diff(t,r.expCalv))<=21) s=[r.expCalv,"wycielenie "+rel(r.expCalv)];
+    if((type==="heat"||type==="insem") && r.nextHeat && Math.abs(diff(t,r.nextHeat))<=3) s=[r.nextHeat,"ruja "+rel(r.nextHeat)];
+    if((type==="heat"||type==="insem") && !s && r.ready) s=["9"+(r.a.nr||""),"gotowa do krycia"];
+    if(type==="preg" && r.checkDue) s=[r.lastIns, diff(r.lastIns,t)+" dni po insem."];
+    if(type==="dry" && r.dryDue && diff(t,r.dryDue)<=14) s=[r.dryDue,"zasuszenie "+rel(r.dryDue)];
+    if(s) out.push({r:r,k:s[0],why:s[1]}); });
+  out.sort(function(x,y){ return x.k<y.k?-1:1; });
+  var seen={}; out.forEach(function(o){ seen[o.r.a.id]=1; });
+  recentIds().forEach(function(id){ var a=db.a[id]; if(a&&!a.deleted&&!a.out&&!seen[id]){ out.push({r:info(a),why:"ostatnio"}); seen[id]=1; } });
+  return out.slice(0,14);
+}
+function pickCows(type, sel){
+  var multi=QTYPES.filter(function(q){return q[0]===type;})[0][1]===1, typed="", tmp=false;
+  function cowByTyped(){ if(!typed) return null; return byNr(typed,tmp); }
+  function draw(){
+    var m=cowByTyped();
+    var h='<h3>'+ET[type].i+' '+ET[type].n+'</h3><div style="color:var(--mut);font-size:14px">'+(multi?"Wybierz jedną lub kilka krów":"Wybierz krowę")+' – wpisz numer albo stuknij na liście</div>'+
+      '<div class="pad-top"><div class="typed'+(m?" ok":"")+'">'+(typed?(tmp?"T":"")+typed:'<span style="color:var(--mut)">nr</span>')+'</div><div class="match">'+(m?esc(label(m)):(typed?'<span style="color:var(--red)">brak krowy o tym numerze</span>':''))+'</div></div>'+
+      '<div class="keypad">';
+    ["1","2","3","4","5","6","7","8","9","T","0","⌫"].forEach(function(k){ h+='<button type="button" data-k="'+k+'"'+(k==="T"&&tmp?' class="on"':'')+'>'+k+'</button>'; });
+    h+='</div><button class="btn wide big" id="pAdd"'+(m?'':' disabled style="opacity:.45"')+'>'+(multi?'Dodaj do listy':'Wybierz')+'</button>';
+    if(sel.length) h+='<div class="pick" style="margin-top:12px">'+sel.map(function(a,i){ return '<span class="pchip">'+esc(a.nr?nrTxt(a):(a.name||shortEar(a.ear)))+' <b data-rm="'+i+'">✕</b></span>'; }).join("")+'</div>';
+    var sg=suggestFor(type);
+    h+='<input type="text" id="pSearch" placeholder="…albo szukaj po imieniu / kolczyku" style="margin-top:12px"><div id="pRes"></div>';
+    if(sg.length) h+='<div class="ct" style="margin-top:12px">Podpowiedzi</div>'+sg.map(function(o){ var a=o.r.a, on=sel.indexOf(a)>=0;
+      return '<div class="row'+(on?' sel':'')+'" data-pick="'+a.id+'">'+nrBadge(a)+'<div class="main"><b>'+esc(a.name||"bez imienia")+'</b><small>'+esc(o.why)+'</small></div><div class="side" style="font-size:22px">'+(on?'✔':'')+'</div></div>'; }).join("");
+    if(multi) h+='<div style="height:70px"></div><div class="sticky"><button class="btn wide big" id="pNext"'+(sel.length?'':' disabled style="opacity:.45"')+'>Dalej ('+sel.length+')</button></div>';
+    $("sheet").innerHTML=h;
+    var keys=document.querySelectorAll("[data-k]"); for(var i=0;i<keys.length;i++) keys[i].onclick=function(){ var k=this.getAttribute("data-k");
+      if(k==="⌫") typed=typed.slice(0,-1); else if(k==="T") tmp=!tmp; else if(typed.length<4) typed+=k; draw(); };
+    $("pAdd").onclick=function(){ var c=cowByTyped(); if(!c) return; add(c); typed=""; tmp=false; };
+    var pk=document.querySelectorAll("[data-pick]"); for(var j=0;j<pk.length;j++) pk[j].onclick=function(){ add(db.a[this.getAttribute("data-pick")]); };
+    var rm=document.querySelectorAll("[data-rm]"); for(var q=0;q<rm.length;q++) rm[q].onclick=function(ev){ ev.stopPropagation(); sel.splice(+this.getAttribute("data-rm"),1); draw(); };
+    if($("pNext")) $("pNext").onclick=function(){ if(sel.length) openEventForm(sel,type); };
+    $("pSearch").oninput=function(){ var q=this.value.trim().toLowerCase(); if(q.length<2){ $("pRes").innerHTML=""; return; }
+      var res=animals(false).filter(function(a){ return ((a.name||"")+" "+(a.ear||"")).toLowerCase().indexOf(q)>=0; }).slice(0,6);
+      $("pRes").innerHTML=res.map(function(a){ return '<div class="row" data-pick2="'+a.id+'">'+nrBadge(a)+'<div class="main"><b>'+esc(a.name||"bez imienia")+'</b><small class="ear">'+esc(a.ear||"")+'</small></div></div>'; }).join("")||'<div class="empty">Nic nie znaleziono</div>';
+      var p2=document.querySelectorAll("[data-pick2]"); for(var z=0;z<p2.length;z++) p2[z].onclick=function(){ add(db.a[this.getAttribute("data-pick2")]); }; };
+  }
+  function add(a){
+    if(!multi){ openEventForm([a],type); return; }
+    var i=sel.indexOf(a); if(i>=0) sel.splice(i,1); else sel.push(a); draw();
+  }
+  $("modal").style.display="flex"; draw();
+}
+
+/* ---------- KALENDARZ ---------- */
+var calM=null, calSel=null;
+function calItems(){
+  var t=today(), map={}, all=animals(false).map(info);
+  function put2(d,o){ (map[d]=map[d]||[]).push(o); }
+  all.forEach(function(r){
+    if(r.expCalv && r.preg!=="niecielna") put2(r.expCalv,{t:"calving",r:r,txt:"wycielenie"+(r.preg==="cielna"?"":" (niepotwierdzona ciąża)"),soft:r.preg!=="cielna"});
+    if(r.dryDue) put2(r.dryDue,{t:"dry",r:r,txt:"zasuszenie"});
+    if(r.lastIns && r.preg==="po inseminacji") put2(addD(r.lastIns,db.cfg.checkFrom),{t:"preg",r:r,txt:"badanie cielności"});
+    if(r.nextHeat) put2(r.nextHeat,{t:"heat",r:r,txt:"spodziewana ruja"});
+    r.ev.forEach(function(e){ if(e.type==="calving"||e.type==="insem"||e.type==="dry") put2(e.date,{t:e.type,r:r,txt:ET[e.type].n.toLowerCase()+" ✓",done:true}); });
+  });
+  return map;
+}
+function renderCalendar(){
+  setTitle("Kalendarz", false);
+  var t=today(); if(!calM) calM=t.slice(0,7)+"-01";
+  var map=calItems(), y=+calM.slice(0,4), m=+calM.slice(5,7)-1;
+  var MN=["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+  var h='<div class="seg" style="margin-bottom:12px"><button class="on">📅 Kalendarz</button><button id="toRepro">♀ Rozród</button></div>';
+  // prognoza wycieleń na 12 miesięcy
+  var months=[], start=new Date(+t.slice(0,4), +t.slice(5,7)-1, 1), all=animals(false).map(info);
+  for(var i=0;i<12;i++){ var d=new Date(start.getFullYear(), start.getMonth()+i, 1); months.push({k:ymd(d).slice(0,7), n:MN[d.getMonth()].slice(0,3), c:0, u:0, j:0}); }
+  all.forEach(function(r){ if(!r.expCalv||r.preg==="niecielna"||r.expCalv<t.slice(0,7)) return; months.forEach(function(mo){ if(r.expCalv.slice(0,7)===mo.k){ if(r.preg==="cielna") mo.c++; else mo.u++; if(r.status==="Jałówka") mo.j++; } }); });
+  var mx=Math.max.apply(null,months.map(function(mo){return mo.c+mo.u;}).concat([1]));
+  h+='<div class="card"><div class="ct">Wycielenia w najbliższych 12 miesiącach</div><div class="bars">';
+  months.forEach(function(mo){ var tot=mo.c+mo.u;
+    h+='<div class="bar" data-mo="'+mo.k+'-01"><div class="bv">'+(tot||"")+'</div><div class="bcol"><i class="b1" style="height:'+(mo.c/mx*100)+'%"></i><i class="b2" style="height:'+(mo.u/mx*100)+'%"></i></div><div class="bl">'+mo.n+'</div></div>'; });
+  h+='</div><div style="font-size:12px;color:var(--mut);margin-top:6px"><span class="lg b1"></span>cielne (potwierdzone) &nbsp; <span class="lg b2"></span>po inseminacji, niezbadane</div></div>';
+  // miesiąc
+  var first=new Date(y,m,1), off=(first.getDay()+6)%7, cnt={calving:0,dry:0,preg:0};
+  for(var k in map) if(k.slice(0,7)===calM.slice(0,7)) map[k].forEach(function(o){ if(!o.done && cnt[o.t]!==undefined) cnt[o.t]++; });
+  h+='<div class="card"><div class="calhead"><button id="cPrev">‹</button><b>'+MN[m]+' '+y+'</b><button id="cNext">›</button></div>'+
+    '<div style="font-size:13px;color:var(--mut);text-align:center;margin:-4px 0 8px">🐮 wycielenia: '+cnt.calving+' · ⏸ zasuszenia: '+cnt.dry+' · 🔎 badania: '+cnt.preg+'</div><div class="cal">';
+  ["Pn","Wt","Śr","Cz","Pt","Sb","Nd"].forEach(function(d){ h+='<div class="cw">'+d+'</div>'; });
+  for(var c=0;c<off;c++) h+='<div></div>';
+  var days=new Date(y,m+1,0).getDate();
+  for(var dd=1; dd<=days; dd++){ var ds=y+"-"+pad(m+1)+"-"+pad(dd), it=(map[ds]||[]).filter(function(o){return !o.done && o.t!=="heat";}), done=(map[ds]||[]).filter(function(o){return o.done;});
+    var ic={}; it.forEach(function(o){ ic[o.t]=(ic[o.t]||0)+1; });
+    h+='<div class="cd'+(ds===t?" td":"")+(ds===calSel?" sel":"")+(ds<t?" past":"")+'" data-day="'+ds+'"><b>'+dd+'</b>'+
+      (ic.calving?'<span class="cb c1">🐮'+ic.calving+'</span>':'')+(ic.dry?'<span class="cb c2">⏸'+ic.dry+'</span>':'')+(ic.preg?'<span class="cb c3">🔎'+ic.preg+'</span>':'')+(done.length?'<span class="dot"></span>':'')+'</div>'; }
+  h+='</div></div>';
+  if(calSel && map[calSel]){
+    var dn=["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"][pd(calSel).getDay()];
+    h+=section(dn+", "+fd(calSel),"grn",map[calSel].map(function(o){ return rowHtml(o.r,'<b>'+ET[o.t].i+'</b>', o.txt); }));
+  } else if(calSel) h+='<div class="card empty">'+fd(calSel)+' – nic zaplanowanego</div>';
+  $("view").innerHTML=h; bindRows();
+  $("toRepro").onclick=function(){ view="repro"; render(); };
+  $("cPrev").onclick=function(){ calM=ymd(new Date(y,m-1,1)); calSel=null; renderCalendar(); };
+  $("cNext").onclick=function(){ calM=ymd(new Date(y,m+1,1)); calSel=null; renderCalendar(); };
+  var cds=document.querySelectorAll("[data-day]"); for(var q=0;q<cds.length;q++) cds[q].onclick=function(){ calSel=this.getAttribute("data-day"); renderCalendar(); };
+  var bs=document.querySelectorAll("[data-mo]"); for(var z=0;z<bs.length;z++) bs[z].onclick=function(){ calM=this.getAttribute("data-mo"); calSel=null; renderCalendar(); };
+}
+
+/* ---------- POWIADOMIENIA ---------- */
+function alertCfg(){ var C=db.cfg; C.notif=C.notif||{on:true,hour:7,calving:true,dry:true,preg:true,heat:false,karencja:true,irz:true}; return C.notif; }
+function computeAlerts(){
+  var N=alertCfg(), t=today(), out={}, all=animals(false).map(info);
+  function add(date, kind, txt, r){ if(!N[kind]) return; if(date<t || diff(t,date)>35) return; var k=date+"|"+kind+"|"+txt; (out[k]=out[k]||{date:date,kind:kind,txt:txt,cows:[]}).cows.push(r.a); }
+  all.forEach(function(r){
+    if(r.expCalv && r.preg!=="niecielna"){
+      add(addD(r.expCalv,-14),"calving","Za 2 tygodnie wycielenie – przygotuj kojec porodowy",r);
+      add(addD(r.expCalv,-3),"calving","Za 3 dni wycielenie",r);
+      add(r.expCalv,"calving","Dziś termin wycielenia",r);
+      add(addD(r.expCalv,3),"calving","3 dni po terminie wycielenia – sprawdź krowę",r);
+    }
+    if(r.dryDue){ add(addD(r.dryDue,-2),"dry","Za 2 dni zasuszenie",r); add(r.dryDue,"dry","Dziś zasuszenie",r); }
+    if(r.lastIns && r.preg==="po inseminacji") add(addD(r.lastIns,db.cfg.checkFrom),"preg","Do badania cielności",r);
+    if(r.nextHeat) add(addD(r.nextHeat,-1),"heat","Jutro spodziewana ruja – obserwuj",r);
+    if(r.wMilk) add(addD(r.wMilk.until,1),"karencja","Koniec karencji – mleko znów do odbioru",r);
+    r.irzTodo.forEach(function(e){ add(addD(e.date,5),"irz","Zgłoś urodzenie do IRZplus (termin 7 dni)",r); });
+  });
+  var list=[]; for(var k in out){ var o=out[k], p=o.date.split("-"), at=new Date(+p[0],+p[1]-1,+p[2],N.hour,0,0).getTime();
+    if(at<Date.now()) continue;
+    var names=o.cows.map(function(a){ return a.nr?"nr "+nrTxt(a):(a.name||shortEar(a.ear)); });
+    list.push({at:at, date:o.date, title:ET[o.kind==="karencja"?"treat":(o.kind==="irz"?"calving":o.kind)].i+" "+o.txt, text:names.join(", "), cow:o.cows.length===1?o.cows[0].id:""}); }
+  list.sort(function(a,b){return a.at-b.at;});
+  return list.slice(0,60);
+}
+var alertT=null;
+function scheduleAlerts(){ clearTimeout(alertT); alertT=setTimeout(function(){
+  if(!(APP && Android.scheduleAlerts)) return;
+  var N=alertCfg(); try{ Android.scheduleAlerts(N.on?JSON.stringify(computeAlerts()):"[]"); }catch(e){} }, 2000); }
+window.openCow=function(id){ if(db.a[id]){ closeModal(); stack=["today"]; view="cow:"+id; render(); } };
+
+/* ---------- SAMOUCZEK ---------- */
+var TOUR=[
+  {s:null, t:"Witaj w aplikacji Stado! 🐄", d:"Pokażę Ci w minutę, co gdzie jest. Możesz to powtórzyć w każdej chwili: Więcej → Samouczek."},
+  {s:'nav button[data-v="today"]', t:"Dziś", d:"Tu codziennie sprawdzasz, co trzeba zrobić: krowy z karencją (mleko nie do odbioru), zasuszenia, wycielenia, ruje, badania cielności i zgłoszenia do IRZplus."},
+  {s:'nav button[data-v="herd"]', t:"Stado", d:"Lista wszystkich zwierząt. Szukasz po numerze z obory (np. 47), imieniu albo końcówce kolczyka. Filtry: dojne, zasuszone, jałówki, cielęta i A2A2. Stuknij krowę, żeby zobaczyć jej kartę i historię."},
+  {s:'nav .plus', t:"Szybki wpis +", d:"Najszybszy sposób zapisu. Wybierasz zdarzenie (np. Inseminacja), wbijasz numery krów na dużej klawiaturze albo stukasz w podpowiedzi – i zapisujesz od razu dla kilku krów. Klawisz T przełącza na numery tymczasowe jałówek."},
+  {s:'nav button[data-v="cal"]', t:"Kalendarz", d:"Ile krów i kiedy się wycieli – na każdy dzień i na 12 miesięcy do przodu. Tu też zakładka Rozród: cielne, czekające na badanie i do krycia."},
+  {s:'nav button[data-v="settings"]', t:"Więcej", d:"Połączenie z komputerem (wspólne dane telefonu i tabletu), powiadomienia, import listy zwierząt i danych z hali udojowej, kopia zapasowa."},
+  {s:'#sync', t:"Synchronizacja", d:"Zielona kropka = dane wysłane na komputer. Pomarańczowa = zmiany czekają (np. brak Wi-Fi w oborze) – wyślą się same, gdy wróci zasięg. Stuknij, żeby wymusić."},
+  {s:null, t:"Powiadomienia 🔔", d:"Telefon przypomni Ci: 2 tygodnie przed wycieleniem (kojec), 3 dni przed, w dniu terminu i 3 dni po terminie. Do tego zasuszenia, badania, koniec karencji i zgłoszenie do IRZ. Godzinę i rodzaje ustawisz w Więcej."},
+  {s:null, t:"Zaczynamy!", d:"Dodaj krowy przyciskiem + (Nowe zwierzę) albo zaimportuj listę z pliku. Dla krów dojnych wpisz ostatnie wycielenie, a dla cielnych inseminację – aplikacja sama policzy terminy."}
+];
+function tour(i){
+  i=i||0; var old=$("tour"); if(old) old.parentNode.removeChild(old);
+  if(i>=TOUR.length){ try{ localStorage.setItem("stado_tour","1"); }catch(e){} return; }
+  var st=TOUR[i], el=st.s?document.querySelector(st.s):null, w=document.createElement("div"); w.id="tour";
+  var hl="", pos="top:50%;transform:translate(-50%,-50%)";
+  if(el){ var r=el.getBoundingClientRect(); hl='<div class="tour-hl" style="left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px"></div>';
+    pos = r.top>window.innerHeight/2 ? "bottom:"+(window.innerHeight-r.top+18)+"px" : "top:"+(r.bottom+18)+"px"; }
+  w.innerHTML=(el?hl:'<div class="tour-dim"></div>')+'<div class="tour-card" style="'+pos+'"><div class="tour-n">'+(i+1)+' / '+TOUR.length+'</div><h3>'+st.t+'</h3><p>'+st.d+'</p>'+
+    '<div class="two" style="margin-top:14px"><button class="btn sec" id="tSkip">Pomiń</button><button class="btn" id="tNext">'+(i===TOUR.length-1?"Gotowe":"Dalej →")+'</button></div></div>';
+  document.body.appendChild(w);
+  $("tNext").onclick=function(){ tour(i+1); }; $("tSkip").onclick=function(){ tour(TOUR.length); };
+}
 
 /* ---------- WIĘCEJ / USTAWIENIA ---------- */
 function renderSettings(){
@@ -527,7 +770,14 @@ function renderSettings(){
     '<button class="btn sec wide" id="sJson">Pełna kopia zapasowa (JSON)</button>'+
     '<p style="font-size:13px;color:var(--mut);line-height:1.45;margin-top:10px">Dane z hali udojowej: plik CSV z kolumnami <b>numer krowy lub kolczyk</b>, <b>data</b> i <b>mleko (kg)</b>. Kilka udojów z jednego dnia sumuję. Numer z hali dopasowuję najpierw do <b>numeru w oborze</b>, potem do końcówki kolczyka albo imienia.</p></div>';
   if(APP && Android.setKeepScreenOn) h+='<div class="card"><div class="ct">Tablet w oborze</div><label class="f" style="display:flex;align-items:center;font-size:15px;color:var(--txt)"><input type="checkbox" id="sKeep" style="width:auto;margin-right:10px"'+(C.keepOn?" checked":"")+'> Ekran zawsze włączony (tryb ścienny)</label></div>';
-  h+='<div class="card" style="font-size:13px;color:var(--mut);line-height:1.5">Stado v1 · zwierząt w ewidencji: '+animals(false).length+' · zdarzeń: '+Object.keys(db.e).length+
+  var N=alertCfg();
+  h+='<div class="card"><div class="ct">🔔 Powiadomienia na tym urządzeniu</div>'+(APP?'':'<div class="alert">Powiadomienia działają w aplikacji na telefonie/tablecie (nie w przeglądarce).</div>')+
+    '<label class="f" style="display:flex;align-items:center;font-size:15px;color:var(--txt)"><input type="checkbox" id="nOn" style="width:auto;margin-right:10px"'+(N.on?" checked":"")+'> Włączone</label>'+
+    '<label class="f">Godzina przypomnień</label><select id="nHour">'+[5,6,7,8,9,12,17,19,20].map(function(x){ return '<option value="'+x+'"'+(N.hour===x?" selected":"")+'>'+pad(x)+':00</option>'; }).join("")+'</select>'+
+    '<div class="chips" style="margin-top:10px">'+[["calving","🐮 wycielenia"],["dry","⏸ zasuszenia"],["preg","🔎 badania"],["heat","💗 ruje"],["karencja","💊 koniec karencji"],["irz","📋 IRZplus"]].map(function(x){ return '<button class="chip'+(N[x[0]]?" on":"")+'" data-nk="'+x[0]+'">'+x[1]+'</button>'; }).join("")+'</div>'+
+    '<div style="font-size:13px;color:var(--mut);margin-top:6px" id="nNext"></div></div>';
+  h+='<div class="card"><div class="ct">Pomoc</div><button class="btn sec wide" id="sTour" style="margin-top:0">▶ Pokaż samouczek</button></div>';
+  h+='<div class="card" style="font-size:13px;color:var(--mut);line-height:1.5">Stado v2 · zwierząt w ewidencji: '+animals(false).length+' · zdarzeń: '+Object.keys(db.e).length+
     '<br>Terminy (ruje, zasuszenie, wycielenia) są szacunkowe i liczone z Twoich wpisów. Karencje zawsze sprawdzaj z ulotką leku i lekarzem weterynarii.</div>';
   $("view").innerHTML=h;
   $("sSave").onclick=function(){ C.farm=$("sFarm").value.trim(); C.gest=+$("sGest").value||283; C.dry=+$("sDry").value||60; C.vwp=+$("sVwp").value||50; C.cycle=+$("sCycle").value||21;
@@ -540,6 +790,10 @@ function renderSettings(){
   $("sImp").onclick=function(){ $("sFile").click(); };
   $("sFile").onchange=function(){ var f=this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ importText(rd.result, f.name); }; rd.readAsText(f,"utf-8"); this.value=""; };
   $("sCsv").onclick=exportCsv; $("sJson").onclick=exportJson;
+  function nSave(){ persist(); scheduleAlerts(); var l=computeAlerts().slice(0,3); $("nNext").innerHTML=l.length?"Najbliższe: "+l.map(function(x){ return fds(x.date)+" – "+esc(x.title.replace(/^\S+ /,""))+" ("+esc(x.text)+")"; }).join("<br>"):"Brak zaplanowanych przypomnień"; }
+  $("nOn").onchange=function(){ N.on=this.checked; nSave(); }; $("nHour").onchange=function(){ N.hour=+this.value; nSave(); };
+  var nk=document.querySelectorAll("[data-nk]"); for(var i=0;i<nk.length;i++) nk[i].onclick=function(){ var k=this.getAttribute("data-nk"); N[k]=!N[k]; this.className="chip"+(N[k]?" on":""); nSave(); };
+  nSave(); $("sTour").onclick=function(){ nav("today",false); setTimeout(function(){ tour(0); },300); };
   if($("sKeep")) $("sKeep").onchange=function(){ C.keepOn=this.checked; persist(); Android.setKeepScreenOn(C.keepOn); };
 }
 
@@ -661,6 +915,7 @@ function sync(manual){
     db.rev=j.rev; persist(); var d=new Date(); lastSyncAt=pad(d.getHours())+":"+pad(d.getMinutes());
     setSync("ok","zsynchr. "+lastSyncAt); if(manual) toast("Zsynchronizowano"+(n?" · pobrano "+n+" zmian":""));
     if(n && $("modal").style.display!=="flex") render();
+    if(n) scheduleAlerts();
     scheduleSync(120000);
   });
 }
@@ -677,7 +932,8 @@ var idleT=null;
 function idle(){ clearTimeout(idleT); idleT=setTimeout(function(){ if($("modal").style.display!=="flex" && document.activeElement.tagName!=="INPUT"){ stack=[]; nav("today",false); } }, 300000); }
 document.addEventListener("click", idle); document.addEventListener("touchstart", idle);
 setInterval(function(){ if(view==="today" && $("modal").style.display!=="flex") renderToday(); }, 60000);
-render(); scheduleSync(800); idle();
+render(); scheduleSync(800); idle(); scheduleAlerts();
+try{ if(!localStorage.getItem("stado_tour")) setTimeout(function(){ tour(0); },600); }catch(e){}
 })();
 </script>
 </body>
