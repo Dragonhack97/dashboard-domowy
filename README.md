@@ -10,3 +10,11 @@ Najnowszy plik APK: zakładka **Releases** → `DashboardDomowy.apk`.
 ## Zmiany w dashboardzie
 Edytuj `app/src/main/assets/dashboard.html` – po każdym wypchnięciu zmian GitHub sam zbuduje nowe APK.
 Nowa wersja instaluje się „na wierzch”, ustawienia zostają.
+
+# Stado
+Prosta ewidencja stada bydła mlecznego po polsku: ekran „Dziś” (karencje, zasuszenia, wycielenia, ruje,
+badania cielności, zgłoszenia IRZplus), lista stada z filtrem A2A2, rozród, karta krowy z historią,
+import CSV (zwierzęta, dane z hali udojowej) i eksport.
+
+- `stado/` – aplikacja Android (telefon, tablet w oborze)
+- `serwer/` – StadoSerwer.exe na mini PC: wspólne dane dla wszystkich urządzeń w Wi-Fi + codzienne kopie

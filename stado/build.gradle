@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'pl.marcin.stado'
+    compileSdk 34
+    defaultConfig {
+        applicationId "pl.marcin.stado"
+        minSdk 21
+        //noinspection ExpiredTargetSdkVersion
+        targetSdk 26
+        versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+        versionName "1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+    }
+    signingConfigs {
+        staly {
+            storeFile file('../app/keystore/dashboard.jks')
+            storePassword 'dashboard'
+            keyAlias 'dashboard'
+            keyPassword 'dashboard'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.staly }
+        release { minifyEnabled false; signingConfig signingConfigs.staly }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

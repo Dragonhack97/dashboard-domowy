@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#2f5d3a">
+<title>Stado</title>
+<style>
+:root{
+  --bg:#f3efe6; --card:#fffdf8; --card2:#f1ebdf; --line:#e3dacb; --txt:#2b2a24; --mut:#857c6c;
+  --acc:#2f5d3a; --acc2:#5e8c4a; --accTxt:#fff; --warn:#c7811f; --red:#b63a2b; --blue:#33719e; --pur:#7a4f9a;
+  --r:14px; --sh:0 1px 3px rgba(60,45,20,.10),0 2px 10px rgba(60,45,20,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-size:16px;
+  -webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--acc);color:#fff;display:flex;align-items:center;padding:0 14px;z-index:10;
+  box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header h1{font-size:19px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .back{background:none;border:none;color:#fff;font-size:26px;width:40px;margin-left:-8px;display:none}
+#sync{font-size:12px;background:rgba(255,255,255,.16);padding:4px 9px;border-radius:99px;white-space:nowrap;cursor:pointer}
+#sync.ok:before{content:"● ";color:#9fe39f} #sync.off:before{content:"● ";color:#ffc36b} #sync.err:before{content:"● ";color:#ff8a7a}
+main{padding:68px 12px 84px;max-width:1100px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:var(--card);display:flex;border-top:1px solid var(--line);z-index:10}
+nav button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--mut);font-weight:600}
+nav button .i{font-size:22px;line-height:1.1}
+nav button.on{color:var(--acc)}
+nav .plus .i{background:var(--acc);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-18px;box-shadow:0 3px 10px rgba(47,93,58,.4)}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:12px}
+.ct{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;display:flex;align-items:center}
+.ct .n{margin-left:8px;background:var(--card2);color:var(--txt);border-radius:99px;padding:1px 8px;font-size:12px}
+.ct.red{color:var(--red)} .ct.warn{color:var(--warn)} .ct.blue{color:var(--blue)} .ct.grn{color:var(--acc)} .ct.pur{color:var(--pur)}
+.stats{display:flex;flex-wrap:wrap;margin:0 -5px 6px}
+.st{flex:1 1 30%;min-width:96px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:0 5px 10px;padding:10px 12px}
+.st b{display:block;font-size:26px;font-weight:700;line-height:1.1}
+.st span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:none}
+.row .main{flex:1;min-width:0}
+.row b{font-size:16px}
+.row small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .side{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap;margin-left:8px}
+.row .side b{display:block;font-size:14px;color:var(--txt)}
+.empty{color:var(--mut);font-size:14px;padding:6px 2px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:5px;vertical-align:2px;background:var(--card2);color:var(--mut)}
+.tag.a2{background:#e1efd6;color:#2f6a24} .tag.a1{background:#f6e3d7;color:#9a4a1f} .tag.k{background:#f8dcd6;color:var(--red)}
+.tag.ciel{background:#dfeaf5;color:var(--blue)} .tag.dry{background:#ece3f4;color:var(--pur)}
+.ear{font-family:Consolas,"Roboto Mono",monospace;font-size:13px;color:var(--mut)}
+
+.toolbar{display:flex;margin-bottom:10px}
+.toolbar input{flex:1}
+.chips{display:flex;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;margin:0 6px 6px 0;cursor:pointer;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc2)}
+label.f{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:10px 0 4px}
+.two{display:flex} .two > *{flex:1} .two > * + *{margin-left:10px}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn.wide{width:100%;margin-top:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;background:#fff;border:none;padding:10px 4px;font-weight:600;color:var(--mut)}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--acc);color:#fff}
+
+.head{display:flex;align-items:flex-start}
+.head h2{font-size:24px}
+.head .meta{color:var(--mut);font-size:14px;margin-top:2px}
+.kv{display:flex;flex-wrap:wrap;margin-top:10px}
+.kv div{flex:1 1 45%;margin:4px 0;font-size:14px}
+.kv span{display:block;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:8px}
+.act{background:var(--card2);border:none;border-radius:12px;padding:10px 2px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.act .i{font-size:22px;margin-bottom:3px}
+.tl{list-style:none}
+.tl li{display:flex;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:none}
+.tl .d{width:84px;flex-shrink:0;font-size:13px;color:var(--mut)}
+.tl .t{flex:1;font-size:15px}
+.tl .t small{display:block;color:var(--mut);font-size:13px}
+.tl .x{background:none;border:none;color:var(--mut);font-size:18px;padding:0 4px}
+.alert{background:#fbeee0;border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;font-size:14px;margin-bottom:10px}
+.alert.red{background:#fbe5e1;border-color:var(--red)}
+
+#modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(30,25,15,.45);z-index:30;display:none;align-items:flex-end;justify-content:center}
+#modal .sheet{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 22px}
+#modal h3{font-size:20px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#2b2a24;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;display:none;max-width:90vw;text-align:center}
+
+@media (min-width:900px){
+  .cols{display:flex;align-items:flex-start} .cols > div{flex:1} .cols > div + div{margin-left:12px}
+  .st{flex:1 1 14%}
+}
+</style>
+</head>
+<body>
+<header><button class="back" id="backBtn">‹</button><h1 id="title">Stado</h1><span id="sync" class="off">offline</span></header>
+<main id="view"></main>
+<nav>
+  <button data-v="today" class="on"><span class="i">☀</span>Dziś</button>
+  <button data-v="herd"><span class="i">🐄</span>Stado</button>
+  <button data-v="add" class="plus"><span class="i">+</span>Dodaj</button>
+  <button data-v="repro"><span class="i">♀</span>Rozród</button>
+  <button data-v="settings"><span class="i">⚙</span>Więcej</button>
+</nav>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var APP = (typeof window.Android !== "undefined");
+
+/* =================== DANE =================== */
+var DBKEY="stado_db_v1";
+var db = load();
+function load(){
+  var d=null; try{ d=JSON.parse(localStorage.getItem(DBKEY)); }catch(e){}
+  d = d || {};
+  d.a = d.a || {}; d.e = d.e || {}; d.pending = d.pending || {}; d.rev = d.rev || 0;
+  d.cfg = d.cfg || {}; var C={server:"", farm:"Moje gospodarstwo", gest:283, dry:60, vwp:50, cycle:21, checkFrom:35, heiferMonths:15};
+  for(var k in C) if(d.cfg[k]===undefined) d.cfg[k]=C[k];
+  return d;
+}
+function persist(){ try{ localStorage.setItem(DBKEY, JSON.stringify(db)); }catch(e){ toast("Brak miejsca w pamięci!"); } }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function put(kind, rec){
+  rec.updated = Date.now(); db[kind][rec.id]=rec; db.pending[kind+":"+rec.id]=rec; persist(); scheduleSync(1500);
+}
+function animals(includeOut){ var r=[]; for(var k in db.a){ var a=db.a[k]; if(a.deleted) continue; if(!includeOut && a.out) continue; r.push(a);} return r; }
+function eventsOf(aid){ var r=[]; for(var k in db.e){ var e=db.e[k]; if(!e.deleted && e.aid===aid) r.push(e);} r.sort(function(x,y){ return x.date<y.date?-1:(x.date>y.date?1:(x.updated-y.updated)); }); return r; }
+function byEar(ear){ ear=(ear||"").replace(/\s/g,"").toUpperCase(); for(var k in db.a){ var a=db.a[k]; if(!a.deleted && a.ear && a.ear.replace(/\s/g,"").toUpperCase()===ear) return a; } return null; }
+
+/* =================== DATY =================== */
+function today(){ var d=new Date(); return ymd(d); }
+function pad(n){ return (n<10?"0":"")+n; }
+function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function pd(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+function addD(s,n){ var d=pd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function diff(a,b){ return Math.round((pd(b)-pd(a))/86400000); }
+function fd(s){ if(!s) return "–"; var p=s.split("-"); return p[2]+"."+p[1]+"."+p[0]; }
+function fds(s){ if(!s) return "–"; var p=s.split("-"); return p[2]+"."+p[1]; }
+function rel(s){ var n=diff(today(),s); if(n===0) return "dziś"; if(n===1) return "jutro"; if(n===-1) return "wczoraj"; return n>0?"za "+n+" dni":n*-1+" dni temu"; }
+function ageTxt(born){ if(!born) return "–"; var m=Math.floor(diff(born,today())/30.44); if(m<24) return m+" mies."; var y=Math.floor(m/12); return y+(y<5?" lata":" lat")+(m%12?" "+(m%12)+" mies.":""); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+/* =================== LOGIKA HODOWLANA =================== */
+var ET = {
+  calving:{n:"Wycielenie",i:"🐮"}, heat:{n:"Ruja",i:"💗"}, insem:{n:"Inseminacja",i:"💉"}, preg:{n:"Badanie cielności",i:"🔎"},
+  dry:{n:"Zasuszenie",i:"⏸"}, treat:{n:"Leczenie",i:"💊"}, milk:{n:"Mleko",i:"🥛"}, note:{n:"Notatka",i:"📝"}, vacc:{n:"Szczepienie / zabieg",i:"🩺"}
+};
+var A2L = {"A2A2":"A2A2","A1A2":"A1A2","A1A1":"A1A1","":"nie badano"};
+function info(a){
+  var C=db.cfg, t=today(), ev=eventsOf(a.id), r={a:a, ev:ev};
+  var calv=ev.filter(function(e){return e.type==="calving";}), lastCalv=calv.length?calv[calv.length-1].date:null;
+  r.calvings=calv.length; r.lastCalv=lastCalv;
+  var after=function(e){ return !lastCalv || e.date>lastCalv; };
+  var dry=ev.filter(function(e){return e.type==="dry" && after(e);});
+  r.lastDry = dry.length?dry[dry.length-1].date:null;
+  var ageM = a.born ? diff(a.born,t)/30.44 : 99;
+  // status
+  if(a.out) r.status="Wycofana";
+  else if(a.sex==="M") r.status = ageM<6?"Cielę":"Byk / opas";
+  else if(!r.calvings) r.status = ageM<6?"Cielę":"Jałówka";
+  else r.status = r.lastDry ? "Zasuszona" : "Dojna";
+  r.female = a.sex!=="M";
+  if(r.status==="Dojna" && lastCalv) r.dim = diff(lastCalv,t);
+  // rozród
+  var ins=ev.filter(function(e){return e.type==="insem" && after(e);}), lastIns=ins.length?ins[ins.length-1]:null;
+  r.insCount=ins.length; r.lastIns=lastIns?lastIns.date:null; r.lastInsBull=lastIns?lastIns.bull:"";
+  var checks=ev.filter(function(e){return e.type==="preg" && lastIns && e.date>=lastIns.date;}), lastCheck=checks.length?checks[checks.length-1]:null;
+  r.preg = lastIns ? (lastCheck ? (lastCheck.result==="+"?"cielna":"niecielna") : "po inseminacji") : "";
+  if(lastIns && r.preg!=="niecielna"){ r.expCalv=addD(lastIns.date,C.gest); if(r.status==="Dojna") r.dryDue=addD(r.expCalv,-C.dry); }
+  if(lastIns && !lastCheck && diff(lastIns.date,t)>=C.checkFrom) r.checkDue=addD(lastIns.date,C.checkFrom);
+  // spodziewana ruja
+  if(r.female && !a.out && r.status!=="Cielę" && r.preg!=="cielna" && r.status!=="Zasuszona"){
+    var heats=ev.filter(function(e){return (e.type==="heat"||e.type==="insem") && after(e);});
+    var base = heats.length?heats[heats.length-1].date:null;
+    if(base){
+      var nh=addD(base,C.cycle); while(diff(nh,t)>3) nh=addD(nh,C.cycle); r.nextHeat=nh;
+    }
+  }
+  // gotowe do krycia
+  if(r.status==="Dojna" && !lastIns && r.dim>=C.vwp) r.ready="dojna";
+  if(r.status==="Jałówka" && !lastIns && ageM>=C.heiferMonths) r.ready="jałówka";
+  // karencje
+  r.wMilk=null; r.wMeat=null;
+  ev.forEach(function(e){ if(e.type!=="treat") return;
+    if(+e.milkDays>0){ var u=addD(e.date,+e.milkDays); if(u>=t && (!r.wMilk||u>r.wMilk.until)) r.wMilk={until:u,drug:e.drug}; }
+    if(+e.meatDays>0){ var u2=addD(e.date,+e.meatDays); if(u2>=t && (!r.wMeat||u2>r.wMeat.until)) r.wMeat={until:u2,drug:e.drug}; } });
+  // mleko
+  var milk=ev.filter(function(e){return e.type==="milk";}); r.lastMilk=milk.length?milk[milk.length-1]:null;
+  if(milk.length>1) r.prevMilk=milk[milk.length-2];
+  // IRZ
+  r.irzTodo = calv.filter(function(e){ return !e.irz && diff(e.date,t)<=30; });
+  return r;
+}
+function label(a){ return (a.name?a.name+" ":"")+(a.ear?"("+shortEar(a.ear)+")":""); }
+function shortEar(e){ e=(e||"").replace(/\s/g,""); return e.length>5 ? "…"+e.slice(-5) : e; }
+function earOk(e){ return /^PL\d{12}$/.test((e||"").replace(/\s/g,"").toUpperCase()); }
+function tags(r){
+  var a=r.a, s="";
+  if(a.a2==="A2A2") s+='<span class="tag a2">A2A2</span>'; else if(a.a2==="A1A2"||a.a2==="A1A1") s+='<span class="tag a1">'+a.a2+'</span>';
+  if(r.wMilk) s+='<span class="tag k">karencja</span>';
+  if(r.preg==="cielna") s+='<span class="tag ciel">cielna</span>';
+  if(r.status==="Zasuszona") s+='<span class="tag dry">zasuszona</span>';
+  return s;
+}
+
+/* =================== WIDOKI =================== */
+var view="today", stack=[], herdFilter={q:"",g:"all",a2:false,sort:"ear"};
+function $(id){ return document.getElementById(id); }
+function setTitle(t, back){ $("title").textContent=t; $("backBtn").style.display=back?"block":"none"; }
+function nav(v, push){
+  if(push!==false && view!==v) stack.push(view);
+  view=v; render();
+  var btns=document.querySelectorAll("nav button"); for(var i=0;i<btns.length;i++) btns[i].className=(btns[i].getAttribute("data-v")===v.split(":")[0]?"on":"")+(btns[i].getAttribute("data-v")==="add"?" plus":"");
+  window.scrollTo(0,0);
+}
+function back(){ closeModal(); if(stack.length){ view=stack.pop(); render(); } else nav("today",false); }
+window.onBack = function(){ if($("modal").style.display==="flex"){ closeModal(); return true; } if(stack.length){ back(); return true; } return false; };
+$("backBtn").onclick=back;
+(function(){ var b=document.querySelectorAll("nav button"); for(var i=0;i<b.length;i++) (function(btn){ btn.onclick=function(){ stack=[]; var v=btn.getAttribute("data-v"); if(v==="add"){ openAnimalForm(null); return; } nav(v,false); }; })(b[i]); })();
+function render(){
+  var v=view.split(":");
+  if(v[0]==="today") renderToday(); else if(v[0]==="herd") renderHerd(); else if(v[0]==="repro") renderRepro();
+  else if(v[0]==="settings") renderSettings(); else if(v[0]==="cow") renderCow(v[1]);
+}
+function rowHtml(r, side, sub){
+  var a=r.a;
+  return '<div class="row" data-cow="'+a.id+'"><div class="main"><b>'+esc(a.name||"bez imienia")+'</b>'+tags(r)+
+    '<small><span class="ear">'+esc(a.ear||"brak kolczyka")+'</span>'+(sub?" · "+sub:"")+'</small></div>'+(side?'<div class="side">'+side+'</div>':'')+'</div>';
+}
+function bindRows(root){ var l=(root||document).querySelectorAll("[data-cow]"); for(var i=0;i<l.length;i++) l[i].onclick=function(){ nav("cow:"+this.getAttribute("data-cow")); }; }
+function section(title, cls, items, empty){
+  return '<div class="card"><div class="ct '+(cls||"")+'">'+title+(items.length?'<span class="n">'+items.length+'</span>':'')+'</div>'+(items.length?items.join(""):'<div class="empty">'+(empty||"Brak")+'</div>')+'</div>';
+}
+
+/* ---------- DZIŚ ---------- */
+function renderToday(){
+  setTitle(db.cfg.farm||"Stado", false);
+  var t=today(), all=animals(false).map(info);
+  var cnt={dojna:0,zas:0,jal:0,ciel:0,byk:0,a2:0,a2d:0};
+  all.forEach(function(r){ if(r.status==="Dojna") cnt.dojna++; else if(r.status==="Zasuszona") cnt.zas++; else if(r.status==="Jałówka") cnt.jal++; else if(r.status==="Cielę") cnt.ciel++; else cnt.byk++;
+    if(r.a.a2==="A2A2"){ cnt.a2++; if(r.status==="Dojna") cnt.a2d++; } });
+  var milkW=[], meatW=[], dryS=[], calvS=[], heatS=[], checkS=[], readyS=[], irzS=[];
+  all.forEach(function(r){
+    if(r.wMilk) milkW.push([r.wMilk.until, rowHtml(r,'<b>do '+fds(r.wMilk.until)+'</b>'+rel(r.wMilk.until), esc(r.wMilk.drug||"leczenie"))]);
+    if(r.wMeat) meatW.push([r.wMeat.until, rowHtml(r,'<b>do '+fds(r.wMeat.until)+'</b>', esc(r.wMeat.drug||""))]);
+    if(r.dryDue && diff(t,r.dryDue)<=10) dryS.push([r.dryDue, rowHtml(r,'<b>'+fds(r.dryDue)+'</b>'+rel(r.dryDue),"wycielenie "+fd(r.expCalv))]);
+    if(r.expCalv && r.preg!=="niecielna" && diff(t,r.expCalv)<=21 && diff(t,r.expCalv)>=-20) calvS.push([r.expCalv, rowHtml(r,'<b>'+fds(r.expCalv)+'</b>'+rel(r.expCalv), r.status==="Jałówka"?"jałówka":(r.lastInsBull?"buhaj: "+esc(r.lastInsBull):""))]);
+    if(r.nextHeat && Math.abs(diff(t,r.nextHeat))<=3) heatS.push([r.nextHeat, rowHtml(r,'<b>'+fds(r.nextHeat)+'</b>'+rel(r.nextHeat), r.status+(r.insCount?" · "+r.insCount+". insem.":""))]);
+    if(r.checkDue) checkS.push([r.lastIns, rowHtml(r,'<b>'+diff(r.lastIns,t)+' dni</b>po insem.', "inseminacja "+fd(r.lastIns))]);
+    if(r.ready) readyS.push([r.a.ear||"", rowHtml(r, r.dim!==undefined?'<b>'+r.dim+' dni</b>po wycieleniu':'<b>'+ageTxt(r.a.born)+'</b>', r.ready)]);
+    r.irzTodo.forEach(function(e){ var dl=addD(e.date,7); irzS.push([dl, rowHtml(r,'<b>do '+fds(dl)+'</b>'+rel(dl),"wycielenie "+fd(e.date))]); });
+  });
+  function srt(l){ return l.sort(function(x,y){return x[0]<y[0]?-1:1;}).map(function(x){return x[1];}); }
+  var h='<div class="stats">'+
+    '<div class="st"><b>'+cnt.dojna+'</b><span>dojne</span></div><div class="st"><b>'+cnt.zas+'</b><span>zasuszone</span></div>'+
+    '<div class="st"><b>'+cnt.jal+'</b><span>jałówki</span></div><div class="st"><b>'+cnt.ciel+'</b><span>cielęta</span></div>'+
+    '<div class="st"><b>'+cnt.byk+'</b><span>byki / opas</span></div><div class="st"><b>'+cnt.a2d+'<small style="font-size:14px;color:var(--mut)"> / '+cnt.a2+'</small></b><span>A2A2 dojne / wszystkie</span></div></div>';
+  if(!all.length) h+='<div class="card"><div class="ct">Zacznij tutaj</div><p style="font-size:15px;line-height:1.5">Stado jest puste. Dodaj zwierzęta przyciskiem <b>+</b> na dole albo zaimportuj listę z pliku CSV (np. wykaz z IRZplus) w zakładce <b>Więcej</b>.</p></div>';
+  h+='<div class="cols"><div>';
+  h+=section("🥛 Karencja – mleko nie do odbioru","red",srt(milkW),"Żadna krowa nie ma karencji na mleko");
+  h+=section("⏸ Do zasuszenia (10 dni)","pur",srt(dryS));
+  h+=section("🐮 Spodziewane wycielenia (3 tyg.)","grn",srt(calvS));
+  h+=section("📋 Zgłoszenie urodzenia do IRZplus","warn",srt(irzS),"Wszystko zgłoszone");
+  h+='</div><div>';
+  h+=section("💗 Spodziewane ruje (±3 dni)","red",srt(heatS));
+  h+=section("🔎 Do badania cielności","blue",srt(checkS));
+  h+=section("✅ Gotowe do krycia","grn",srt(readyS));
+  if(meatW.length) h+=section("🥩 Karencja – mięso","warn",srt(meatW));
+  h+='</div></div>';
+  $("view").innerHTML=h; bindRows();
+}
+
+/* ---------- STADO ---------- */
+var GROUPS=[["all","Wszystkie"],["Dojna","Dojne"],["Zasuszona","Zasuszone"],["Jałówka","Jałówki"],["Cielę","Cielęta"],["Byk / opas","Byki"],["Wycofana","Wycofane"]];
+function renderHerd(){
+  setTitle("Stado", false);
+  var h='<div class="toolbar"><input type="text" id="q" placeholder="Szukaj: imię lub końcówka kolczyka" value="'+esc(herdFilter.q)+'"></div><div class="chips">';
+  GROUPS.forEach(function(g){ h+='<button class="chip'+(herdFilter.g===g[0]?" on":"")+'" data-g="'+g[0]+'">'+g[1]+'</button>'; });
+  h+='<button class="chip'+(herdFilter.a2?" on":"")+'" id="fa2">A2A2</button></div>';
+  h+='<div class="chips"><span style="font-size:13px;color:var(--mut);margin:7px 8px 0 2px">Sortuj:</span>';
+  [["ear","kolczyk"],["name","imię"],["dim","dni laktacji"],["milk","mleko"],["calv","wycielenie"]].forEach(function(s){ h+='<button class="chip'+(herdFilter.sort===s[0]?" on":"")+'" data-s="'+s[0]+'">'+s[1]+'</button>'; });
+  h+='</div><div class="card" id="list"></div>';
+  $("view").innerHTML=h;
+  $("q").oninput=function(){ herdFilter.q=this.value; fillHerd(); };
+  var c=document.querySelectorAll("[data-g]"); for(var i=0;i<c.length;i++) c[i].onclick=function(){ herdFilter.g=this.getAttribute("data-g"); renderHerd(); };
+  var s=document.querySelectorAll("[data-s]"); for(var j=0;j<s.length;j++) s[j].onclick=function(){ herdFilter.sort=this.getAttribute("data-s"); renderHerd(); };
+  $("fa2").onclick=function(){ herdFilter.a2=!herdFilter.a2; renderHerd(); };
+  fillHerd();
+}
+function fillHerd(){
+  var f=herdFilter, q=f.q.toLowerCase().replace(/\s/g,"");
+  var list=animals(f.g==="Wycofana").map(info).filter(function(r){
+    if(f.g!=="all" && r.status!==f.g) return false;
+    if(f.a2 && r.a.a2!=="A2A2") return false;
+    if(q){ var hay=((r.a.name||"")+" "+(r.a.ear||"")).toLowerCase().replace(/\s/g,""); if(hay.indexOf(q)<0) return false; }
+    return true; });
+  list.sort(function(x,y){
+    if(f.sort==="name") return (x.a.name||"~").localeCompare(y.a.name||"~","pl");
+    if(f.sort==="dim") return (y.dim||-1)-(x.dim||-1);
+    if(f.sort==="milk") return ((y.lastMilk&&+y.lastMilk.kg)||0)-((x.lastMilk&&+x.lastMilk.kg)||0);
+    if(f.sort==="calv") return (y.lastCalv||"").localeCompare(x.lastCalv||"");
+    return (x.a.ear||"~").slice(-5).localeCompare((y.a.ear||"~").slice(-5)); });
+  var h=list.map(function(r){
+    var side = r.dim!==undefined ? '<b>'+r.dim+' dni</b>laktacji' : '<b>'+ageTxt(r.a.born)+'</b>'+r.status.toLowerCase();
+    if(f.sort==="milk" && r.lastMilk) side='<b>'+r.lastMilk.kg+' kg</b>'+fds(r.lastMilk.date);
+    var sub = r.status+(r.preg?" · "+r.preg:"")+(r.lastCalv?" · wyc. "+fd(r.lastCalv):"");
+    return rowHtml(r, side, sub); }).join("");
+  $("list").innerHTML = (h||'<div class="empty">Nic nie znaleziono</div>')+'<div class="empty" style="text-align:right">'+list.length+' szt.</div>';
+  bindRows($("list"));
+}
+
+/* ---------- ROZRÓD ---------- */
+function renderRepro(){
+  setTitle("Rozród", false);
+  var t=today(), all=animals(false).map(info).filter(function(r){ return r.female && (r.status==="Dojna"||r.status==="Zasuszona"||r.status==="Jałówka"); });
+  var preg=[], ins=[], open=[];
+  all.forEach(function(r){
+    if(r.preg==="cielna") preg.push([r.expCalv, rowHtml(r,'<b>'+fd(r.expCalv)+'</b>wycielenie', (r.lastInsBull?"buhaj "+esc(r.lastInsBull)+" · ":"")+diff(r.lastIns,t)+" dni cielności")]);
+    else if(r.preg==="po inseminacji") ins.push([r.lastIns, rowHtml(r,'<b>'+diff(r.lastIns,t)+' dni</b>od insem.', r.insCount+". inseminacja · "+fd(r.lastIns))]);
+    else open.push([r.lastCalv||"0", rowHtml(r, r.dim!==undefined?'<b>'+r.dim+' dni</b>laktacji':'<b>'+ageTxt(r.a.born)+'</b>', r.status+(r.preg==="niecielna"?" · niecielna po "+r.insCount+" insem.":"")+(r.nextHeat?" · ruja ~"+fds(r.nextHeat):""))]);
+  });
+  function srt(l,desc){ l.sort(function(x,y){return x[0]<y[0]?-1:1;}); if(desc) l.reverse(); return l.map(function(x){return x[1];}); }
+  var avgIns=0,n=0; all.forEach(function(r){ if(r.preg==="cielna"){ avgIns+=r.insCount; n++; } });
+  var h='<div class="stats"><div class="st"><b>'+preg.length+'</b><span>cielne</span></div><div class="st"><b>'+ins.length+'</b><span>czekają na badanie</span></div>'+
+    '<div class="st"><b>'+open.length+'</b><span>jałowe / do krycia</span></div><div class="st"><b>'+(n?(avgIns/n).toFixed(1):"–")+'</b><span>insem. na ciążę</span></div></div>';
+  h+='<div class="cols"><div>'+section("Cielne – wg terminu wycielenia","grn",srt(preg))+'</div><div>'+
+     section("Po inseminacji, niezbadane","blue",srt(ins))+section("Niecielne / do krycia","red",srt(open,true))+'</div></div>';
+  $("view").innerHTML=h; bindRows();
+}
+
+/* ---------- KARTA ZWIERZĘCIA ---------- */
+function renderCow(id){
+  var a=db.a[id]; if(!a){ back(); return; }
+  var r=info(a), t=today();
+  setTitle(a.name||shortEar(a.ear)||"Zwierzę", true);
+  var mother=a.mother?byEar(a.mother):null;
+  var h='<div class="card"><div class="head"><div style="flex:1"><h2>'+esc(a.name||"bez imienia")+tags(r)+'</h2><div class="meta"><span class="ear">'+esc(a.ear||"brak kolczyka")+'</span>'+
+    (a.ear&&!earOk(a.ear)?' <span style="color:var(--warn)">(sprawdź format: PL + 12 cyfr)</span>':'')+'</div></div><button class="btn sec" id="edit">Edytuj</button></div>';
+  if(r.wMilk) h+='<div class="alert red" style="margin-top:10px">🥛 <b>Karencja na mleko do '+fd(r.wMilk.until)+'</b> ('+esc(r.wMilk.drug||"leczenie")+') – mleko nie do odbioru</div>';
+  if(r.wMeat) h+='<div class="alert">🥩 Karencja na mięso do '+fd(r.wMeat.until)+'</div>';
+  h+='<div class="kv"><div><span>Status</span>'+r.status+(r.dim!==undefined?" · "+r.dim+" dni laktacji":"")+'</div><div><span>Wiek</span>'+ageTxt(a.born)+(a.born?" ("+fd(a.born)+")":"")+'</div>'+
+    '<div><span>Rasa</span>'+esc(a.breed||"–")+'</div><div><span>Beta-kazeina</span>'+A2L[a.a2||""]+'</div>'+
+    '<div><span>Wycielenia</span>'+r.calvings+(r.lastCalv?" · ostatnie "+fd(r.lastCalv):"")+'</div>'+
+    '<div><span>Matka</span>'+(mother?'<a href="#" data-cow="'+mother.id+'">'+esc(label(mother))+'</a>':esc(a.mother||"–"))+'</div>'+
+    '<div><span>Ojciec</span>'+esc(a.father||"–")+'</div><div><span>Ostatnie mleko</span>'+(r.lastMilk?r.lastMilk.kg+" kg ("+fd(r.lastMilk.date)+")"+(r.prevMilk?(+r.lastMilk.kg>=+r.prevMilk.kg?" ↗":" ↘"):""):"–")+'</div>';
+  if(r.female && r.status!=="Cielę"){
+    h+='<div><span>Cielność</span>'+(r.preg||"–")+(r.lastIns?" · insem. "+fd(r.lastIns):"")+'</div>';
+    h+='<div><span>Wycielenie (przewid.)</span>'+(r.expCalv?fd(r.expCalv)+" ("+rel(r.expCalv)+")":"–")+'</div>';
+    if(r.dryDue) h+='<div><span>Zasuszenie</span>'+fd(r.dryDue)+" ("+rel(r.dryDue)+")"+'</div>';
+    if(r.nextHeat) h+='<div><span>Następna ruja (szac.)</span>'+fd(r.nextHeat)+" ("+rel(r.nextHeat)+")"+'</div>';
+  }
+  if(a.out) h+='<div><span>Wycofana</span>'+fd(a.outDate)+" – "+esc(a.out)+'</div>';
+  h+='</div>'+(a.notes?'<p style="margin-top:8px;font-size:14px;color:var(--mut)">'+esc(a.notes)+'</p>':'')+'</div>';
+  if(!a.out){
+    h+='<div class="card"><div class="ct">Dodaj zdarzenie</div><div class="acts">';
+    var acts = r.female && r.status!=="Cielę" ? ["heat","insem","preg","calving","dry","treat","milk","note"] : ["treat","vacc","note","milk"];
+    if(!r.female) acts=["treat","vacc","note"];
+    acts.forEach(function(k){ h+='<button class="act" data-ev="'+k+'"><span class="i">'+ET[k].i+'</span>'+ET[k].n.split(" ")[0]+'</button>'; });
+    h+='</div></div>';
+  }
+  h+='<div class="card"><div class="ct">Historia</div><ul class="tl">';
+  var ev=r.ev.slice().reverse();
+  if(!ev.length) h+='<li class="empty">Brak zdarzeń</li>';
+  ev.forEach(function(e){ h+='<li><div class="d">'+fd(e.date)+'</div><div class="t">'+ET[e.type].i+' '+evText(e)+'</div><button class="x" data-del="'+e.id+'">✕</button></li>'; });
+  h+='</ul></div>';
+  var calves=animals(true).filter(function(c){ return a.ear && c.mother && c.mother.replace(/\s/g,"")===a.ear.replace(/\s/g,""); });
+  if(calves.length) h+=section("Potomstwo","",calves.map(function(c){ var ci=info(c); return rowHtml(ci,'<b>'+ageTxt(c.born)+'</b>'+(c.sex==="M"?"♂":"♀"), ci.status); }));
+  $("view").innerHTML=h; bindRows();
+  $("edit").onclick=function(){ openAnimalForm(a); };
+  var b=document.querySelectorAll("[data-ev]"); for(var i=0;i<b.length;i++) b[i].onclick=function(){ openEventForm(a, this.getAttribute("data-ev")); };
+  var d=document.querySelectorAll("[data-del]"); for(var j=0;j<d.length;j++) d[j].onclick=function(){ var e=db.e[this.getAttribute("data-del")];
+    if(confirm("Usunąć zdarzenie: "+ET[e.type].n+" z "+fd(e.date)+"?")){ e.deleted=true; put("e",e); render(); } };
+}
+function evText(e){
+  var s="<b>"+ET[e.type].n+"</b>";
+  if(e.type==="calving") s+='<small>'+(e.calfSex==="M"?"byczek":"jałówka")+(e.calfEar?" "+esc(e.calfEar):"")+(e.hard?" · poród trudny":"")+(e.irz?" · zgłoszone IRZ ✓":" · <span style=\"color:var(--warn)\">niezgłoszone do IRZ</span>")+'</small>';
+  if(e.type==="insem") s+='<small>buhaj: '+esc(e.bull||"–")+(e.bullA2?" (A2A2)":"")+(e.who?" · "+esc(e.who):"")+'</small>';
+  if(e.type==="preg") s+='<small>'+(e.result==="+"?"cielna":"niecielna")+(e.who?" · "+esc(e.who):"")+'</small>';
+  if(e.type==="treat"||e.type==="vacc") s+='<small>'+esc([e.diag,e.drug].filter(Boolean).join(" – "))+(+e.milkDays?" · karencja mleko "+e.milkDays+" dni":"")+(+e.meatDays?" · mięso "+e.meatDays+" dni":"")+'</small>';
+  if(e.type==="milk") s+='<small>'+esc(e.kg)+' kg/dzień</small>';
+  if(e.text) s+='<small>'+esc(e.text)+'</small>';
+  return s;
+}
+
+/* ---------- FORMULARZE ---------- */
+function openModal(html){ $("sheet").innerHTML=html; $("modal").style.display="flex"; }
+function closeModal(){ $("modal").style.display="none"; }
+$("modal").onclick=function(e){ if(e.target.id==="modal") closeModal(); };
+function seg(id, opts, val){ var h='<div class="seg" id="'+id+'">'; opts.forEach(function(o){ h+='<button type="button" data-v="'+o[0]+'" class="'+(o[0]===val?"on":"")+'">'+o[1]+'</button>'; }); return h+'</div>'; }
+function segVal(id){ var b=$(id).querySelector(".on"); return b?b.getAttribute("data-v"):""; }
+function bindSeg(id){ var b=$(id).querySelectorAll("button"); for(var i=0;i<b.length;i++) b[i].onclick=function(){ var s=this.parentNode.querySelectorAll("button"); for(var j=0;j<s.length;j++) s[j].className=""; this.className="on"; }; }
+
+function openAnimalForm(a){
+  var n=!a; a=a||{sex:"F",a2:""};
+  var h='<h3>'+(n?"Nowe zwierzę":"Edycja")+'</h3>'+
+    '<label class="f">Numer kolczyka</label><input type="text" id="fEar" placeholder="PL000000000000" value="'+esc(a.ear||"")+'" autocapitalize="characters">'+
+    '<div class="two"><div><label class="f">Imię</label><input type="text" id="fName" value="'+esc(a.name||"")+'"></div>'+
+    '<div><label class="f">Data urodzenia</label><input type="date" id="fBorn" value="'+esc(a.born||"")+'"></div></div>'+
+    '<label class="f">Płeć</label>'+seg("fSex",[["F","♀ samica"],["M","♂ samiec"]],a.sex||"F")+
+    '<label class="f">Beta-kazeina (badanie A2)</label>'+seg("fA2",[["","nie badano"],["A2A2","A2A2"],["A1A2","A1A2"],["A1A1","A1A1"]],a.a2||"")+
+    '<div class="two"><div><label class="f">Rasa</label><input type="text" id="fBreed" value="'+esc(a.breed||"")+'" placeholder="np. HF"></div>'+
+    '<div><label class="f">Ojciec (buhaj)</label><input type="text" id="fFather" value="'+esc(a.father||"")+'"></div></div>'+
+    '<label class="f">Kolczyk matki</label><input type="text" id="fMother" value="'+esc(a.mother||"")+'" placeholder="PL…">'+
+    '<label class="f">Uwagi</label><textarea id="fNotes" rows="2">'+esc(a.notes||"")+'</textarea>';
+  if(!n){
+    h+='<label class="f">Wycofanie ze stada</label><div class="two"><select id="fOut"><option value="">– w stadzie –</option>'+
+      ["sprzedaż","ubój","padnięcie","inne"].map(function(o){ return '<option'+(a.out===o?" selected":"")+'>'+o+'</option>'; }).join("")+
+      '</select><input type="date" id="fOutDate" value="'+esc(a.outDate||today())+'"></div>';
+  } else h+='<label class="f">Stan na dziś (opcjonalnie)</label><div class="hint" style="font-size:13px;color:var(--mut)">Dla krów dojnych dodaj potem zdarzenie „Wycielenie” z datą ostatniego wycielenia, a dla cielnych „Inseminacja” – wtedy aplikacja policzy terminy.</div>';
+  h+='<button class="btn wide" id="fSave">Zapisz</button>'+(n?'':'<button class="btn sec wide" id="fDel" style="margin-top:8px">Usuń z ewidencji (pomyłka)</button>');
+  openModal(h); bindSeg("fSex"); bindSeg("fA2");
+  $("fSave").onclick=function(){
+    var ear=$("fEar").value.replace(/\s/g,"").toUpperCase(), name=$("fName").value.trim();
+    if(!ear && !name){ toast("Podaj kolczyk albo imię"); return; }
+    var dup=byEar(ear); if(ear && dup && dup.id!==a.id){ toast("Ten kolczyk już jest w stadzie: "+label(dup)); return; }
+    var rec=n?{id:uid()}:a;
+    rec.ear=ear; rec.name=name; rec.born=$("fBorn").value; rec.sex=segVal("fSex"); rec.a2=segVal("fA2"); rec.breed=$("fBreed").value.trim();
+    rec.father=$("fFather").value.trim(); rec.mother=$("fMother").value.replace(/\s/g,"").toUpperCase(); rec.notes=$("fNotes").value.trim();
+    if(!n){ rec.out=$("fOut").value; rec.outDate=rec.out?$("fOutDate").value:""; }
+    put("a",rec); closeModal(); toast("Zapisano"+(ear&&!earOk(ear)?" (uwaga: nietypowy format kolczyka)":""));
+    if(n){ stack.push(view); view="cow:"+rec.id; } render();
+  };
+  if(!n) $("fDel").onclick=function(){ if(confirm("Usunąć "+label(a)+" całkowicie z ewidencji? (Sprzedaż/padnięcie zapisz jako wycofanie)")){ a.deleted=true; put("a",a); closeModal(); back(); } };
+}
+
+function openEventForm(a, type, ev){
+  var r=info(a), e=ev||{type:type,date:today()}, T=ET[type];
+  var h='<h3>'+T.i+' '+T.n+'</h3><div style="color:var(--mut);font-size:14px">'+esc(label(a))+'</div>'+
+    '<label class="f">Data</label><input type="date" id="eDate" value="'+e.date+'">';
+  if(type==="insem"){
+    h+='<label class="f">Buhaj (nazwa / kod)</label><input type="text" id="eBull" value="'+esc(e.bull||r.lastInsBull||"")+'" list="bulls">'+bullList()+
+      '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eBullA2" style="width:auto;margin-right:8px"'+(e.bullA2?" checked":"")+'> Buhaj A2A2</label>'+
+      '<label class="f">Inseminator</label><input type="text" id="eWho" value="'+esc(e.who||lastWho())+'">';
+  }
+  if(type==="preg") h+='<label class="f">Wynik</label>'+seg("eRes",[["+","✔ cielna"],["-","✘ niecielna"]],e.result||"+")+'<label class="f">Kto badał</label><input type="text" id="eWho" value="'+esc(e.who||"")+'">';
+  if(type==="calving"){
+    var pred="";
+    if(a.a2==="A2A2"){ var ins=r.ev.filter(function(x){return x.type==="insem";}).pop(); if(ins&&ins.bullA2) pred="A2A2"; }
+    h+='<label class="f">Płeć cielęcia</label>'+seg("eCSex",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe / brak"]],e.calfSex||"F")+
+      '<label class="f">Kolczyk cielęcia (można dopisać później)</label><input type="text" id="eCalfEar" value="'+esc(e.calfEar||"")+'" placeholder="PL…">'+
+      '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eHard" style="width:auto;margin-right:8px"'+(e.hard?" checked":"")+'> Poród trudny / z pomocą</label>'+
+      '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eIrz" style="width:auto;margin-right:8px"'+(e.irz?" checked":"")+'> Zgłoszone do IRZplus</label>'+
+      (!ev?'<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eAddCalf" checked style="width:auto;margin-right:8px"> Dodaj cielę do ewidencji'+(pred?' (matka i buhaj A2A2 → cielę prawdopodobnie A2A2)':'')+'</label>':'');
+  }
+  if(type==="treat"||type==="vacc"){
+    h+='<label class="f">'+(type==="treat"?"Choroba / powód":"Zabieg")+'</label><input type="text" id="eDiag" value="'+esc(e.diag||"")+'" list="diags">'+diagList()+
+      '<label class="f">Lek / preparat</label><input type="text" id="eDrug" value="'+esc(e.drug||"")+'" list="drugs">'+drugList()+
+      '<div class="two"><div><label class="f">Karencja mleko (dni)</label><input type="number" id="eMilk" min="0" value="'+esc(e.milkDays||"")+'"></div>'+
+      '<div><label class="f">Karencja mięso (dni)</label><input type="number" id="eMeat" min="0" value="'+esc(e.meatDays||"")+'"></div></div>'+
+      '<div style="font-size:12px;color:var(--mut);margin-top:6px">Karencję liczę od daty zabiegu. Przy kilku dawkach wpisz datę ostatniej. Zawsze sprawdź ulotkę i zalecenia lekarza weterynarii.</div>';
+  }
+  if(type==="milk") h+='<label class="f">Mleko (kg / dzień)</label><input type="number" id="eKg" step="0.1" value="'+esc(e.kg||"")+'">';
+  h+='<label class="f">Uwagi</label><input type="text" id="eText" value="'+esc(e.text||"")+'">';
+  h+='<button class="btn wide" id="eSave">Zapisz</button>';
+  openModal(h); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex");
+  $("eSave").onclick=function(){
+    var rec=ev||{id:uid(),aid:a.id,type:type};
+    rec.date=$("eDate").value||today(); rec.text=$("eText").value.trim();
+    if(rec.date>today() && type!=="note"){ if(!confirm("Data jest w przyszłości. Zapisać mimo to?")) return; }
+    if(type==="insem"){ rec.bull=$("eBull").value.trim(); rec.bullA2=$("eBullA2").checked; rec.who=$("eWho").value.trim(); }
+    if(type==="preg"){ rec.result=segVal("eRes"); rec.who=$("eWho").value.trim(); }
+    if(type==="calving"){ rec.calfSex=segVal("eCSex"); rec.calfEar=$("eCalfEar").value.replace(/\s/g,"").toUpperCase(); rec.hard=$("eHard").checked; rec.irz=$("eIrz").checked; }
+    if(type==="treat"||type==="vacc"){ rec.diag=$("eDiag").value.trim(); rec.drug=$("eDrug").value.trim(); rec.milkDays=$("eMilk").value; rec.meatDays=$("eMeat").value; }
+    if(type==="milk"){ rec.kg=$("eKg").value; if(!rec.kg){ toast("Wpisz ilość mleka"); return; } }
+    put("e",rec);
+    if(type==="calving" && !ev && $("eAddCalf") && $("eAddCalf").checked && rec.calfSex!=="X"){
+      var ins=info(a).ev.filter(function(x){return x.type==="insem" && x.date<rec.date;}).pop();
+      var calf={id:uid(), ear:rec.calfEar, name:"", born:rec.date, sex:rec.calfSex, mother:a.ear||"", father:ins?ins.bull||"":"", breed:a.breed||"",
+        a2:"", notes:(a.a2==="A2A2"&&ins&&ins.bullA2)?"Matka i ojciec A2A2 – prawdopodobnie A2A2 (potwierdź badaniem)":""};
+      put("a",calf);
+    }
+    closeModal(); toast("Zapisano: "+ET[type].n); render();
+  };
+}
+function uniq(field, type){ var s={}, o=[]; for(var k in db.e){ var e=db.e[k]; if(!e.deleted && (!type||e.type===type) && e[field] && !s[e[field]]){ s[e[field]]=1; o.push(e[field]); } } return o.slice(-40); }
+function dl(id, arr){ return '<datalist id="'+id+'">'+arr.map(function(x){return '<option value="'+esc(x)+'">';}).join("")+'</datalist>'; }
+function bullList(){ return dl("bulls",uniq("bull","insem")); }
+function drugList(){ return dl("drugs",uniq("drug")); }
+function diagList(){ return dl("diags",["Mastitis","Zatrzymanie łożyska","Kulawizna","Gorączka mleczna","Ketoza","Biegunka","Zapalenie płuc","Torbiele jajnika","Zasuszanie (antybiotyk)","Odrobaczanie"].concat(uniq("diag"))); }
+function lastWho(){ var w=uniq("who","insem"); return w.length?w[w.length-1]:""; }
+
+/* ---------- WIĘCEJ / USTAWIENIA ---------- */
+function renderSettings(){
+  setTitle("Więcej", false);
+  var C=db.cfg, pend=Object.keys(db.pending).length;
+  var h='<div class="card"><div class="ct">Synchronizacja z komputerem</div>'+
+    '<label class="f">Adres serwera na mini PC</label><input type="text" id="sSrv" placeholder="np. 192.168.1.50:8765" value="'+esc(C.server)+'">'+
+    '<div style="font-size:13px;color:var(--mut);margin-top:6px">Adres pokazuje okno programu „Stado Serwer” na komputerze. Bez serwera aplikacja działa sama na tym urządzeniu.</div>'+
+    '<div class="two" style="margin-top:10px"><button class="btn" id="sSync">Synchronizuj teraz</button><button class="btn sec" id="sTest">Sprawdź połączenie</button></div>'+
+    '<div style="font-size:13px;color:var(--mut);margin-top:8px" id="sInfo">Niewysłanych zmian: '+pend+(lastSyncAt?" · ostatnia synchronizacja "+lastSyncAt:"")+'</div></div>';
+  h+='<div class="card"><div class="ct">Gospodarstwo i parametry</div>'+
+    '<label class="f">Nazwa (nagłówek)</label><input type="text" id="sFarm" value="'+esc(C.farm)+'">'+
+    '<div class="two"><div><label class="f">Długość ciąży (dni)</label><input type="number" id="sGest" value="'+C.gest+'"></div><div><label class="f">Zasuszenie przed wyc. (dni)</label><input type="number" id="sDry" value="'+C.dry+'"></div></div>'+
+    '<div class="two"><div><label class="f">Okres spoczynku (dni)</label><input type="number" id="sVwp" value="'+C.vwp+'"></div><div><label class="f">Cykl rujowy (dni)</label><input type="number" id="sCycle" value="'+C.cycle+'"></div></div>'+
+    '<div class="two"><div><label class="f">Badanie cielności od (dni)</label><input type="number" id="sCheck" value="'+C.checkFrom+'"></div><div><label class="f">Krycie jałówek od (mies.)</label><input type="number" id="sHeif" value="'+C.heiferMonths+'"></div></div>'+
+    '<button class="btn wide" id="sSave">Zapisz ustawienia</button></div>';
+  h+='<div class="card"><div class="ct">Import i eksport</div>'+
+    '<p style="font-size:14px;color:var(--mut);line-height:1.45;margin-bottom:10px">Import CSV: plik z kolumnami (w dowolnej kolejności, nagłówki po polsku lub angielsku) – <b>kolczyk/numer</b>, <b>imię</b>, <b>data urodzenia</b>, <b>płeć</b>, <b>rasa</b>, <b>matka</b>, <b>A2</b>. Pasuje np. wykaz zwierząt z IRZplus zapisany jako CSV.</p>'+
+    '<input type="file" id="sFile" accept=".csv,.txt,.json" style="display:none">'+
+    '<div class="two"><button class="btn" id="sImp">Importuj plik</button><button class="btn sec" id="sCsv">Eksport CSV</button></div>'+
+    '<button class="btn sec wide" id="sJson">Pełna kopia zapasowa (JSON)</button>'+
+    '<p style="font-size:13px;color:var(--mut);line-height:1.45;margin-top:10px">Dane z hali udojowej: plik CSV z kolumnami <b>numer krowy lub kolczyk</b>, <b>data</b> i <b>mleko (kg)</b>. Kilka udojów z jednego dnia sumuję. Numer z hali dopasowuję do końcówki kolczyka albo imienia.</p></div>';
+  if(APP && Android.setKeepScreenOn) h+='<div class="card"><div class="ct">Tablet w oborze</div><label class="f" style="display:flex;align-items:center;font-size:15px;color:var(--txt)"><input type="checkbox" id="sKeep" style="width:auto;margin-right:10px"'+(C.keepOn?" checked":"")+'> Ekran zawsze włączony (tryb ścienny)</label></div>';
+  h+='<div class="card" style="font-size:13px;color:var(--mut);line-height:1.5">Stado v1 · zwierząt w ewidencji: '+animals(false).length+' · zdarzeń: '+Object.keys(db.e).length+
+    '<br>Terminy (ruje, zasuszenie, wycielenia) są szacunkowe i liczone z Twoich wpisów. Karencje zawsze sprawdzaj z ulotką leku i lekarzem weterynarii.</div>';
+  $("view").innerHTML=h;
+  $("sSave").onclick=function(){ C.farm=$("sFarm").value.trim(); C.gest=+$("sGest").value||283; C.dry=+$("sDry").value||60; C.vwp=+$("sVwp").value||50; C.cycle=+$("sCycle").value||21;
+    C.checkFrom=+$("sCheck").value||35; C.heiferMonths=+$("sHeif").value||15; persist(); toast("Zapisano ustawienia"); };
+  $("sSrv").onchange=function(){ C.server=this.value.trim().replace(/^https?:\/\//,"").replace(/\/$/,""); persist(); };
+  $("sSync").onclick=function(){ C.server=$("sSrv").value.trim().replace(/^https?:\/\//,"").replace(/\/$/,""); persist(); sync(true); };
+  $("sTest").onclick=function(){ C.server=$("sSrv").value.trim().replace(/^https?:\/\//,"").replace(/\/$/,""); persist();
+    if(!C.server){ toast("Wpisz adres serwera"); return; }
+    xhr("GET","/api/ping",null,function(err,j){ toast(err?"Brak połączenia: "+err:"Połączono z: "+(j.name||"serwer")+" ✓"); }); };
+  $("sImp").onclick=function(){ $("sFile").click(); };
+  $("sFile").onchange=function(){ var f=this.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ importText(rd.result, f.name); }; rd.readAsText(f,"utf-8"); this.value=""; };
+  $("sCsv").onclick=exportCsv; $("sJson").onclick=exportJson;
+  if($("sKeep")) $("sKeep").onchange=function(){ C.keepOn=this.checked; persist(); Android.setKeepScreenOn(C.keepOn); };
+}
+
+/* ---------- IMPORT / EKSPORT ---------- */
+function saveOut(name, text, mime){
+  if(APP && Android.shareText){ Android.shareText(name, text, mime); return; }
+  var b=new Blob(["\ufeff"+text],{type:mime}), u=URL.createObjectURL(b), l=document.createElement("a"); l.href=u; l.download=name; document.body.appendChild(l); l.click();
+  setTimeout(function(){ URL.revokeObjectURL(u); l.remove(); },500);
+}
+function csvCell(v){ v=String(v==null?"":v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function exportCsv(){
+  var rows=[["kolczyk","imie","data_urodzenia","plec","rasa","matka","ojciec","a2","status","ostatnie_wycielenie","dni_laktacji","cielnosc","przewid_wycielenie","karencja_mleko_do","ostatnie_mleko_kg"]];
+  animals(true).map(info).forEach(function(r){ var a=r.a; rows.push([a.ear,a.name,a.born,a.sex==="M"?"M":"F",a.breed,a.mother,a.father,a.a2,r.status,r.lastCalv||"",r.dim!==undefined?r.dim:"",r.preg,r.expCalv||"",r.wMilk?r.wMilk.until:"",r.lastMilk?r.lastMilk.kg:""]); });
+  saveOut("stado_"+today()+".csv", rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n"), "text/csv");
+}
+function exportJson(){ saveOut("stado_kopia_"+today()+".json", JSON.stringify({app:"stado",v:1,a:db.a,e:db.e,cfg:db.cfg}), "application/json"); }
+function parseCsv(t){
+  t=t.replace(/^\ufeff/,""); var first=t.split(/\r?\n/)[0], sep=(first.split(";").length>=first.split(",").length)?";":(first.indexOf("\t")>=0?"\t":",");
+  var rows=[], row=[], cur="", q=false;
+  for(var i=0;i<t.length;i++){ var c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+    else if(c==='"') q=true; else if(c===sep){ row.push(cur); cur=""; } else if(c==="\n"||c==="\r"){ if(c==="\r"&&t[i+1]==="\n") i++; row.push(cur); rows.push(row); row=[]; cur=""; } else cur+=c; }
+  if(cur||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.join("").trim(); });
+}
+function normDate(s){ s=(s||"").trim(); var m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1]+"-"+pad(+m[2])+"-"+pad(+m[3]);
+  if((m=s.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/))) return m[3]+"-"+pad(+m[2])+"-"+pad(+m[1]);
+  return ""; }
+function importText(text, name){
+  if(/\.json$/i.test(name)||/^\s*\{/.test(text)){
+    try{ var j=JSON.parse(text); if(j.app!=="stado") throw 0;
+      if(!confirm("Wczytać kopię zapasową? Rekordy z pliku zostaną dodane/nadpiszą istniejące.")) return;
+      var n=0; ["a","e"].forEach(function(k){ for(var id in j[k]){ var rec=j[k][id]; var ex=db[k][id]; if(!ex || (rec.updated||0)>(ex.updated||0)){ db[k][id]=rec; db.pending[k+":"+id]=rec; n++; } } });
+      persist(); scheduleSync(500); toast("Wczytano "+n+" rekordów"); render(); }catch(e){ toast("To nie jest kopia aplikacji Stado"); }
+    return;
+  }
+  var rows=parseCsv(text); if(rows.length<2){ toast("Pusty plik"); return; }
+  var head=rows[0].map(function(h){ return h.toLowerCase().replace(/[^a-ząćęłńóśźż0-9]/g,""); });
+  function col(keys){ for(var k=0;k<keys.length;k++) for(var i=0;i<head.length;i++) if(head[i].indexOf(keys[k])>=0) return i; return -1; }
+  // --- dane z hali udojowej: kolumna z mlekiem + data ---
+  var cKg=col(["mleko","wydajn","kg","litr","milk","yield"]), cDt=col(["data","date","dzień","dzien","day"]);
+  if(cKg>=0){ importMilk(rows, cKg, cDt, col(["kolczyk","ear","tag","identyf"]), col(["numer","nr","krowa","cow","respond","id"]), col(["imie","imię","nazwa","name"])); return; }
+  var cEar=col(["kolczyk","numeridentyfikacyjny","numerzwierz","identyfikator","ear","tag","numer"]), cName=col(["imie","imię","nazwa","name"]),
+      cBorn=col(["dataurodz","urodz","born","birth"]), cSex=col(["płeć","plec","sex"]), cBreed=col(["rasa","breed"]), cMother=col(["matk","mother","dam"]),
+      cFather=col(["ojciec","buhaj","father","sire"]), cA2=col(["a2","kazein","casein"]);
+  if(cEar<0){ // spróbuj znaleźć kolumnę z PL + cyfry
+    for(var c=0;c<rows[1].length;c++) if(/^PL\d{12}$/i.test((rows[1][c]||"").replace(/\s/g,""))){ cEar=c; break; } }
+  if(cEar<0 && cName<0){ toast("Nie rozpoznano kolumn – potrzebny jest kolczyk lub imię"); return; }
+  var add=0, upd=0;
+  for(var r=1;r<rows.length;r++){ var R=rows[r], g=function(i){ return i>=0?(R[i]||"").trim():""; };
+    var ear=g(cEar).replace(/\s/g,"").toUpperCase(), nm=g(cName); if(!ear&&!nm) continue;
+    var ex=ear?byEar(ear):null, rec=ex||{id:uid(),a2:""};
+    rec.ear=ear||rec.ear||""; if(nm) rec.name=nm; var b=normDate(g(cBorn)); if(b) rec.born=b;
+    var sx=g(cSex).toUpperCase(); if(sx) rec.sex=(/^(M|B|BYK|SAMIEC|XY)/.test(sx)?"M":"F"); else if(!rec.sex) rec.sex="F";
+    if(g(cBreed)) rec.breed=g(cBreed); if(g(cMother)) rec.mother=g(cMother).replace(/\s/g,"").toUpperCase(); if(g(cFather)) rec.father=g(cFather);
+    var a2=g(cA2).toUpperCase().replace(/\s|\//g,""); if(/^A2A2$/.test(a2)) rec.a2="A2A2"; else if(/^(A1A2|A2A1)$/.test(a2)) rec.a2="A1A2"; else if(/^A1A1$/.test(a2)) rec.a2="A1A1";
+    put("a",rec); if(ex) upd++; else add++; }
+  toast("Import: dodano "+add+", zaktualizowano "+upd); nav("herd",false);
+}
+
+function findCow(ear, num, name){
+  var all=animals(false);
+  ear=(ear||"").replace(/\s/g,"").toUpperCase(); num=(num||"").replace(/\s/g,"").toUpperCase(); name=(name||"").trim().toLowerCase();
+  if(ear){ var a=byEar(ear); if(a) return a; }
+  var key=num||ear;
+  if(key){
+    if(/^PL\d{12}$/.test(key)){ var b=byEar(key); if(b) return b; }
+    // numer w hali = zwykle końcówka kolczyka (4–5 cyfr) albo imię/numer krowy
+    var hits=all.filter(function(x){ var e=(x.ear||"").replace(/\s/g,""); return (x.name&&x.name.toUpperCase()===key) || (key.length>=3 && e.slice(-key.length)===key) || (e && e.slice(-5).replace(/^0+/,"")===key.replace(/^0+/,"")); });
+    if(hits.length===1) return hits[0];
+  }
+  if(name){ var n=all.filter(function(x){ return (x.name||"").toLowerCase()===name; }); if(n.length===1) return n[0]; }
+  return null;
+}
+function importMilk(rows, cKg, cDt, cEar, cNum, cName){
+  var sums={}, miss={}, bad=0;
+  for(var r=1;r<rows.length;r++){ var R=rows[r], g=function(i){ return i>=0?(R[i]||"").trim():""; };
+    var kg=parseFloat(g(cKg).replace(",",".")); if(!(kg>0)){ bad++; continue; }
+    var d=normDate(g(cDt))||today();
+    var cow=findCow(g(cEar), g(cNum), g(cName));
+    if(!cow){ miss[g(cEar)||g(cNum)||g(cName)||"?"]=1; continue; }
+    var k=cow.id+"|"+d; sums[k]=(sums[k]||0)+kg; }
+  var keys=Object.keys(sums);
+  if(!keys.length){ toast("Nie dopasowano żadnej krowy z pliku"); return; }
+  var missL=Object.keys(miss);
+  if(!confirm("Dane z hali udojowej:\n• zapisów do dodania: "+keys.length+" (krowa × dzień, udoje zsumowane)\n• nierozpoznanych krów: "+missL.length+(missL.length?" ("+missL.slice(0,8).join(", ")+(missL.length>8?"…":"")+")":"")+"\n\nZaimportować?")) return;
+  keys.forEach(function(k){ var p=k.split("|"), aid=p[0], d=p[1], kg=Math.round(sums[k]*10)/10;
+    var ex=null; for(var id in db.e){ var e=db.e[id]; if(!e.deleted&&e.aid===aid&&e.type==="milk"&&e.date===d){ ex=e; break; } }
+    var rec=ex||{id:uid(),aid:aid,type:"milk",date:d}; rec.kg=kg; rec.text="import z hali udojowej"; put("e",rec); });
+  toast("Zaimportowano mleko: "+keys.length+" wpisów"+(missL.length?" · nierozpoznane: "+missL.length:"")); render();
+}
+
+/* =================== SYNCHRONIZACJA =================== */
+var syncT=null, syncing=false, lastSyncAt="";
+function setSync(cls, txt){ var s=$("sync"); s.className=cls; s.textContent=txt; }
+function xhr(method, path, body, cb){
+  var x=new XMLHttpRequest(); x.open(method, "http://"+db.cfg.server+path, true); x.timeout=12000;
+  x.setRequestHeader("Content-Type","text/plain");
+  x.onload=function(){ if(x.status===200){ try{ cb(null, JSON.parse(x.responseText)); }catch(e){ cb("zła odpowiedź"); } } else cb("HTTP "+x.status); };
+  x.onerror=function(){ cb("brak połączenia"); }; x.ontimeout=function(){ cb("przekroczony czas"); };
+  x.send(body?JSON.stringify(body):null);
+}
+function scheduleSync(ms){ clearTimeout(syncT); syncT=setTimeout(function(){ sync(false); }, ms||1000); }
+function sync(manual){
+  var pend=Object.keys(db.pending).length;
+  if(!db.cfg.server){ setSync("off", pend?pend+" zmian lokalnie":"lokalnie"); if(manual) toast("Najpierw wpisz adres serwera"); return; }
+  if(syncing) return; syncing=true; setSync("off","synchronizuję…");
+  var changes=[]; for(var k in db.pending) changes.push({k:k.charAt(0), r:db.pending[k]});
+  var sent={}; for(var k2 in db.pending) sent[k2]=db.pending[k2].updated;
+  xhr("POST","/api/sync",{since:db.rev, changes:changes},function(err,j){
+    syncing=false;
+    if(err){ setSync("err", (pend?pend+" niewysł. · ":"")+"offline"); if(manual) toast("Synchronizacja nieudana: "+err); scheduleSync(60000); return; }
+    for(var key in sent){ if(db.pending[key] && db.pending[key].updated===sent[key]) delete db.pending[key]; }
+    var n=0; (j.changes||[]).forEach(function(c){ var ex=db[c.k][c.r.id], pk=c.k+":"+c.r.id;
+      if(db.pending[pk]) return; if(!ex || (c.r.updated||0)>=(ex.updated||0)){ db[c.k][c.r.id]=c.r; n++; } });
+    db.rev=j.rev; persist(); var d=new Date(); lastSyncAt=pad(d.getHours())+":"+pad(d.getMinutes());
+    setSync("ok","zsynchr. "+lastSyncAt); if(manual) toast("Zsynchronizowano"+(n?" · pobrano "+n+" zmian":""));
+    if(n && $("modal").style.display!=="flex") render();
+    scheduleSync(120000);
+  });
+}
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) scheduleSync(300); });
+$("sync").onclick=function(){ sync(true); };
+
+/* =================== POMOCNICZE =================== */
+var toastT=null;
+function toast(m){ var t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(toastT); toastT=setTimeout(function(){ t.style.display="none"; },2800); }
+
+if(APP && Android.setKeepScreenOn && db.cfg.keepOn) Android.setKeepScreenOn(true);
+// na tablecie w oborze: odśwież widok co minutę i wracaj na „Dziś” po 5 min bezczynności
+var idleT=null;
+function idle(){ clearTimeout(idleT); idleT=setTimeout(function(){ if($("modal").style.display!=="flex" && document.activeElement.tagName!=="INPUT"){ stack=[]; nav("today",false); } }, 300000); }
+document.addEventListener("click", idle); document.addEventListener("touchstart", idle);
+setInterval(function(){ if(view==="today" && $("modal").style.display!=="flex") renderToday(); }, 60000);
+render(); scheduleSync(800); idle();
+})();
+</script>
+</body>
+</html>
