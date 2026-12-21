@@ -738,6 +738,10 @@ function openEventForm(list, type, ev){
     var cielne=list.filter(function(x){ return info(x).preg==="cielna"; });
     if(cielne.length && !ev) h+='<div class="alert red" style="margin-top:10px">Uwaga: '+cielne.map(label).join(", ")+' – oznaczona jako CIELNA (badanie '+fd(info(cielne[0]).ev.filter(function(x){return x.type==="preg";}).pop().date)+'). Na pewno inseminacja?</div>';
     var rb=[], rbs={}; Object.keys(db.e).map(function(k){ return db.e[k]; }).filter(function(x){ return !x.deleted && x.type==="insem" && x.bull; }).sort(function(x,y){ return (y.updated||0)-(x.updated||0); }).forEach(function(x){ var k=x.bull.toLowerCase(); if(!rbs[k] && rb.length<6){ rbs[k]=1; rb.push(x.bull); } });
+    var hh=list.filter(function(x){ return x.defects && /HH\d/.test(x.defects); });
+    if(hh.length) h+='<div class="alert" style="margin-top:10px">🧬 '+hh.map(function(x){ return esc(label(x))+" – nosicielka "+esc(x.defects.match(/HH\d/)[0]); }).join(", ")+'. Użyj buhaja, który NIE jest nosicielem tego defektu (sprawdź w katalogu nasienia), inaczej część ciąż przepadnie.</div>';
+    var a2c=list.filter(function(x){ return x.a2==="A2A2"; }).length;
+    if(a2c) h+='<div style="font-size:12px;color:var(--mut);margin-top:6px">'+(a2c===list.length?"Krowa A2A2":"Krowy A2A2: "+a2c)+' – z buhajem A2A2 całe potomstwo będzie A2A2.</div>';
     h+='<label class="f">Buhaj (nazwa / kod)</label><input type="text" id="eBull" value="'+esc(e.bull||lastBull()||"")+'" list="bulls">'+bullList()+
       (rb.length?'<div class="chips" style="margin-top:6px">'+rb.map(function(x){ return '<button type="button" class="chip" data-bull="'+esc(x)+'">'+esc(x.split(" (")[0])+'</button>'; }).join("")+'</div>':'')+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eBullA2" style="width:auto;margin-right:8px"'+((e.bullA2||(!ev&&lastBullA2()))?" checked":"")+'> Buhaj A2A2</label>'+
