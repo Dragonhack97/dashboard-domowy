@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Domowy dashboard</title>
+<style>
+  :root{
+    --bg:#e8dcc8; --card:#f6efe3; --card2:#ede2d0; --line:#ddcfb8;
+    --txt:#3b2f25; --mut:#8a7660; --acc:#b5652d; --blue:#3d6f99; --red:#b8402f; --green:#5f8a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow:hidden;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  .app{height:100vh;width:100vw;padding:1.2vh 1.2vw;display:grid;
+    grid-template-columns:1fr 1fr 1fr;grid-template-rows:57fr 43fr;grid-gap:1.2vh 1.2vw;gap:1.2vh 1.2vw}
+  .card{background:var(--card);border-radius:14px;box-shadow:0 1px 3px rgba(90,60,30,.12);padding:1.6vh 1.4vw;overflow:hidden;position:relative;
+    display:flex;flex-direction:column}
+  .h{font-size:1.9vh;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:1vh;
+    display:flex;justify-content:space-between;align-items:center}
+  .muted{color:var(--mut)}
+
+  /* zegar */
+  #clockCard{justify-content:space-between}
+  #time{font-size:11.5vh;font-weight:300;line-height:1;letter-spacing:-.02em}
+  #time small{font-size:5vh;color:var(--mut);margin-left:.3vw}
+  #date{font-size:3vh;margin-top:.6vh}
+  #date b{color:var(--acc);font-weight:600}
+  #dayinfo{font-size:2vh;color:var(--mut);margin-top:.4vh}
+  .names{background:var(--card2);border-radius:10px;padding:1.2vh 1vw;margin-top:1.2vh}
+  .names .lbl{font-size:1.7vh;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+  #namesToday{font-size:3vh;color:var(--acc);margin-top:.3vh;line-height:1.25}
+  #namesTomorrow{font-size:1.9vh;color:var(--mut);margin-top:.5vh}
+  .btns{display:flex;margin-top:1.2vh}
+  .btn{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;
+    font-size:2.3vh;padding:1.4vh .5vw;margin-right:.8vw;text-align:center;cursor:pointer;font-family:inherit}
+  .btn:last-child{margin-right:0}
+  .btn:active{background:var(--line)}
+
+  /* pogoda */
+  #weatherCard{grid-column:span 2}
+  .wtop{display:flex;align-items:center}
+  #wIcon{font-size:9vh;line-height:1;margin-right:1.2vw}
+  #wTemp{font-size:8.5vh;font-weight:300;line-height:1}
+  #wDesc{font-size:2.8vh}
+  #wFeel{font-size:2vh;color:var(--mut);margin-top:.4vh}
+  .wstats{margin-left:auto;display:grid;grid-template-columns:auto auto;grid-gap:.6vh 2vw;gap:.6vh 2vw;font-size:2.1vh}
+  .wstats span{color:var(--mut)}
+  #rainAlert{margin-top:1vh;font-size:2.1vh;padding:.8vh 1vw;border-radius:8px;background:rgba(61,111,153,.12);color:var(--blue);display:none}
+  .hours{display:flex;margin-top:1.2vh;border-top:1px solid var(--line);padding-top:1vh}
+  .hr{flex:1;text-align:center;font-size:1.8vh;color:var(--mut)}
+  .hr .i{font-size:3vh;margin:.3vh 0}
+  .hr .t{font-size:2.2vh;color:var(--txt)}
+  .hr .p{font-size:1.6vh;color:var(--blue);min-height:2vh}
+  .days{display:flex;margin-top:1vh;border-top:1px solid var(--line);padding-top:1vh;flex:1}
+  .dy{flex:1;text-align:center;font-size:1.9vh}
+  .dy .n{color:var(--mut)}
+  .dy .i{font-size:3.6vh;margin:.4vh 0}
+  .dy .mx{font-size:2.3vh}
+  .dy .mn{color:var(--mut)}
+  .dy .p{color:var(--blue);font-size:1.6vh}
+
+  /* kalendarz */
+  .calhead{display:flex;justify-content:space-between;align-items:center;font-size:2.6vh;margin-bottom:.8vh}
+  .calhead button{background:none;border:none;color:var(--mut);font-size:3vh;padding:0 1vw;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);flex:1;grid-gap:.4vh;gap:.4vh}
+  .grid div{display:flex;align-items:center;justify-content:center;font-size:2.1vh;border-radius:8px;position:relative}
+  .grid .wd{color:var(--mut);font-size:1.7vh}
+  .grid .o{color:#cdbfa8}
+  .grid .sun{color:var(--red)}
+  .grid .hol{color:var(--red);font-weight:700}
+  .grid .ev::after{content:"";position:absolute;bottom:12%;width:.6vh;height:.6vh;border-radius:50%;background:var(--acc)}
+  .grid .td{background:var(--acc);color:#fff;font-weight:700}
+
+  /* nadchodzące */
+  #upList{list-style:none;overflow:hidden;flex:1}
+  #upList li{display:flex;align-items:center;padding:.6vh 0;border-bottom:1px solid var(--line);font-size:2.2vh}
+  #upList li:last-child{border-bottom:none}
+  .ud{width:5.6vw;min-width:60px;text-align:center;margin-right:1vw;flex-shrink:0}
+  .ud b{display:block;font-size:2.8vh;line-height:1}
+  .ud span{font-size:1.5vh;color:var(--mut);text-transform:uppercase}
+  .ut{flex:1;line-height:1.2}
+  .ut small{display:block;color:var(--mut);font-size:1.7vh}
+  .tag-hol .ut{color:var(--red)}
+  .tag-ev .ut{color:var(--acc)}
+  .cnt{font-size:1.7vh;color:var(--mut);white-space:nowrap;margin-left:.5vw}
+
+  /* dodatki */
+  .xrow{display:flex;align-items:center;padding:.9vh 0;border-bottom:1px solid var(--line)}
+  .xrow:last-child{border-bottom:none}
+  .xi{font-size:4vh;width:4.2vw;min-width:44px;text-align:center;margin-right:.8vw}
+  .xt{font-size:2.2vh;line-height:1.3}
+  .xt small{display:block;color:var(--mut);font-size:1.7vh}
+  #proverb{font-style:italic}
+  .aq{display:inline-block;padding:.1vh .6vw;border-radius:6px;font-size:1.8vh;font-weight:600;color:#111;margin-left:.4vw}
+
+  #gear{position:absolute;top:1vh;right:.8vw;font-size:2.6vh;color:var(--mut);background:none;border:none;cursor:pointer;z-index:2}
+  #status{position:fixed;bottom:.4vh;left:1.4vw;font-size:1.4vh;color:#8a7660}
+
+  /* tryb nocny */
+  #night{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#000;display:none;z-index:50;
+    align-items:center;justify-content:center;flex-direction:column;color:#3d4450}
+  #night .nt{font-size:22vh;font-weight:200;position:relative}
+  #night .nd{font-size:3vh}
+
+  /* ustawienia */
+  #settings{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(59,47,37,.55);display:none;z-index:60;
+    align-items:center;justify-content:center}
+  .panel{background:var(--card);border-radius:16px;width:90vw;max-width:820px;max-height:92vh;overflow:auto;padding:2.4vh 2vw;
+    -webkit-user-select:text;user-select:text}
+  .panel h2{font-size:3vh;margin-bottom:1.4vh}
+  .panel h3{font-size:2.2vh;color:var(--mut);margin:2vh 0 .8vh;text-transform:uppercase;letter-spacing:.06em}
+  .panel input,.panel select{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:8px;
+    padding:1.1vh .8vw;font-size:2.2vh;font-family:inherit}
+  .panel .row{display:flex;align-items:center;flex-wrap:wrap}
+  .panel .row > *{margin:0 .6vw .8vh 0}
+  .panel label{font-size:2.1vh}
+  .pbtn{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:1.1vh 1.4vw;font-size:2.2vh;font-weight:600;cursor:pointer;font-family:inherit}
+  .pbtn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  #geoRes div,#evList div{padding:1vh .6vw;border-bottom:1px solid var(--line);font-size:2.1vh;display:flex;justify-content:space-between;align-items:center}
+  #geoRes div{cursor:pointer}
+  #evList button{background:none;border:none;color:var(--red);font-size:2.4vh;cursor:pointer}
+
+  #toast{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);-webkit-transform:translateX(-50%);background:var(--txt);color:var(--card);
+    padding:1.4vh 2vw;border-radius:12px;font-size:2.4vh;z-index:80;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:80vw;text-align:center}
+  #toast.err{background:var(--red);color:#fff}
+  @media (orientation:portrait){
+    .app{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+    #weatherCard{grid-column:span 2;order:-1}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="card" id="clockCard">
+    <div>
+      <div id="time">--:--</div>
+      <div id="date">&nbsp;</div>
+      <div id="dayinfo">&nbsp;</div>
+    </div>
+    <div class="names">
+      <div class="lbl">Dziś imieniny obchodzą</div>
+      <div id="namesToday">&nbsp;</div>
+      <div id="namesTomorrow">&nbsp;</div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="btnBt">🔊 Soundbar</button>
+      <button class="btn" id="btnYt">▶ YouTube</button>
+    </div>
+  </div>
+
+  <div class="card" id="weatherCard">
+    <button id="gear" title="Ustawienia">⚙</button>
+    <div class="h" style="padding-right:2.4vw"><span id="wPlace">Pogoda</span><span id="wUpd"></span></div>
+    <div class="wtop">
+      <div id="wIcon">⏳</div>
+      <div>
+        <div id="wTemp">--°</div>
+        <div id="wDesc">Ładowanie pogody…</div>
+        <div id="wFeel"></div>
+      </div>
+      <div class="wstats" id="wStats"></div>
+    </div>
+    <div id="rainAlert"></div>
+    <div class="hours" id="hours"></div>
+    <div class="days" id="days"></div>
+  </div>
+
+  <div class="card">
+    <div class="calhead">
+      <button id="calPrev">‹</button><span id="calTitle"></span><button id="calNext">›</button>
+    </div>
+    <div class="grid" id="calGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="h"><span>Nadchodzące</span></div>
+    <ul id="upList"></ul>
+  </div>
+
+  <div class="card">
+    <div class="h"><span>Dziś na niebie i w powietrzu</span></div>
+    <div class="xrow"><div class="xi">🌅</div><div class="xt" id="xSun">–<small>&nbsp;</small></div></div>
+    <div class="xrow"><div class="xi" id="moonIcon">🌑</div><div class="xt" id="xMoon">–</div></div>
+    <div class="xrow"><div class="xi">🍃</div><div class="xt" id="xAir">Jakość powietrza…<small>&nbsp;</small></div></div>
+    <div class="xrow"><div class="xi">📜</div><div class="xt" id="proverb">–</div></div>
+  </div>
+</div>
+
+<div id="status"></div>
+<div id="toast"></div>
+
+<div id="night"><div class="nt" id="nTime"></div><div class="nd" id="nDate"></div></div>
+
+<div id="settings">
+  <div class="panel">
+    <h2>Ustawienia dashboardu</h2>
+
+    <h3>Lokalizacja pogody</h3>
+    <div class="row"><input id="geoQ" placeholder="Wpisz miejscowość, np. Murowana Goślina" style="flex:1;min-width:40%"><button class="pbtn" id="geoBtn">Szukaj</button></div>
+    <div id="geoRes"></div>
+    <div class="muted" id="geoCur" style="font-size:1.9vh"></div>
+
+    <h3>Twoje wydarzenia (urodziny, wizyty, terminy)</h3>
+    <div class="row">
+      <input type="date" id="evDate">
+      <input id="evTitle" placeholder="Opis, np. Urodziny Sandry" style="flex:1;min-width:30%">
+      <label><input type="checkbox" id="evYearly"> co roku</label>
+      <button class="pbtn" id="evAdd">Dodaj</button>
+    </div>
+    <div id="evList"></div>
+
+    <h3>Tryb nocny (wygaszony ekran)</h3>
+    <div class="row">
+      <label>od <select id="nightFrom"></select></label>
+      <label>do <select id="nightTo"></select></label>
+      <label><input type="checkbox" id="nightOn"> włączony</label>
+    </div>
+    <div class="muted" style="font-size:1.8vh">W nocy dotknięcie ekranu pokazuje dashboard na 1 minutę.</div>
+
+    <h3>Soundbar</h3>
+    <div id="sbApp" style="display:none">
+      <div class="row"><select id="sbSelect" style="flex:1;min-width:40%"></select><button class="pbtn" id="sbSave">Zapisz</button><button class="pbtn sec" id="sbBt">Ustawienia Bluetooth</button></div>
+      <div class="muted" style="font-size:1.8vh;line-height:1.4">Nie ma soundbara na liście? Sparuj go raz w „Ustawieniach Bluetooth”, wróć i otwórz to okno ponownie. Potem przycisk „Soundbar” łączy jednym dotknięciem.</div>
+    </div>
+    <div id="sbWeb" class="muted" style="font-size:1.8vh;line-height:1.4">Soundbar sparuj raz w ustawieniach Bluetooth tabletu. Później przycisk „Soundbar” otwiera te ustawienia, żeby jednym dotknięciem połączyć urządzenie (Android zwykle łączy się sam po włączeniu soundbara).</div>
+
+    <div class="row" style="margin-top:2.4vh;justify-content:flex-end">
+      <button class="pbtn sec" id="exitBtn" style="display:none">Zamknij aplikację</button>
+      <button class="pbtn sec" id="reloadBtn">Odśwież stronę</button>
+      <button class="pbtn" id="closeSet">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var IMIONA = [[["Mieczysław","Mieczysława","Mieszko"],["Abel","Achacy","Achacjusz","Aspazja","Bazyli","Izydor","Jakobina","Jakubina","Makary","Narcyz","Ritka","Stefania","Strzeżysław","Sylwester","Sylwestra","Telesfor","Telesfora"],["Danuta","Piotr","Genowefa"],["Angelika","Aniela","Dobromir","Eugeniusz","Grzegorz","Izabela"],["Edward","Emilian","Hania","Szymon"],["Andrzej","Bolemir","Kacper","Kasper"],["Julian","Lucjan","Walenty"],["Mścisław","Seweryn"],["Antoni","Borzymir","Julian","Julianna"],["Dobrosław","Jan","Paweł"],["Feliks","Krzesimir","Matylda"],["Antoni","Arkadiusz","Benedykt","Czesław","Czesława","Ernest"],["Bogumił","Bogusława","Weronika"],["Feliks","Piotr","Nina","Szczęsny","Domosław","Radogost"],["Aleksander","Dąbrówka","Dobrawa","Domasław","Paweł"],["Marcel","Włodzimierz","Kevin"],["Antoni","Jan","Rościsław"],["Bogumił","Jaropełk","Krystyna","Małgorzata","Piotr"],["Andrzej","Bernard","Erwin","Henryk","Mariusz","Marta","Racimir","Sara"],["Dobiegniew","Fabian","Sebastian"],["Agnieszka","Jarosław","Jarosława","Marcela"],["Anastazy","Dobromysł","Dorian","Marta","Wincenty"],["Jan","Maria"],["Felicja","Mirogniew","Rafaela","Rafał","Tymoteusz"],["Miłosz","Miłowan","Miłowit","Paweł","Tatiana","Maleszka"],["Paula","Paulina","Wanda"],["Angelika","Ilona","Julian"],["Agnieszka","Augustyn","Julian","Karol","Piotr","Radomir"],["Hanna","Walerian","Zdzisław"],["Feliks","Gerard","Maciej","Marcin","Martyna","Sebastian"],["Euzebiusz","Jan","Piotr"]],[["Dobrochna","Iga","Ignacy","Paweł","Siemirad","Żegota"],["Joanna","Korneliusz","Maria","Miłosława","Rory"],["Błażej","Ashish","Oskar","Stefan","Telimena"],["Andrzej","Gilbert","Jan","Joanna","Józef","Weronika","Witosława"],["Aga","Agata","Jakb","Jan","Paweł","Piotr"],["Antoni","Bogdan","Bohdan","Dorota","Ksenia","Szymon"],["Alfons","Parteniusz","Partenia","Romeusz","Romuald","Rozalia","Ryszard","Sulisław"],["Gniewomir","Jan","Paweł","Piotr","Sebastian"],["Bernard","Eryk","Eryka"],["Gabriel","Jacek","Elwira","Erica"],["Lucjan","Maria","Olgierd","Świętomira"],["Julian","Laurenty","Nora"],["Grzegorz","Jordan","Katarzyna","Toligniew","Linda"],["Dobiesława","Józef","Konrad","Krystyna","Lilian","Liliana","Mikołaj","Niemir","Niemira","Zenon","Cyryl"],["Georgina","Jordan","Jowita","Józef","Klaudiusz"],["Bernard","Dan","Danuta","Julianna"],["Donata","Franciszek","Julian","Konstanty","Łukasz","Niegomir","Zbigniew","Zbyszko"],["Albert","Alberta","Krystiana","Więcesława","Zuzanna"],["Arnold","Henryk","Konrad"],["Leon","Ludmiła","Ludomiła"],["Eleonora","Feliks","Teodor"],["Marta","Małgorzata","Piotr","Wiktor"],["Bądzimir","Damian","Piotr","Roma","Seweryn"],["Bogurad","Bogusz","Boguta","Maciej","Piotr"],["Bolebor","Cezary","Maciej","Małgorzata"],["Aleksander","Bogumił","Cezariusz","Mirosław","Ewelina"],["Aleksander","Anastazja","Gabriel","Gabriela","Sierosława"],["Józef","Roman","Lech"],["Dobronieg","Roman"]],[["Albin","Antoni","Antonina","Amelia","Feliks","Herakles","Joanna","Józef","Piotr","Leo"],["Franciszek","Helena","Henryk","Krzysztof","Michał","Paweł","Piotr","Radosław"],["Hieronim","Maryna"],["Adrian","Adriana","Arkadiusz","Eugeniusz","Kazimierz","Lucja"],["Adrian","Adriana","Fryderyk","Jan","Oliwia","Wacław","Wacława"],["Eugenia","Jordan","Klaudian","Róża","Wiktor","Wojsław"],["Felicja","Paweł","Tomasz"],["Beata","Jan","Julian","Miligost","Miłogost","Stefan"],["Dominik","Franciszka","Katarzyna"],["Aleksander","Borzysław","Cyprian"],["Benedykt","Drogosława","Edwin","Konstantyn","Rozyna"],["Bernard","Blizbor","Grzegorz","Józefina"],["Bożena","Ernest","Kasjan","Krystyna","Marek"],["Bożeciecha","Jakub","Leon","Matylda","Michał"],["Gościmir","Klemens","Krzysztof","Ludwika"],["Henryka","Herbert","Izabela"],["Gertruda","Jan","Patryk","Zbigniew","Zbyszko"],["Aleksander","Boguchwał","Cyryl","Edward"],["Bogdan","Józef"],["Aleksander","Aleksandra","Bogusław","Klaudia"],["Benedykt","Lubomira","Mikołaj"],["Bogusław","Katarzyna","Kazimierz","Paweł"],["Feliks","Katarzyna","Piotr"],["Gabriel","Marek","Szymon"],["Ireneusz","Łucja","Lucja","Lutomysł","Maria","Wieńczysław"],["Emanuel","Feliks","Manuela","Teodor"],["Benedykt","Ernest","Jan","Lidia","Rupert"],["Aniela","Antoni","Jan"],["Cyryl"],["Amelia","Aniela","Częstobor","Jan"],["Beniamin","Dobromira","Kornelia"]],[["Grażyna","Katarzyna","Teodora","Tolisław","Zbigniew","Zbyszko"],["Franciszek","Sądomir","Władysław","Władysława"],["Antoni","Cieszygor","Jakub","Ryszard"],["Benedykt","Izydor","Wacław","Wacława"],["Borzywoj","Irena","Wincenty","Jam"],["Ada","Adam","Ireneusz","Katarzyna","Świętobor"],["Donata","Przecław"],["Cezary","Radosław","Sieciesława"],["Dobrosława","Dymitr","Maja"],["Antoni","Daniel","Henryk","Małgorzata","Michał"],["Filip","Jaromir","Leon","Marek"],["Andrzej","Iwan","Juliusz","Siemiodrog","Wiktor","Zenon"],["Jan","Justyn","Małgorzata","Marcin","Przemysł","Przemysław"],["Julianna","Justyn","Maria","Myślimir"],["Anastazja","Leonid","Wacław","Wacława"],["Erwin","Julia","Ksenia","Nikita","Nosisław"],["Jakub","Józef","Klara","Radociech","Robert","Rudolf","Stefan"],["Bogusław","Bogusława","Gościsław"],["Cieszyrad","Czechasz","Czesław","Leon","Tymon","Werner","Włodzimierz"],["Agnieszka","Czechoń","Czesław","Nawoj","Szymon","Teodor","Mario"],["Bartosz","Drogomił","Feliks","Konrad"],["Kajus","Kaja","Łukasz","Teodor"],["Gerard","Helena","Jerzy","Wojciech"],["Aleksander","Erwin","Grzegorz","Joanna"],["Jarosław","Marek"],["Maria","Marzena","Spycimir","ulku","cenk"],["Andrzej","Bożebor","Martyn","Piotr","Zyta"],["Maria","Paweł"],["Angelina","Augustyn","Bogusław","Piotr","Robert"],["Bartłomiej","Jakub","Katarzyna","Marian","Yvie"]],[["Aniela","Filip","Jakub","Józef","Lubomir","Maja","Zofia"],["Walter","Witomir","Zygmunt","Wouter"],["Aleksander","Antonina","Maria","Mariola","Świętosława"],["Grzegorz","Michał","Monika"],["Irena","Teodor","Waldemar"],["Gościwit","Jan"],["Benedykt","Bogumir","Ludmiła","Ludomiła"],["Marek","Michał","Piotr","Stanisław"],["Bożydar","Grzegorz","Karolina","Mikołaj"],["Częstomir","Jan"],["Filip","Franciszek","Iga","Ignacy","Lew","Lutogniew","Mira","Żegota"],["Dominik","Jan","Joanna","Wszemił","Pankracy"],["Andrzej","Ciechosław","Gloria","Magdalena","Piotr","Robert"],["Dobiesław","Wiktor","Maciej"],["Jan","Zofia","Abhishek"],["Andrzej","Jędrzej","Szymon","Wieńczysław"],["Bruno","Sławomir","Weronika","Wiktor"],["Aleksander","Aleksandra","Alicja","Edwin","Eryk","Eryka","Feliks","Irena","Myślibor"],["Augustyn","Celestyn","Mikołaj","Pękosław","Piotr","Timur"],["Bronimir","Teodor","Wiktoria"],["Donata","Jan","Tymoteusz","Wiktor"],["Emil","Helena","Jan","Julia","Ryta","Wiesław","Wiesława","Wisława"],["Budziwoj","Emilia","Iwona","Jan","Michał"],["Cieszysława","Jan","Joanna","Maria","Milena","Zula","Zuzanna"],["Grzegorz","Imisława","Maria Magdalena"],["Filip","Marianna","Paulina","Ewelina","Więcemił"],["Jan","Juliusz","Lucjan","Magdalena","Radowit"],["Augustyn","Jaromir","Wiktor","Wrocimir"],["Bogusława","Maksymilian","Maria","Magdalena","Teodor","Urszula"],["Feliks","Joanna"],["Aniela","Bożysława","Teodor"]],[["Bernard","Jakub","Konrad","Magdalena","Nikodem","Symeon","Świętopełk"],["Eugeniusz","Maria","Marianna","Mariana","Mikołaj","Piotr","Racisław"],["Konstantyn","Leszek","Paula","Tamara","Oliwia"],["Franciszek","Gościmił","Karol"],["Dobrociech","Dobromir","Dobrymir"],["Dominika Rak","Norbert","Paulina","Więcerad"],["Antoni","Ciechomir","Jarosław","Paweł","Robert","Wiesław","Wisław"],["Maksym","Seweryn","Wyszesław"],["Felicjan"],["Bogumił","Edgar","Małgorzata"],["Feliks","Radomił"],["Antonina","Jan","Leon","Wyszemir"],["Antoni","Chociemir","Lucjan","Maria Magdalena","Tobiasz"],["Eliza","Justyn","Justyna","Ninogniew"],["Angelina","Jolanta","Witold","Witołd","Witolda","Witosław"],["Alina","Aneta","Budzimir","Jan","Justyna"],["Agnieszka","Drogomysł","Franciszek","Laura","Marcjan","Radomił"],["Elżbieta","Marek","Marina","Paula"],["Julianna"],["Bogna","Bogumiła","Bożena","Franciszek","Michał","Rafaela","Rafał"],["Alicja","Domamir","Marta","Teodor"],["Broniwoj","Paulina"],["Józef","Piotr","Wanda","Zenon"],["Dan","Danisz","Danuta","Emilia","Jan"],["Lucja","Łucja","Tolisława"],["Jan","Paweł"],["Maria Magdalena","Władysław","Władysława"],["Ireneusz","Józef","Leon","Paweł"],["Dalebor","Paweł","Piotr"],["Ciechosława","Emilia","Lucyna","Kaitlyn"]],[["Halina","Marian","Hanya"],["Maria","Piotr. Jagoda"],["Jacek","Leon","Miłosław"],["Elżbieta","Józef","Julian","Teodor","Wielisław"],["Antoni","Bartłomiej","Jakub","Karolina","Michał"],["Chociebor","Dominik","Dominika","Łucja","Lucja","Niegosław"],["Antoni","Kira","Piotr","Benedykt","Cyryl","Lucjan"],["Adrian","Adrianna","Chwalimir","Edgar","Elżbieta","Eugeniusz"],["Łucja","Lucja","Mikołaj","Weronika","Zenon","Lauren","Sylwia"],["Aleksander","Amelia","Aniela","Filip"],["Cyprian","Kalina","Olga"],["Andrzej","Euzebiusz","Feliks","Henryk","Paweł","Piotr","Tolimir","Weronika"],["Ernest","Eugeniusz","Jakub","Justyna","Małgorzata","Radomiła","Sara"],["Damian","Dobrogost","Franciszek","Izabela","Marcelina"],["Daniel","Dawid","Henryk","Iga","Ignacy","Lubomysł","Niecisław","Włodzimierz","Żegota"],["Andrzej","Maria Magdalena","Marika","Stefan","James"],["Aleksander","Renger","Andrzej","Bogdan","Marcelina","Maria Magdalena","Aneta"],["Erwin","Kamil","Karolina","Robert","Szymon","Unisław"],["Lutobor","Wincenty"],["Czechoń","Czesław","Małgorzata","Paweł"],["Andrzej","Daniel","Paulina","Stojsław","Wiktor"],["Bolesława","Bolisława","Maria Magdalena","Milenia","Więcemiła"],["Bogna","Żelisław"],["Antoni","Kinga","Krystyna","Olga","Wojciecha"],["Jakub","Krzysztof","Sławosz","Walentyna"],["Anna","Baldev","Grażyna","Mirosława"],["Julia","Marta","Natalia","Wszebor"],["Marcela","Świętomir","Wiktor"],["Konstantyn","Maria","Marta","Olaf"],["Julia","Julita","Ludmiła","Maryna"],["Emilian","Helena","Iga","Ignacy","Ludomir"]],[["Konrad","Piotr"],["Borzysława","Karina","Maria","Stefan"],["Augusta","Lidia","Nikodem","Szczepan"],["Dominik","Maria","Mironieg","Nadia"],["Emil","Maria","Stanisława"],["Jakub","Sława","Stefan","Wincenty"],["Anna","Dobiemir","Donata","Dorota","Kajetan"],["Cyprian","Cyryl","Emil","Emilian","Emiliusz"],["Jan","Klarysa","Miłorad","Roman"],["Bogdan","Borys"],["Aleksander","Włodzimierz","Włodziwoj","Zula","Zuzanna"],["Klara","Lech","Piotr","",null,"Tara"],["Diana","Helena","Jan","Kasjan","Radomiła","Wojbor"],["Dobrowoj","Euzebiusz"],["Maria","Stefan"],["Domarad","Domarat","Joachim"],["Anastazja","Angelika","Anita","Eliza","Jacek","Jaczewoj","Joanna","Julianna","Miron","Żanna"],["Bogusława","Bronisław","Bradley","Bronisz","Helena","Ilona","Klara"],["Bolesław","Emilia","Jan","Julian","Juliusz","Piotr"],["Jan","Samuel","Samuela","Sieciech","Sobiesław","Świeciech"],["Emilian","Filipina","Franciszek","Joanna","Kazimiera","Męcimir"],["Cezary","Dalegor","Maria","Namysław","Tymoteusz","Zygfryd"],["Filip","Laurenty"],["Bartłomiej","Cieszymir","Jerzy","Joanna","Malina","Michalina","Albert"],["Grzegorz","Luiza","Michał","Sieciesław"],["Dobroniega","Joanna","Konstanty","Maksym","Maria"],["Cezary","Józef","Monika","Małgorzata","Teodor"],["Adelina","Aleksander","Aleksy","Augustyn","Patrycja","Sobiesław","Stronisław"],["Gita","Jan","Racibor","Sabina"],["Częstowoj","Miron","Rebeka","Róża","Szczęsna","Szczęsny"],["Bohdan","Paulina","Rajmund","Świętosław"]],[["Bronisław","Bronisława","Bronisz"],["Bohdan","Czesław","Eliza","Henryk","Julian","Stefan","Tobiasz","Witomysł"],["Antoni","Bartłomiej","Bronisław","Bronisz","Izabela","Jan","Joachim","Mojmir","Szymon","Wincenty","Zenon"],["Ida","Lilianna","Rościgniew","Róża","Rozalia"],["Dorota","Justyna","Stronisława","Wawrzyniec"],["Albin","Beata","Eugenia","Eugeniusz","Michał","Uniewit"],["Domasława","Domisława","Marek","Regina","Rena","Ryszard"],["Adrian","Adrianna","Maria","Radosław","Radosława","Klementyna"],["Augustyna","Aureliusz","Piotr","Ścibor","Ścibora","Sergiusz","Sobiesąd"],["Aldona","Łukasz","Mikołaj","Mścibor"],["Feliks","Jacek","Jan","Naczesław"],["Amadeusz","Maria","Piotr","Sylwin"],["Aleksander","Eugenia","Filip","Lubor","Morzysław","Szeliga"],["Bernard","Cyprian","Roksana","Siemomysł","Szymon"],["Maria","Nikodem"],["Cyprian","Edyta","Eugenia","Franciszek","Kamila","Kornel","Lucja","Łucja","Wiktor"],["Drogosław","Franciszek","Justyn","Justyna","Teodora"],["Dobrowit","Irena","Józef","Stefania"],["Konstancja","Teodor","Więcemir"],["Agnieszka","Barbara","Dionizy","Eustachiusz","Eustachy","Fausta","Faustyna","Filipina","Irena","Klemens","Mieczysława","Miłowuj","Oleg","Perpetua","Protazy"],["Bożeciech","Bożydar","Jonasz","Laurenty","Mateusz","Mira"],["Joachim","Maurycy","Prosimir","Scott","Tomasz"],["Boguchwała","Bogusław","Elżbieta","Krzysztof","Libert","Litoriusz","Liwiusz","Piotr","Tekla","Zachariusz"],["Gerard","Maria","Teodor","Tomir","Uniegost"],["Aurelia","Franciszek","Kamil","Ładysław","Piotr","Świętopełk","Wincenty","Władysław","Władysława"],["Cyprian","Euzebiusz","Justyna","Łękomir"],["Amadeusz","Damian"],["Jan","Luba","Lubosza","Marek","Nikita","Sylwin","Wacław","Wacława","Więcesław"],["Michał","Rafał","Gabriel"],["Grzegorz","Hieronim","Honoriusz","Imisław","Rachela","Wera","Wiera","Wiktor","Zofia"]],[["Danuta","Remigiusz","Cieszysław","Dan","Danisz","Igor","Jan","Remigiusz"],["Stanimir","Teofil"],["Gerard","Józefa","Sierosław","Teresa"],["Edwin","Franciszek","Konrad","Rozalia"],["Częstogniew","Donata","Igor","Justyn","Konstancjusz"],["Artur","Bronisław","Bronisz","Emil","Roman"],["Justyna","Marek","Maria","Rościsława","Stefan","Mirella"],["Bryda","Brygida","Laurencja","Marcin","Wojsława"],["Bogdan","Jan","Ludwik","Sara"],["Franciszek","Lutomir","Paulina","Tomił"],["Aldona","Dobromiła","Emil","Emilian","Emiliusz","Maria","Marian"],["Maksymilian","Witold"],["Daniel","Edward","Mikołaj","Siemisław"],["Alan","Bernard","Dominik"],["Jadwiga","Teresa"],["Aurelia","Gerard","Grzegorz"],["Lucyna","Małgorzata","Marian","Wiktor"],["Julian","Łukasz"],["Ferdynand","Piotr","Siemowit","Skarbimir","Ziemowit","Oliwia"],["Irena"],["Bernard","Celina","Dobromił","Elżbieta","Urszula"],["Filip","Halka"],["Iga","Ignacy","Jan","Marlena","Roman","Seweryn","Teodor","Włościsław","Żegota"],["Antoni","Boleczest","Filip","Marcin","Rafaela","Rafał","Soyazhe"],["Daria","Kryspin","Sambor","Taras"],["Dymitriusz","Łucjan","Lucyna","Ludmiła","Lutosław"],["Iwona","Sabina","Wincenty"],["Szymon","Tadeusz","Wszeciech"],["Euzebia","Franciszek","Lubogost","Teodor","Wioletta"],["Edmund","Klaudiusz","Przemysław","Sądosław"],["Antoni","Antonina","Godzimir","Lucylla","Łukasz","Dezemir"]],[["Andrzej","Seweryn","Warcisław","Wiktoryna"],["Bohdana","Bożydar","Małgorzata","Stojmir","Tobiasz"],["Bogumił","Cezary","Chwalisław","Hubert","Sylwia"],["Mściwój","Olgierd","Karol"],["Elżbieta","Florian","Jakub"],["Feliks","Leonard","Trzebowit","Ziemowit"],["Antoni","Florentyn","Przemił"],["Dymitr","Klaudiusz","Seweryn","Wiktor"],["Bogudar","Genowefa","Teodor","Ursyn"],["Andrzej","Lena","Leon","Ludomir","Stefan"],["Anastazja","Bartłomiej","Maciej","Marcin","Spycisław","Teodor"],["Cibor","Czcibor","Jonasz","Krystyn","Marcin","Renata","Witold"],["Arkadiusz","Eugeniusz","Jan","Mikołaj","Stanisław"],["Aga","Damian","Elżbieta","Emil","Emiliusz","Józef","Judyta","Ścibor","Ścibora","Wszerad"],["Alfons","Artur","Gurias","Idalia","Józef","Leopold","Leopoldyna","Przybygniew","Roger"],["Edmund","Marek","Maria","Niedamir","Otomar","Paweł","Piotr"],["Grzegorz"],["Agnieszka","Aniela","Cieszymysł","Klaudyna","Roman","Tomasz"],["Elżbieta","Mironiega","Paweł","Seweryn"],["Edmund","Feliks","Gareth","Sędzimir"],["Janusz","Konrad","Maria","Piotr","Regina","Rena","Twardosław","Wiesław"],["Cecylia","Marek","Wszemiła"],["Adela","Klemens","Przedwoj"],["Dobrosław","Emilia","Emma","Franciszek","Gerard","Jan","Pęcisław"],["Katarzyna","Tęgomir"],["Dobiemiest","Jan","Konrad","Lechosław","Lechosława","Leonard","Sylwester"],["Dominik","Maksymilian","Stojgniew","Walery"],["Gościrad","Grzegorz","Jakub","Lesław","Lesława","Zdzisław"],["Błażej","Bolemysł","Fryderyk","Przemysł"],["Andrzej","Justyna","Konstanty"]],[["Blanka","Długosz","Edmund","Iwa","Natalia","Sobiesława"],["Aurelia","Balbina","Bibiana","Budzisław","Budzisława","Ludwina","Paulina","Sulisław","Sylweriusz","Sylwery","Wiktoryn","Zbylut"],["Franciszek","Kasjan","Lucjusz","Unimir"],["Barbara","Hieronim","Krystian","Piotr"],["Gerald","Krystyna","Pęcisława"],["Emilian","Jarogniew","Mikołaj","Nicole"],["Marcin","Ninomysł"],["Boguwola","Maria","Światozar"],["Joachim","Wielisława","Wiesław"],["Andrzej","Daniel","Judyta","Julia","Maria"],["Daniela","Julia","Stefan","Waldemar","Wojmir"],["Aleksander","Dagmara"],["Lucja","Łucja","Otylia"],["Alfred","Izydor","Sławobor"],["Celina","Iga","Ignacy","Krystiana","Nina","Wolimir","Żegota"],["Alina","Zdzisława"],["Florian","Jolanta","Żyrosław"],["Bogusław","Gracjan","Laurencja","Wszemir","Samantha"],["Beniamin","Dariusz","Gabriela","Mścigniew","Tymoteusz"],["Bogumiła","Dominik"],["Tomasz","Tomisław"],["Beata","Drogomir","Franciszka","Zenon"],["Sławomir","Sławomira","Wiktoria"],["Adam","Adamina","Adela","Ewa","Ewelina","Grzegorz"],["Anastazja","Eugenia","Piotr"],["Szczepan","Wróciwoj","Sylwia","Anna","Marie","Magdalena"],["Cezary","Jan","Radomysł"],["Antoni","Dobrowiest","Emma"],["Dawid","Domawit","Dominik","Gosław","Jonatan","Marcin","Tomasz"],["Dawid","Eugeniusz","Katarzyna","Uniedrog"],["Korneliusz","Melania","Sebastian","Sylwester"]]];
+
+/* ---------- pamięć ustawień (bezpiecznie) ---------- */
+function load(k, d){ try{ var v = localStorage.getItem("dash_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem("dash_"+k, JSON.stringify(v)); }catch(e){} }
+
+var cfg = load("cfg", {lat:52.4064, lon:16.9252, place:"Poznań", nightOn:true, nightFrom:23, nightTo:6});
+var events = load("events", []);
+
+/* ---------- pomocnicze ---------- */
+var MON = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+var MONN = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+var MONS = ["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"];
+var DAYS = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+var DAYS3 = ["Nd","Pn","Wt","Śr","Cz","Pt","Sb"];
+function $(id){ return document.getElementById(id); }
+function pad(n){ return (n<10?"0":"")+n; }
+function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+function daysBetween(a,b){ return Math.round((dayStart(b)-dayStart(a))/86400000); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function status(t){ $("status").textContent = t || ""; }
+
+/* ---------- imieniny ---------- */
+function names(d){ var l = (IMIONA[d.getMonth()]||[])[d.getDate()-1]; return l || []; }
+function shortNames(l, max){ return l.length>max ? l.slice(0,max).join(", ")+" i inni" : l.join(", "); }
+
+/* ---------- święta ---------- */
+function easter(y){
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+      h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+      mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y,mo-1,da);
+}
+function lastSunday(y,m){ var d=new Date(y,m+1,0); d.setDate(d.getDate()-d.getDay()); return d; }
+var holCache = {};
+function holidays(y){
+  if(holCache[y]) return holCache[y];
+  var E = easter(y), L = [];
+  function add(d,t,free){ L.push({d:d,t:t,free:!!free}); }
+  function f(m,d,t,free){ add(new Date(y,m-1,d),t,free); }
+  f(1,1,"Nowy Rok",1); f(1,6,"Trzech Króli",1);
+  f(1,21,"Dzień Babci"); f(1,22,"Dzień Dziadka");
+  f(2,14,"Walentynki"); f(3,8,"Dzień Kobiet"); f(4,1,"Prima aprilis");
+  add(addDays(E,-52),"Tłusty czwartek"); add(addDays(E,-46),"Środa Popielcowa");
+  add(addDays(E,-7),"Niedziela Palmowa");
+  add(E,"Wielkanoc",1); add(addDays(E,1),"Poniedziałek Wielkanocny",1);
+  f(5,1,"Święto Pracy",1); f(5,3,"Święto Konstytucji 3 Maja",1);
+  add(addDays(E,49),"Zielone Świątki",1); add(addDays(E,60),"Boże Ciało",1);
+  f(5,26,"Dzień Matki"); f(6,1,"Dzień Dziecka"); f(6,23,"Dzień Ojca");
+  f(8,15,"Wniebowzięcie NMP",1);
+  f(11,1,"Wszystkich Świętych",1); f(11,2,"Zaduszki"); f(11,11,"Święto Niepodległości",1);
+  f(11,29,"Andrzejki"); f(12,6,"Mikołajki");
+  f(12,24,"Wigilia",y>=2025); f(12,25,"Boże Narodzenie",1); f(12,26,"Drugi dzień świąt",1); f(12,31,"Sylwester");
+  add(lastSunday(y,2),"Zmiana czasu na letni (+1 h)"); add(lastSunday(y,9),"Zmiana czasu na zimowy (−1 h)");
+  L.sort(function(a,b){return a.d-b.d;});
+  holCache[y]=L; return L;
+}
+function holidayOn(d){
+  var L=holidays(d.getFullYear()), k=ymd(d), r=[];
+  for(var i=0;i<L.length;i++) if(ymd(L[i].d)===k) r.push(L[i]);
+  return r;
+}
+function eventsOn(d){
+  var k=ymd(d), md=k.slice(5), r=[];
+  for(var i=0;i<events.length;i++){
+    var e=events[i];
+    if(e.yearly ? e.date.slice(5)===md : e.date===k) r.push(e);
+  }
+  return r;
+}
+
+/* ---------- przysłowia ---------- */
+var PRZ_D = {
+  "01-01":"Na Nowy Rok przybywa dnia na zajęczy skok.",
+  "02-02":"Gdy na Gromniczną z dachu ciecze, zima się jeszcze przywlecze.",
+  "02-24":"Święty Maciej zimę traci albo ją bogaci.",
+  "03-19":"Święty Józef kiwnie brodą, idzie zima na dół z wodą.",
+  "05-12":"Pankracy, Serwacy i Bonifacy – źli na ogrody chłopacy.",
+  "05-13":"Pankracy, Serwacy i Bonifacy – źli na ogrody chłopacy.",
+  "05-14":"Pankracy, Serwacy i Bonifacy – źli na ogrody chłopacy.",
+  "05-15":"Zimna Zośka – ostatni z zimnych ogrodników.",
+  "11-11":"Na świętego Marcina najlepsza gęsina.",
+  "11-30":"Na świętego Andrzeja dziewkom z wróżby nadzieja.",
+  "12-13":"Święta Łucja dnia przyrzuca.",
+  "12-21":"Na świętego Tomasza najdłuższa noc nasza."
+};
+var PRZ_M = {
+  1:"Gdy w styczniu deszcz leje, złe roku nadzieje.",
+  2:"Idzie luty, podkuj buty.",
+  3:"W marcu jak w garncu.",
+  4:"Kwiecień plecień, bo przeplata trochę zimy, trochę lata.",
+  5:"Chłodny maj, zielony gaj.",
+  11:"Listopad to dla zimy brat."
+};
+
+/* ---------- pogoda ---------- */
+var WMO = {0:["Bezchmurnie","☀️","🌙"],1:["Przeważnie pogodnie","🌤️","🌙"],2:["Częściowe zachmurzenie","⛅","☁️"],3:["Pochmurno","☁️","☁️"],
+  45:["Mgła","🌫️"],48:["Szadź i mgła","🌫️"],51:["Lekka mżawka","🌦️","🌧️"],53:["Mżawka","🌦️","🌧️"],55:["Gęsta mżawka","🌧️"],
+  56:["Marznąca mżawka","🌧️"],57:["Marznąca mżawka","🌧️"],61:["Słaby deszcz","🌦️","🌧️"],63:["Deszcz","🌧️"],65:["Ulewa","🌧️"],
+  66:["Marznący deszcz","🌧️"],67:["Marznący deszcz","🌧️"],71:["Słaby śnieg","🌨️"],73:["Śnieg","🌨️"],75:["Intensywny śnieg","❄️"],
+  77:["Ziarna śniegu","🌨️"],80:["Przelotny deszcz","🌦️","🌧️"],81:["Przelotne opady","🌧️"],82:["Gwałtowne ulewy","⛈️"],
+  85:["Przelotny śnieg","🌨️"],86:["Śnieżyca","❄️"],95:["Burza","⛈️"],96:["Burza z gradem","⛈️"],99:["Silna burza z gradem","⛈️"]};
+function wmo(c,day){ var w=WMO[c]||["–","❔"]; return {t:w[0], i:(day===0 && w[2]) ? w[2] : w[1]}; }
+function windDir(deg){ return ["N","NE","E","SE","S","SW","W","NW"][Math.round(deg/45)%8]; }
+function hm(s){ return s ? s.slice(11,16) : "–"; }
+
+var lastW = null;
+function getJSON(url, cb){
+  var x = new XMLHttpRequest();
+  x.open("GET", url, true); x.timeout = 20000;
+  x.onload = function(){ if(x.status===200){ try{ cb(null, JSON.parse(x.responseText)); }catch(e){ cb(e); } } else cb(new Error("HTTP "+x.status)); };
+  x.onerror = function(){ cb(new Error("brak sieci")); };
+  x.ontimeout = function(){ cb(new Error("timeout")); };
+  x.send();
+}
+function loadWeather(){
+  var u = "https://api.open-meteo.com/v1/forecast?latitude="+cfg.lat+"&longitude="+cfg.lon+
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"+
+    "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,daylight_duration"+
+    "&timezone=Europe%2FWarsaw&forecast_days=7&past_days=1";
+  getJSON(u, function(err, j){
+    if(err){ status("Pogoda: "+err.message+" – ponowię za 5 min"); setTimeout(loadWeather, 300000); return; }
+    lastW = j; save("lastW", j); renderWeather(); status("");
+  });
+}
+function renderWeather(){
+  var j = lastW; if(!j || !j.current) return;
+  var c = j.current, w = wmo(c.weather_code, c.is_day);
+  $("wPlace").textContent = "Pogoda · " + cfg.place;
+  $("wUpd").textContent = "akt. " + c.time.slice(11,16);
+  $("wIcon").textContent = w.i;
+  $("wTemp").textContent = Math.round(c.temperature_2m) + "°";
+  $("wDesc").textContent = w.t;
+  $("wFeel").textContent = "Odczuwalna " + Math.round(c.apparent_temperature) + "°";
+  $("wStats").innerHTML =
+    "<span>Wiatr</span><div>"+Math.round(c.wind_speed_10m)+" km/h "+windDir(c.wind_direction_10m)+"</div>"+
+    "<span>Porywy</span><div>"+Math.round(c.wind_gusts_10m)+" km/h</div>"+
+    "<span>Wilgotność</span><div>"+Math.round(c.relative_humidity_2m)+"%</div>"+
+    "<span>Ciśnienie</span><div>"+Math.round(c.pressure_msl)+" hPa</div>";
+
+  // godzinowa
+  var H = j.hourly, now = new Date(), start = 0;
+  var nowKey = ymd(now)+"T"+pad(now.getHours());
+  for(var i=0;i<H.time.length;i++){ if(H.time[i].slice(0,13)===nowKey){ start=i; break; } }
+  var html = "";
+  for(var k=start+1; k<=start+10 && k<H.time.length; k+=1){
+    var hw = wmo(H.weather_code[k], H.is_day[k]), pp = H.precipitation_probability[k];
+    html += '<div class="hr"><div>'+H.time[k].slice(11,13)+'</div><div class="i">'+hw.i+'</div><div class="t">'+Math.round(H.temperature_2m[k])+
+      '°</div><div class="p">'+(pp>=20 ? pp+"%" : "")+'</div></div>';
+  }
+  $("hours").innerHTML = html;
+
+  // alert deszczu w ciągu 3 h
+  var ra = $("rainAlert"), msg = "";
+  var nowCode = c.weather_code, rainingNow = (nowCode>=51 && nowCode<=67) || (nowCode>=80 && nowCode<=82);
+  for(var r=start+1; r<=start+3 && r<H.time.length; r++){
+    if(H.precipitation[r] >= 0.2 && !rainingNow){ var snow=(H.weather_code[r]>=71&&H.weather_code[r]<=86);
+      msg = (snow?"❄️ Śnieg":"☔ Deszcz")+" spodziewany ok. "+H.time[r].slice(11,16)+" ("+H.precipitation[r].toFixed(1)+" mm/h)"; break; }
+  }
+  if(!msg && rainingNow){
+    for(var s=start+1; s<H.time.length && s<start+24; s++){ if(H.precipitation[s] < 0.1){ msg = "🌤️ Opady powinny ustać ok. "+H.time[s].slice(11,16); break; } }
+  }
+  ra.style.display = msg ? "block" : "none"; ra.textContent = msg;
+
+  // dzienna (od dziś)
+  var D = j.daily, td = ymd(now), html2 = "", di = 0;
+  for(var q=0;q<D.time.length;q++){ if(D.time[q]===td){ di=q; break; } }
+  for(var z=di; z<D.time.length && z<di+6; z++){
+    var dd = new Date(D.time[z]+"T12:00:00"), dw = wmo(D.weather_code[z],1);
+    var nm = z===di ? "Dziś" : (z===di+1 ? "Jutro" : DAYS3[dd.getDay()]);
+    var pr = D.precipitation_sum[z];
+    html2 += '<div class="dy"><div class="n">'+nm+'</div><div class="i">'+dw.i+'</div><div class="mx">'+Math.round(D.temperature_2m_max[z])+
+      '°</div><div class="mn">'+Math.round(D.temperature_2m_min[z])+'°</div><div class="p">'+(pr>=0.5 ? pr.toFixed(1)+" mm" : "&nbsp;")+'</div></div>';
+  }
+  $("days").innerHTML = html2;
+
+  // słońce
+  var dl = D.daylight_duration[di], dlPrev = di>0 ? D.daylight_duration[di-1] : null;
+  var diff = dlPrev!==null ? Math.round((dl-dlPrev)/60) : null;
+  var dlTxt = Math.floor(dl/3600)+" h "+Math.round((dl%3600)/60)+" min";
+  var dTxt = diff===null ? "" : (diff>0 ? " · dłuższy o "+diff+" min niż wczoraj" : (diff<0 ? " · krótszy o "+(-diff)+" min niż wczoraj" : " · tyle co wczoraj"));
+  $("xSun").innerHTML = "Wschód "+hm(D.sunrise[di])+" · zachód "+hm(D.sunset[di])+"<small>Dzień trwa "+dlTxt+dTxt+"</small>";
+}
+
+/* ---------- powietrze ---------- */
+function loadAir(){
+  var u = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+cfg.lat+"&longitude="+cfg.lon+
+    "&current=european_aqi,pm10,pm2_5&timezone=Europe%2FWarsaw";
+  getJSON(u, function(err, j){
+    if(err || !j.current){ $("xAir").innerHTML = "Jakość powietrza<small>brak danych ("+(err?err.message:"?")+")</small>"; return; }
+    var a = j.current.european_aqi, lv, col;
+    if(a<=20){lv="bardzo dobra";col="#8cc97a";} else if(a<=40){lv="dobra";col="#b8d27a";} else if(a<=60){lv="umiarkowana";col="#ecc95a";}
+    else if(a<=80){lv="zła";col="#f2994b";} else if(a<=100){lv="bardzo zła";col="#ff6b6b";} else {lv="fatalna – nie wietrz";col="#c86bff";}
+    $("xAir").innerHTML = 'Powietrze: '+lv+'<span class="aq" style="background:'+col+'">'+Math.round(a)+'</span>'+
+      "<small>PM2.5 "+Math.round(j.current.pm2_5)+" µg/m³ · PM10 "+Math.round(j.current.pm10)+" µg/m³</small>";
+  });
+}
+
+/* ---------- księżyc ---------- */
+var SYN = 29.530588853;
+function moonAge(d){ var jd = d.getTime()/86400000 + 2440587.5; var a = (jd - 2451550.1) % SYN; return a<0 ? a+SYN : a; }
+function renderMoon(){
+  var now = new Date(), a = moonAge(now), idx = Math.floor((a/SYN)*8 + 0.5) % 8;
+  var NM = ["Nów","Przybywający sierp","Pierwsza kwadra","Przybywający garb","Pełnia","Ubywający garb","Ostatnia kwadra","Ubywający sierp"];
+  var IC = ["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
+  var ill = Math.round((1 - Math.cos(2*Math.PI*a/SYN))/2*100);
+  var toFull = (SYN/2 - a); if(toFull < 0) toFull += SYN;
+  var toNew = SYN - a;
+  var nf = new Date(now.getTime()+toFull*86400000), nn = new Date(now.getTime()+toNew*86400000);
+  var nxt = toFull < toNew ? "pełnia "+nf.getDate()+" "+MON[nf.getMonth()] : "nów "+nn.getDate()+" "+MON[nn.getMonth()];
+  $("moonIcon").textContent = IC[idx];
+  $("xMoon").innerHTML = "Księżyc: "+NM[idx].toLowerCase()+" ("+ill+"%)<small>Najbliżej: "+nxt+"</small>";
+}
+
+/* ---------- zegar / data ---------- */
+var lastDay = "";
+function tick(){
+  var now = new Date();
+  $("time").innerHTML = pad(now.getHours())+":"+pad(now.getMinutes())+"<small>"+pad(now.getSeconds())+"</small>";
+  $("nTime").textContent = pad(now.getHours())+":"+pad(now.getMinutes());
+  var k = ymd(now);
+  if(k !== lastDay){ lastDay = k; newDay(now); }
+  checkNight(now);
+}
+function newDay(now){
+  var dn = DAYS[now.getDay()];
+  $("date").innerHTML = "<b>"+dn.charAt(0).toUpperCase()+dn.slice(1)+"</b>, "+now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear();
+  $("nDate").textContent = dn+", "+now.getDate()+" "+MON[now.getMonth()];
+  var doy = daysBetween(new Date(now.getFullYear(),0,1), now)+1;
+  var dy = daysBetween(now, new Date(now.getFullYear(),11,31));
+  var hol = holidayOn(now), info = "Dzień "+doy+" roku · do końca roku "+dy+" dni";
+  if(hol.length) info = hol.map(function(h){return h.t;}).join(", ")+" · "+info;
+  $("dayinfo").textContent = info;
+  $("namesToday").textContent = shortNames(names(now), 6) || "–";
+  $("namesTomorrow").textContent = "Jutro: " + (shortNames(names(addDays(now,1)), 5) || "–");
+  var md = ymd(now).slice(5);
+  $("proverb").textContent = PRZ_D[md] || PRZ_M[now.getMonth()+1] || ("Imieniny obchodzi dziś m.in. " + (names(now)[0]||"–") + " – nie zapomnij złożyć życzeń!");
+  calMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  renderCal(); renderUpcoming(); renderMoon(); renderWeather();
+}
+
+/* ---------- kalendarz ---------- */
+var calMonth = new Date(); calMonth.setDate(1);
+var calReset = null;
+function renderCal(){
+  var y = calMonth.getFullYear(), m = calMonth.getMonth(), today = ymd(new Date());
+  $("calTitle").textContent = MONN[m]+" "+y;
+  var html = "", hd = ["Pn","Wt","Śr","Cz","Pt","Sb","Nd"];
+  for(var i=0;i<7;i++) html += '<div class="wd'+(i===6?" sun":"")+'">'+hd[i]+'</div>';
+  var first = new Date(y,m,1), off = (first.getDay()+6)%7, start = addDays(first, -off);
+  for(var c=0;c<42;c++){
+    var d = addDays(start,c), cls = [];
+    if(d.getMonth()!==m) cls.push("o");
+    else {
+      var h = holidayOn(d).filter(function(x){return x.free;});
+      if(h.length) cls.push("hol"); else if(d.getDay()===0) cls.push("sun");
+      if(eventsOn(d).length) cls.push("ev");
+    }
+    if(ymd(d)===today) cls.push("td");
+    html += '<div class="'+cls.join(" ")+'">'+d.getDate()+'</div>';
+  }
+  $("calGrid").innerHTML = html;
+}
+function calShift(n){
+  calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth()+n, 1); renderCal();
+  clearTimeout(calReset); calReset = setTimeout(function(){ var n2=new Date(); calMonth=new Date(n2.getFullYear(),n2.getMonth(),1); renderCal(); }, 60000);
+}
+
+/* ---------- nadchodzące ---------- */
+function renderUpcoming(){
+  var now = dayStart(new Date()), items = [];
+  for(var i=0;i<=120 && items.length<14;i++){
+    var d = addDays(now,i), h = holidayOn(d), e = eventsOn(d);
+    for(var a=0;a<e.length;a++) items.push({d:d,t:e[a].title,cls:"tag-ev",sub:e[a].yearly?"co roku":""});
+    for(var b=0;b<h.length;b++) items.push({d:d,t:h[b].t,cls:h[b].free?"tag-hol":"",sub:h[b].free?"dzień wolny":""});
+  }
+  var html = "", max = 5;
+  for(var k=0;k<items.length && k<max;k++){
+    var it = items[k], n = daysBetween(now,it.d);
+    var cnt = n===0 ? "dziś" : (n===1 ? "jutro" : "za "+n+" dni");
+    html += '<li class="'+it.cls+'"><div class="ud"><b>'+it.d.getDate()+'</b><span>'+MONS[it.d.getMonth()]+" · "+DAYS3[it.d.getDay()]+
+      '</span></div><div class="ut">'+esc(it.t)+(it.sub?'<small>'+it.sub+'</small>':'')+'</div><div class="cnt">'+cnt+'</div></li>';
+  }
+  $("upList").innerHTML = html || '<li class="muted">Brak wydarzeń w najbliższym czasie</li>';
+}
+
+/* ---------- tryb nocny ---------- */
+var wakeUntil = 0;
+function isNightHour(h){
+  if(!cfg.nightOn) return false;
+  var f = cfg.nightFrom, t = cfg.nightTo;
+  return f===t ? false : (f<t ? (h>=f && h<t) : (h>=f || h<t));
+}
+function checkNight(now){
+  var on = isNightHour(now.getHours()) && Date.now() > wakeUntil && $("settings").style.display!=="flex";
+  var n = $("night");
+  if(on){
+    if(n.style.display!=="flex"){ n.style.display="flex"; brightness(0.03); }
+    // przesuwanie zegara, żeby ekran się nie wypalał
+    if(now.getSeconds()===0){ var t=$("nTime"); t.style.left=(Math.random()*20-10)+"vw"; t.style.top=(Math.random()*20-10)+"vh"; }
+  } else if(n.style.display==="flex"){ n.style.display="none"; brightness(-1); }
+}
+$("night").addEventListener("click", function(){ wakeUntil = Date.now()+60000; $("night").style.display="none"; brightness(-1); });
+function brightness(v){ if(APP){ try{ Android.setBrightness(v); }catch(e){} } }
+
+/* ---------- soundbar / YouTube ---------- */
+function openIntent(intentUrl, pkg){
+  try{
+    if(window.fully){ // Fully Kiosk Browser – interfejs JavaScript
+      if(pkg && fully.startApplication){ fully.startApplication(pkg); return; }
+      if(fully.startIntent){ fully.startIntent(intentUrl); return; }
+    }
+  }catch(e){}
+  window.location.href = intentUrl;
+}
+var APP = (typeof window.Android !== "undefined");
+var toastT = null;
+function toast(msg, err){
+  var t = $("toast"); t.textContent = msg; t.className = err ? "err" : ""; t.style.display = "block";
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.style.display = "none"; }, err ? 6000 : 3500);
+}
+window.onSoundbarResult = function(ok, msg){ toast(msg, !ok); };
+$("btnBt").addEventListener("click", function(){
+  if(APP){
+    if(cfg.soundbar){ toast("Łączę z: "+(cfg.soundbarName||"soundbar")+"…"); Android.connectSoundbar(cfg.soundbar); }
+    else { toast("Wybierz soundbar w ustawieniach (⚙)"); openSettings(); }
+    return;
+  }
+  openIntent("intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end", null);
+});
+$("btnYt").addEventListener("click", function(){
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  if(APP){ Android.openYouTube(); return; }
+  if(isAndroid) openIntent("intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com;end", "com.google.android.youtube");
+  else window.open("https://www.youtube.com", "_blank");
+});
+
+/* ---------- ustawienia ---------- */
+function fillHours(sel, val){ var h=""; for(var i=0;i<24;i++) h+='<option value="'+i+'"'+(i===val?" selected":"")+'>'+pad(i)+':00</option>'; sel.innerHTML=h; }
+function renderEvList(){
+  var s = events.slice().sort(function(a,b){ return a.date<b.date?-1:1; }), html="";
+  for(var i=0;i<s.length;i++){
+    var p = s[i].date.split("-");
+    html += '<div><span>'+p[2]+"."+p[1]+(s[i].yearly?" (co roku)":"."+p[0])+" – "+esc(s[i].title)+'</span><button data-id="'+s[i].id+'">✕</button></div>';
+  }
+  $("evList").innerHTML = html || '<div class="muted">Brak własnych wydarzeń</div>';
+}
+function openSettings(){
+  $("geoCur").textContent = "Obecnie: "+cfg.place+" ("+cfg.lat.toFixed(3)+", "+cfg.lon.toFixed(3)+")";
+  fillHours($("nightFrom"), cfg.nightFrom); fillHours($("nightTo"), cfg.nightTo); $("nightOn").checked = !!cfg.nightOn;
+  $("evDate").value = ymd(new Date()); renderEvList(); $("geoRes").innerHTML="";
+  if(APP){ fillSoundbars(); }
+  $("settings").style.display = "flex"; $("night").style.display="none";
+}
+function closeSettings(){
+  cfg.nightFrom = +$("nightFrom").value; cfg.nightTo = +$("nightTo").value; cfg.nightOn = $("nightOn").checked;
+  save("cfg", cfg); $("settings").style.display = "none"; wakeUntil = Date.now()+60000;
+}
+$("gear").addEventListener("click", openSettings);
+$("closeSet").addEventListener("click", closeSettings);
+$("reloadBtn").addEventListener("click", function(){ location.reload(); });
+$("geoBtn").addEventListener("click", function(){
+  var q = $("geoQ").value.trim(); if(!q) return;
+  $("geoRes").innerHTML = '<div class="muted">Szukam…</div>';
+  getJSON("https://geocoding-api.open-meteo.com/v1/search?count=8&language=pl&format=json&name="+encodeURIComponent(q), function(err,j){
+    if(err || !j.results){ $("geoRes").innerHTML = '<div class="muted">Nic nie znaleziono'+(err?" ("+err.message+")":"")+'</div>'; return; }
+    var html="";
+    for(var i=0;i<j.results.length;i++){ var r=j.results[i];
+      html += '<div data-i="'+i+'"><span>'+esc(r.name)+'</span><span class="muted">'+esc([r.admin2,r.admin1,r.country].filter(Boolean).join(", "))+'</span></div>'; }
+    $("geoRes").innerHTML = html;
+    $("geoRes").onclick = function(ev){
+      var el = ev.target; while(el && !el.getAttribute("data-i")) el = el.parentNode;
+      if(!el || !el.getAttribute) return; var r = j.results[+el.getAttribute("data-i")];
+      cfg.lat = r.latitude; cfg.lon = r.longitude; cfg.place = r.name; save("cfg", cfg);
+      $("geoCur").textContent = "Obecnie: "+cfg.place+" – zapisano"; $("geoRes").innerHTML="";
+      loadWeather(); loadAir();
+    };
+  });
+});
+$("evAdd").addEventListener("click", function(){
+  var d = $("evDate").value, t = $("evTitle").value.trim(); if(!d || !t) return;
+  events.push({id:Date.now(), date:d, title:t, yearly:$("evYearly").checked}); save("events", events);
+  $("evTitle").value=""; renderEvList(); renderCal(); renderUpcoming();
+});
+$("evList").addEventListener("click", function(ev){
+  var id = ev.target.getAttribute && ev.target.getAttribute("data-id"); if(!id) return;
+  events = events.filter(function(e){ return String(e.id)!==id; }); save("events", events);
+  renderEvList(); renderCal(); renderUpcoming();
+});
+function fillSoundbars(){
+  $("sbApp").style.display = "block"; $("sbWeb").style.display = "none"; $("exitBtn").style.display = "inline-block";
+  var list = []; try{ list = JSON.parse(Android.getPairedDevices()); }catch(e){}
+  list.sort(function(a,b){ return (b.audio?1:0)-(a.audio?1:0); });
+  var h = '<option value="">– wybierz sparowane urządzenie –</option>';
+  for(var i=0;i<list.length;i++){
+    h += '<option value="'+esc(list[i].address)+'"'+(list[i].address===cfg.soundbar?" selected":"")+'>'+esc(list[i].name)+(list[i].audio?" 🔊":"")+'</option>';
+  }
+  if(!list.length) h = '<option value="">Brak sparowanych urządzeń'+(Android.isBluetoothOn()?"":" (Bluetooth wyłączony)")+'</option>';
+  $("sbSelect").innerHTML = h;
+}
+$("sbSave").addEventListener("click", function(){
+  var sel = $("sbSelect"), v = sel.value; if(!v) return;
+  cfg.soundbar = v; cfg.soundbarName = sel.options[sel.selectedIndex].text.replace(" 🔊",""); save("cfg", cfg);
+  toast("Zapisano soundbar: "+cfg.soundbarName);
+});
+$("sbBt").addEventListener("click", function(){ if(APP) Android.openBluetoothSettings(); });
+$("exitBtn").addEventListener("click", function(){ if(APP) Android.exitApp(); });
+$("calPrev").addEventListener("click", function(){ calShift(-1); });
+$("calNext").addEventListener("click", function(){ calShift(1); });
+
+/* ---------- start ---------- */
+lastW = load("lastW", null);
+tick(); setInterval(tick, 1000);
+loadWeather(); loadAir();
+setInterval(loadWeather, 15*60000);
+setInterval(loadAir, 30*60000);
+setInterval(renderMoon, 60*60000);
+// codzienne przeładowanie o 3:30 (świeża strona, bez wycieków pamięci)
+setInterval(function(){ var n=new Date(); if(n.getHours()===3 && n.getMinutes()===30 && n.getSeconds()<2) location.reload(); }, 1000);
+})();
+</script>
+</body>
+</html>

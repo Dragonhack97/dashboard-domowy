@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'pl.marcin.dashboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "pl.marcin.dashboard"
+        minSdk 21
+        //noinspection ExpiredTargetSdkVersion - aplikacja prywatna na Androida 8
+        targetSdk 26
+        versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+        versionName "1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+    }
+
+    signingConfigs {
+        // staly klucz, żeby kolejne wersje instalowały się jako aktualizacja (bez utraty ustawień)
+        staly {
+            storeFile file('keystore/dashboard.jks')
+            storePassword 'dashboard'
+            keyAlias 'dashboard'
+            keyPassword 'dashboard'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.staly }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.staly
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint { abortOnError false; checkReleaseBuilds false }
+}
