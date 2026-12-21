@@ -5,6 +5,7 @@ Uruchom na mini PC; telefon i tablet w tym samym Wi-Fi łączą się z adresem, 
 Dane: folder „StadoDane” obok programu (stado.json + codzienne kopie w „kopie”).
 """
 import json, os, sys, socket, threading, shutil, time, datetime, uuid
+import sol_import
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
@@ -18,7 +19,9 @@ def folder_programu():
 BAZA = os.path.join(folder_programu(), "StadoDane")
 PLIK = os.path.join(BAZA, "stado.json")
 KOPIE = os.path.join(BAZA, "kopie")
+IMPORT = os.path.join(BAZA, "import")
 os.makedirs(KOPIE, exist_ok=True)
+os.makedirs(IMPORT, exist_ok=True)
 
 lock = threading.Lock()
 
@@ -125,6 +128,22 @@ class H(BaseHTTPRequestHandler):
                         out.append({"k": k, "r": r})
             self._json({"rev": dane["rev"], "dbId": dane["dbId"], "now": int(time.time()*1000), "changes": out})
 
+def pilnuj_importu():
+    """Co 20 s sprawdza folder StadoDane\\import – pliki z SOL wczytuje do bazy."""
+    while True:
+        try:
+            pliki = [f for f in os.listdir(IMPORT) if f.lower().endswith((".xlsx", ".json")) and not f.startswith("~$")]
+            if pliki:
+                time.sleep(3)  # poczekaj, aż plik skończy się kopiować
+                print(time.strftime("%H:%M:%S"), "Import z SOL:")
+                with lock:
+                    n = sol_import.import_folder(dane, IMPORT)
+                    if n: zapisz()
+                print("  Gotowe – zmienionych wpisów:", n, "(telefon i tablet pobiorą je przy synchronizacji)")
+        except Exception as ex:
+            print("!! Błąd importu:", ex)
+        time.sleep(20)
+
 def adresy_ip():
     ips = set()
     try:
@@ -142,6 +161,7 @@ def adresy_ip():
 if __name__ == "__main__":
     if not os.path.exists(PLIK):
         zapisz()
+    threading.Thread(target=pilnuj_importu, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", PORT), H)
     print("=" * 56)
     print("  STADO SERWER – działa. Nie zamykaj tego okna.")
