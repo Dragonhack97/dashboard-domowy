@@ -6,6 +6,9 @@ Dane: folder „StadoDane” obok programu (stado.json + codzienne kopie w „ko
 """
 import json, os, sys, socket, threading, shutil, time, datetime, uuid
 import sol_import
+for _s in (sys.stdout, sys.stderr):
+    try: _s.reconfigure(errors="replace")
+    except Exception: pass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8765
