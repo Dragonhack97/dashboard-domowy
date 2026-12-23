@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#D27C45"/></shape></item>
+    <item><bitmap android:src="@drawable/splash_house" android:gravity="center"/></item>
+</layer-list>

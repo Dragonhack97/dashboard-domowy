@@ -4,9 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Dashboard Domowy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=JetBrains+Mono:wght@300;400;600;700&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Nunito";font-weight:300;font-display:swap;src:url(fonts/nunito-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Nunito";font-weight:300;font-display:swap;src:url(fonts/nunito-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Nunito";font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"JetBrains Mono";font-weight:300;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-300-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"JetBrains Mono";font-weight:300;font-display:swap;src:url(fonts/jetbrains-mono-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Barlow Condensed";font-weight:400;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:400;font-display:swap;src:url(fonts/barlow-condensed-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 /* =================== MOTYWY =================== */
 body{
   /* Comfy (domyślny) */
@@ -34,6 +54,15 @@ body.t-sky{
   --clockW:400; --hPrefix:"";
 }
 
+body.t-farm{
+  --bg:#dbe7cf; --bg2:#cfdcb9; --card:#fcfbf3; --card2:#eef1df; --line:#dde2c8;
+  --txt:#2c3a22; --mut:#71805f; --acc:#4c7f31; --acc2:#c98a1e; --accTxt:#fff;
+  --blue:#3f7ea3; --red:#b5432e; --sun:#f0ad2e; --cloud:#c6cfc9; --cloud2:#98a69f; --rain:#3f7ea3; --snow:#9fb9c9;
+  --radius:18px; --rsmall:12px; --shadow:0 3px 12px rgba(60,80,30,.14);
+  --font:"Nunito","Segoe UI",Roboto,Arial,sans-serif; --fontNum:"Nunito","Segoe UI",Roboto,sans-serif;
+  --clockW:300; --hPrefix:"";
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--txt);font-family:var(--font);
@@ -48,8 +77,25 @@ button{font-family:inherit;color:inherit}
 #glider{position:fixed;top:6vh;left:-30vw;width:26vw;opacity:0;pointer-events:none;z-index:0}
 body.t-sky #glider{opacity:.22;animation:fly 90s linear infinite}
 @keyframes fly{0%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(80vw,6vh) rotate(1deg)}100%{transform:translate(165vw,-2vh) rotate(-2deg)}}
-#cloudsBg{position:fixed;left:0;right:0;bottom:0;height:30vh;pointer-events:none;z-index:0;display:none}
+#cloudsBg{position:fixed;left:0;width:100%;bottom:0;height:30vh;pointer-events:none;z-index:0;display:none}
 body.t-sky #cloudsBg{display:block}
+body.t-farm{background:linear-gradient(180deg,#b9dbe6 0%,#dcebd6 55%,#c9dba9 100%)}
+#fieldBg{position:fixed;left:0;width:100%;bottom:0;height:22vh;z-index:0;display:none} body.t-farm #fieldBg{display:block}
+body.t-farm .card{border-top:.6vh solid var(--acc)}
+/* traktorek i krówka */
+#tractor{position:absolute;z-index:3;left:0;cursor:pointer;animation:drive 34s linear infinite}
+#tractor svg{display:block;width:100%;height:100%;overflow:visible}
+#tractor .wh{animation:spin 2.6s linear infinite}
+@keyframes drive{from{transform:translate3d(-24vh,0,0)}to{transform:translate3d(36vw,0,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#front{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none} #cow{pointer-events:auto;cursor:pointer}
+.chead{transform-origin:62px 200px;animation:graze 9s ease-in-out infinite} .ctail{transform-origin:139px 199px;animation:tail 2.8s ease-in-out infinite}
+.moo .chead{animation:moo .5s ease-in-out 3}
+@keyframes graze{0%,35%,100%{transform:rotate(0)}45%,85%{transform:rotate(-24deg)}65%{transform:rotate(-20deg)}}
+@keyframes tail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(13deg)}}
+@keyframes moo{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg)}}
+#scene.off #tractor,#scene.off .wh,#scene.off .chead,#scene.off .ctail{animation-play-state:paused}
+@media (max-aspect-ratio:3/2){#time{font-size:9.6vw} #time small{font-size:3.4vw}}
 
 /* =================== UKŁAD EKRANÓW =================== */
 #viewport{position:fixed;top:0;left:0;right:0;bottom:6.5vh;overflow:hidden;z-index:1}
@@ -90,7 +136,7 @@ body.t-it .tab{border-radius:4px}
 #radioMini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* =================== EKRAN 1: START =================== */
-#clockCard{grid-row:span 2;justify-content:space-between}
+#clockCard{grid-row:span 2}
 #time{font-family:var(--fontNum);font-size:14vh;font-weight:var(--clockW);line-height:.95;letter-spacing:-.02em}
 #time small{font-size:5vh;color:var(--mut);margin-left:.4vw;font-weight:400}
 body.t-it #time:after{content:"_";color:var(--acc);animation:blink 1s steps(1) infinite;font-size:10vh}
@@ -98,14 +144,16 @@ body.t-it #time:after{content:"_";color:var(--acc);animation:blink 1s steps(1) i
 #date{font-size:3.1vh;margin-top:1vh;font-weight:600}
 #date b{color:var(--acc)}
 #dayinfo{font-size:1.9vh;color:var(--mut);margin-top:.5vh}
-.names{background:var(--card2);border-radius:var(--rsmall);padding:1.5vh 1.1vw}
+.names{margin-bottom:1.3vh;background:var(--card2);border-radius:var(--rsmall);padding:1.5vh 1.1vw}
 .names .lbl{font-size:1.6vh;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
 #namesToday{font-size:3.1vh;color:var(--acc);margin-top:.4vh;line-height:1.2;font-weight:700}
 #namesTomorrow{font-size:1.85vh;color:var(--mut);margin-top:.6vh}
 .qbtns{display:flex}
-.qb{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:var(--rsmall);padding:1.3vh .4vw;margin-right:.6vw;cursor:pointer;
+.qb{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:var(--rsmall);padding:1.3vh .2vw;margin-right:.45vw;cursor:pointer;min-width:0;
   display:flex;flex-direction:column;align-items:center;font-size:1.8vh;font-weight:600}
 .qb:last-child{margin-right:0}
+.qb{position:relative}
+.qb.link:after{content:"";position:absolute;top:.9vh;right:.5vw;width:1.2vh;height:1.2vh;border-radius:50%;background:#3fae5a;box-shadow:0 0 0 .3vh rgba(63,174,90,.25)}
 .qb svg{width:3.4vh;height:3.4vh;margin-bottom:.4vh;color:var(--acc)}
 .qb:active{transform:scale(.96)}
 .qb.on{background:var(--acc);color:var(--accTxt);border-color:var(--acc)} .qb.on svg{color:var(--accTxt)}
@@ -166,10 +214,10 @@ body.t-it #time:after{content:"_";color:var(--acc);animation:blink 1s steps(1) i
 .dy .ws{font-size:1.5vh;color:var(--mut)}
 .bar{height:.7vh;border-radius:9px;background:var(--line);width:80%;position:relative}
 .bar i{position:absolute;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--sun))}
-#flyCard{grid-row:span 2}
+#flyCard{grid-row:span 2} #flyBody{flex:1;display:flex;flex-direction:column;min-height:0}
 body.t-sky #flyCard{border:2px solid var(--acc)}
 .fly-score{display:flex;align-items:center;margin-bottom:1.2vh}
-.fly-score .badge{font-size:2.6vh;font-weight:700;padding:.6vh 1vw;border-radius:var(--rsmall);color:#fff;margin-right:1vw}
+.fly-score .badge{white-space:nowrap;font-size:2.6vh;font-weight:700;padding:.6vh 1vw;border-radius:var(--rsmall);color:#fff;margin-right:1vw}
 .fly-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:1vh .8vw}
 .fly-grid .chip b{font-size:2.6vh}
 .fly-note{font-size:1.5vh;color:var(--mut);margin-top:auto;line-height:1.35}
@@ -177,9 +225,9 @@ body.t-sky #flyCard{border:2px solid var(--acc)}
 /* =================== EKRAN 3: KALENDARZ =================== */
 .calhead{display:flex;justify-content:space-between;align-items:center;font-size:3.2vh;font-weight:700;margin-bottom:1vh}
 .calhead button{background:var(--card2);border:none;width:5vh;height:5vh;border-radius:50%;font-size:3vh;cursor:pointer;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);flex:1;grid-gap:.6vh .4vw}
-.grid div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.6vh;border-radius:var(--rsmall);position:relative;font-weight:600}
-.grid div small{font-size:1.2vh;font-weight:400;color:var(--mut);max-width:95%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:4vh repeat(6,minmax(0,1fr));flex:1;grid-gap:.6vh .4vw}
+.grid div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.6vh;border-radius:var(--rsmall);position:relative;font-weight:600}
+.grid div small{font-size:1.45vh;font-weight:400;color:var(--mut);max-width:95%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .wd{color:var(--mut);font-size:1.8vh}
 .grid .o{opacity:.3}
 .grid .sun{color:var(--red)}
@@ -198,7 +246,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--acc)}
 #shopList{list-style:none;flex:1;overflow-y:auto;margin-top:1vh;-webkit-overflow-scrolling:touch}
 #shopList li{display:flex;align-items:center;padding:1.2vh .3vw;border-bottom:1px solid var(--line);font-size:2.3vh;cursor:pointer}
 #shopList .ck{width:3vh;height:3vh;border-radius:50%;border:2px solid var(--acc);margin-right:1vw;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--accTxt)}
-#shopList li.done{color:var(--mut);text-decoration:line-through}
+#shopList li.done{color:var(--mut)} #shopList li.done span{text-decoration:line-through}
 #shopList li.done .ck{background:var(--acc)}
 #shopList li span{flex:1}
 #shopList li button{background:none;border:none;color:var(--mut);font-size:2.4vh;padding:0 .6vw;cursor:pointer}
@@ -255,6 +303,42 @@ body.t-sky .panel{background:#fff}
 .th .pv i{display:block;height:.9vh;border-radius:9px;width:60%}
 .th .nm{padding:.9vh .9vw;font-size:2vh;font-weight:700;background:var(--card2)}
 .th .nm small{display:block;font-weight:400;font-size:1.5vh;color:var(--mut)}
+
+/* =================== ŻYWY DOMEK =================== */
+#scene{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:var(--rsmall);margin:1.4vh 0 1.3vh}
+#scene svg.bg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#hello{position:absolute;left:1vw;top:1.3vh;font-size:2.5vh;font-weight:700;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.45);z-index:3}
+body.t-it #hello{color:var(--acc);text-shadow:none}
+.fx{position:absolute;z-index:2;pointer-events:none}
+.fx.rain{width:2px;height:2.2vh;top:-3vh;border-radius:2px;background:rgba(190,220,245,.85);animation:fall .95s linear infinite}
+.fx.snow{width:.8vh;height:.8vh;top:-2vh;border-radius:50%;background:#fff;animation:fall 7s linear infinite}
+.fx.cl{width:17vh;height:5vh;border-radius:5vh;background:#fff;opacity:.82;animation:drift 70s linear infinite}
+.fx.cl:before{content:"";position:absolute;left:4vh;bottom:1.6vh;width:7vh;height:7vh;border-radius:50%;background:inherit}
+.fx.cl.dk{background:#7d8996} .fx.cl.nt{background:#4b5a78}
+.fx.smoke{width:1.8vh;height:1.8vh;border-radius:50%;background:rgba(255,255,255,.6);opacity:0;animation:smoke 6s linear infinite}
+.fx.fog{left:-10%;width:120%;height:4vh;border-radius:4vh;background:rgba(235,238,242,.5);animation:sway 14s ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate3d(-2vh,56vh,0)}}
+@keyframes drift{from{transform:translate3d(-20vh,0,0)}to{transform:translate3d(36vw,0,0)}}
+@keyframes smoke{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}15%{opacity:.7}100%{transform:translate3d(3vh,-11vh,0) scale(2);opacity:0}}
+@keyframes sway{from{transform:translate3d(-3%,0,0)}to{transform:translate3d(3%,0,0)}}
+#scene.off .fx{animation-play-state:paused}
+body.t-it .fx.cl{background:#0c1a16;box-shadow:0 0 0 1px #2b7a52} body.t-it .fx.cl:before{box-shadow:none}
+body.t-it .fx.rain{background:var(--acc2)}
+
+/* =================== MINUTNIK =================== */
+#timer{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(20,15,10,.55);display:none;z-index:65;align-items:center;justify-content:center}
+#timer .panel{width:56vw;text-align:center}
+#tmBig{font-family:var(--fontNum);font-size:17vh;font-weight:var(--clockW);line-height:1.15}
+.tmgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:1.4vh 1vw;margin:1.6vh 0 2vh}
+.tmgrid button{background:var(--card2);border:1px solid var(--line);border-radius:var(--rsmall);padding:2vh 0;font-size:2.8vh;font-weight:700;cursor:pointer}
+.tmgrid button:active{background:var(--acc);color:var(--accTxt)}
+#timer.ring #tmBig{color:var(--red);animation:blink 1s steps(1) infinite}
+.tmrow{display:flex;justify-content:center} .tmrow .pbtn{margin:0 .5vw;padding:1.6vh 2.4vw;font-size:2.5vh}
+#fly table{width:100%} .flyt{width:100%;border-collapse:collapse;margin-top:1.8vh;font-size:1.95vh}
+.flyt th{font-size:1.5vh;color:var(--mut);font-weight:600;text-align:right;padding:.6vh 0;text-transform:uppercase}
+.flyt td{text-align:right;padding:1.05vh 0;border-top:1px solid var(--line);font-weight:600}
+.flyt th:first-child,.flyt td:first-child{text-align:left}
+#wIcon,.hr svg,.dy svg{overflow:visible}
 </style>
 </head>
 <body class="t-comfy">
@@ -269,6 +353,10 @@ body.t-sky .panel{background:#fff}
   <path fill="rgba(255,255,255,.8)" d="M0 200 L0 160 Q90 120 170 155 Q250 115 330 150 Q420 120 500 155 Q590 118 680 152 Q770 125 850 155 Q930 130 1000 150 L1000 200 Z"/>
 </svg>
 
+<svg id="fieldBg" viewBox="0 0 1000 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#a9c683" d="M0 90 Q200 20 430 80 T1000 60 V200 H0Z"/><path fill="#8bb062" d="M0 140 Q300 80 620 130 T1000 115 V200 H0Z"/>
+</svg>
+
 <div id="viewport"><div id="screens">
 
   <!-- ============ 1. START ============ -->
@@ -279,6 +367,7 @@ body.t-sky .panel{background:#fff}
         <div id="date">&nbsp;</div>
         <div id="dayinfo">&nbsp;</div>
       </div>
+      <div id="scene"></div>
       <div class="names">
         <div class="lbl">Imieniny obchodzą</div>
         <div id="namesToday">&nbsp;</div>
@@ -288,6 +377,7 @@ body.t-sky .panel{background:#fff}
         <button class="qb" id="btnBt"><svg data-i="speaker"></svg>Soundbar</button>
         <button class="qb" id="btnRadio"><svg data-i="radio"></svg>Radio</button>
         <button class="qb" id="btnYt"><svg data-i="play"></svg>YouTube</button>
+        <button class="qb" id="btnTm"><svg data-i="timer"></svg><span id="btnTmT">Minutnik</span></button>
       </div>
     </div>
 
@@ -327,8 +417,8 @@ body.t-sky .panel{background:#fff}
       <svg id="chart" preserveAspectRatio="none"></svg>
     </div>
     <div class="card" id="flyCard">
-      <div class="h"><span>Warunki lotowe</span><span class="r">szacunkowo, 11–16</span></div>
-      <div id="flyBody" class="muted">Ładowanie…</div>
+      <div class="h"><span id="flyTitle">Warunki lotowe</span><span class="r" id="flyWhen">11–16</span></div>
+      <div id="flyBody">Ładowanie…</div>
     </div>
     <div class="card" id="daysCard">
       <div class="h"><span>Prognoza na 7 dni</span></div>
@@ -343,11 +433,11 @@ body.t-sky .panel{background:#fff}
       <div class="grid" id="calGrid"></div>
     </div>
     <div class="card">
-      <div class="h"><span>Nadchodzące</span></div>
+      <div class="h"><span>Dodaj wydarzenie</span></div>
+      <div class="addrow" style="margin-top:0"><input type="text" id="qTitle" placeholder="np. Urodziny Sandry"><button class="pbtn" id="qAdd">Dodaj</button></div>
+      <div class="addrow"><input type="date" id="qDate"><label style="font-size:1.9vh;display:flex;align-items:center;padding:0 .5vw"><input type="checkbox" id="qYearly" style="margin-right:.5vw;width:2.6vh;height:2.6vh">co roku</label></div>
+      <div class="h" style="margin:2vh 0 .6vh"><span>Nadchodzące</span></div>
       <ul class="list" id="upLong"></ul>
-      <div class="h" style="margin:1.2vh 0 .6vh"><span>Dodaj wydarzenie</span></div>
-      <div class="addrow"><input type="date" id="qDate"><label style="font-size:1.8vh;display:flex;align-items:center"><input type="checkbox" id="qYearly" style="margin-right:.4vw">co roku</label></div>
-      <div class="addrow"><input type="text" id="qTitle" placeholder="np. Urodziny Sandry"><button class="pbtn" id="qAdd">Dodaj</button></div>
     </div>
   </section>
 
@@ -390,6 +480,12 @@ body.t-sky .panel{background:#fff}
 </div>
 
 <div id="toast"></div>
+<div id="timer"><div class="panel">
+  <h2 id="tmTitle">Minutnik</h2>
+  <div id="tmBig">00:00</div>
+  <div class="tmgrid" id="tmGrid"><button data-m="1">+1 min</button><button data-m="3">+3 min</button><button data-m="5">+5 min</button><button data-m="10">+10 min</button><button data-m="15">+15 min</button><button data-m="30">+30 min</button><button data-m="45">+45 min</button><button data-m="60">+1 godz.</button></div>
+  <div class="tmrow"><button class="pbtn sec" id="tmStop">Wyzeruj</button><button class="pbtn" id="tmClose">Gotowe</button></div>
+</div></div>
 <div id="night"><div class="nt" id="nTime"></div><div class="nd" id="nDate"></div></div>
 
 <div id="settings">
@@ -401,6 +497,7 @@ body.t-sky .panel{background:#fff}
       <button class="th" data-th="comfy"><div class="pv" style="background:#efe5d5;color:#3a2e25;font-family:Nunito,sans-serif"><b>12:45</b><i style="background:#c0703a"></i></div><div class="nm">Comfy<small>ciepły beż, miękkie kształty</small></div></button>
       <button class="th" data-th="it"><div class="pv" style="background:#070b10;color:#39ff88;font-family:'JetBrains Mono',monospace"><b>12:45_</b><i style="background:#3ad7ff"></i></div><div class="nm">IT<small>terminal, neon, monospace</small></div></button>
       <button class="th" data-th="sky"><div class="pv" style="background:linear-gradient(180deg,#3f86c6,#cfe8f7);color:#fff;font-family:'Barlow Condensed',sans-serif"><b>12:45</b><i style="background:#e6492b"></i></div><div class="nm">Szybowce<small>niebo, warunki lotowe</small></div></button>
+      <button class="th" data-th="farm"><div class="pv" style="background:linear-gradient(180deg,#b9dbe6,#8bb062);color:#2c3a22;font-family:Nunito,sans-serif"><b>12:45</b><i style="background:#4c7f31"></i></div><div class="nm">Gospodarstwo<small>traktorek, krówka, pole</small></div></button>
     </div>
 
     <h3>Lokalizacja pogody</h3>
@@ -431,13 +528,14 @@ body.t-sky .panel{background:#fff}
       <button class="pbtn sec" id="reloadBtn">Odśwież</button>
       <button class="pbtn" id="closeSet">Gotowe</button>
     </div>
+    <div class="hint" id="verInfo" style="text-align:right"></div>
   </div>
 </div>
 
 <script>
 (function(){
 "use strict";
-var IMIONA = [[["Mieczysław","Mieczysława","Mieszko"],["Abel","Achacy","Achacjusz","Aspazja","Bazyli","Izydor","Jakobina","Jakubina","Makary","Narcyz","Ritka","Stefania","Strzeżysław","Sylwester","Sylwestra","Telesfor","Telesfora"],["Danuta","Piotr","Genowefa"],["Angelika","Aniela","Dobromir","Eugeniusz","Grzegorz","Izabela"],["Edward","Emilian","Hania","Szymon"],["Andrzej","Bolemir","Kacper","Kasper"],["Julian","Lucjan","Walenty"],["Mścisław","Seweryn"],["Antoni","Borzymir","Julian","Julianna"],["Dobrosław","Jan","Paweł"],["Feliks","Krzesimir","Matylda"],["Antoni","Arkadiusz","Benedykt","Czesław","Czesława","Ernest"],["Bogumił","Bogusława","Weronika"],["Feliks","Piotr","Nina","Szczęsny","Domosław","Radogost"],["Aleksander","Dąbrówka","Dobrawa","Domasław","Paweł"],["Marcel","Włodzimierz","Kevin"],["Antoni","Jan","Rościsław"],["Bogumił","Jaropełk","Krystyna","Małgorzata","Piotr"],["Andrzej","Bernard","Erwin","Henryk","Mariusz","Marta","Racimir","Sara"],["Dobiegniew","Fabian","Sebastian"],["Agnieszka","Jarosław","Jarosława","Marcela"],["Anastazy","Dobromysł","Dorian","Marta","Wincenty"],["Jan","Maria"],["Felicja","Mirogniew","Rafaela","Rafał","Tymoteusz"],["Miłosz","Miłowan","Miłowit","Paweł","Tatiana","Maleszka"],["Paula","Paulina","Wanda"],["Angelika","Ilona","Julian"],["Agnieszka","Augustyn","Julian","Karol","Piotr","Radomir"],["Hanna","Walerian","Zdzisław"],["Feliks","Gerard","Maciej","Marcin","Martyna","Sebastian"],["Euzebiusz","Jan","Piotr"]],[["Dobrochna","Iga","Ignacy","Paweł","Siemirad","Żegota"],["Joanna","Korneliusz","Maria","Miłosława","Rory"],["Błażej","Ashish","Oskar","Stefan","Telimena"],["Andrzej","Gilbert","Jan","Joanna","Józef","Weronika","Witosława"],["Aga","Agata","Jakb","Jan","Paweł","Piotr"],["Antoni","Bogdan","Bohdan","Dorota","Ksenia","Szymon"],["Alfons","Parteniusz","Partenia","Romeusz","Romuald","Rozalia","Ryszard","Sulisław"],["Gniewomir","Jan","Paweł","Piotr","Sebastian"],["Bernard","Eryk","Eryka"],["Gabriel","Jacek","Elwira","Erica"],["Lucjan","Maria","Olgierd","Świętomira"],["Julian","Laurenty","Nora"],["Grzegorz","Jordan","Katarzyna","Toligniew","Linda"],["Dobiesława","Józef","Konrad","Krystyna","Lilian","Liliana","Mikołaj","Niemir","Niemira","Zenon","Cyryl"],["Georgina","Jordan","Jowita","Józef","Klaudiusz"],["Bernard","Dan","Danuta","Julianna"],["Donata","Franciszek","Julian","Konstanty","Łukasz","Niegomir","Zbigniew","Zbyszko"],["Albert","Alberta","Krystiana","Więcesława","Zuzanna"],["Arnold","Henryk","Konrad"],["Leon","Ludmiła","Ludomiła"],["Eleonora","Feliks","Teodor"],["Marta","Małgorzata","Piotr","Wiktor"],["Bądzimir","Damian","Piotr","Roma","Seweryn"],["Bogurad","Bogusz","Boguta","Maciej","Piotr"],["Bolebor","Cezary","Maciej","Małgorzata"],["Aleksander","Bogumił","Cezariusz","Mirosław","Ewelina"],["Aleksander","Anastazja","Gabriel","Gabriela","Sierosława"],["Józef","Roman","Lech"],["Dobronieg","Roman"]],[["Albin","Antoni","Antonina","Amelia","Feliks","Herakles","Joanna","Józef","Piotr","Leo"],["Franciszek","Helena","Henryk","Krzysztof","Michał","Paweł","Piotr","Radosław"],["Hieronim","Maryna"],["Adrian","Adriana","Arkadiusz","Eugeniusz","Kazimierz","Lucja"],["Adrian","Adriana","Fryderyk","Jan","Oliwia","Wacław","Wacława"],["Eugenia","Jordan","Klaudian","Róża","Wiktor","Wojsław"],["Felicja","Paweł","Tomasz"],["Beata","Jan","Julian","Miligost","Miłogost","Stefan"],["Dominik","Franciszka","Katarzyna"],["Aleksander","Borzysław","Cyprian"],["Benedykt","Drogosława","Edwin","Konstantyn","Rozyna"],["Bernard","Blizbor","Grzegorz","Józefina"],["Bożena","Ernest","Kasjan","Krystyna","Marek"],["Bożeciecha","Jakub","Leon","Matylda","Michał"],["Gościmir","Klemens","Krzysztof","Ludwika"],["Henryka","Herbert","Izabela"],["Gertruda","Jan","Patryk","Zbigniew","Zbyszko"],["Aleksander","Boguchwał","Cyryl","Edward"],["Bogdan","Józef"],["Aleksander","Aleksandra","Bogusław","Klaudia"],["Benedykt","Lubomira","Mikołaj"],["Bogusław","Katarzyna","Kazimierz","Paweł"],["Feliks","Katarzyna","Piotr"],["Gabriel","Marek","Szymon"],["Ireneusz","Łucja","Lucja","Lutomysł","Maria","Wieńczysław"],["Emanuel","Feliks","Manuela","Teodor"],["Benedykt","Ernest","Jan","Lidia","Rupert"],["Aniela","Antoni","Jan"],["Cyryl"],["Amelia","Aniela","Częstobor","Jan"],["Beniamin","Dobromira","Kornelia"]],[["Grażyna","Katarzyna","Teodora","Tolisław","Zbigniew","Zbyszko"],["Franciszek","Sądomir","Władysław","Władysława"],["Antoni","Cieszygor","Jakub","Ryszard"],["Benedykt","Izydor","Wacław","Wacława"],["Borzywoj","Irena","Wincenty","Jam"],["Ada","Adam","Ireneusz","Katarzyna","Świętobor"],["Donata","Przecław"],["Cezary","Radosław","Sieciesława"],["Dobrosława","Dymitr","Maja"],["Antoni","Daniel","Henryk","Małgorzata","Michał"],["Filip","Jaromir","Leon","Marek"],["Andrzej","Iwan","Juliusz","Siemiodrog","Wiktor","Zenon"],["Jan","Justyn","Małgorzata","Marcin","Przemysł","Przemysław"],["Julianna","Justyn","Maria","Myślimir"],["Anastazja","Leonid","Wacław","Wacława"],["Erwin","Julia","Ksenia","Nikita","Nosisław"],["Jakub","Józef","Klara","Radociech","Robert","Rudolf","Stefan"],["Bogusław","Bogusława","Gościsław"],["Cieszyrad","Czechasz","Czesław","Leon","Tymon","Werner","Włodzimierz"],["Agnieszka","Czechoń","Czesław","Nawoj","Szymon","Teodor","Mario"],["Bartosz","Drogomił","Feliks","Konrad"],["Kajus","Kaja","Łukasz","Teodor"],["Gerard","Helena","Jerzy","Wojciech"],["Aleksander","Erwin","Grzegorz","Joanna"],["Jarosław","Marek"],["Maria","Marzena","Spycimir","ulku","cenk"],["Andrzej","Bożebor","Martyn","Piotr","Zyta"],["Maria","Paweł"],["Angelina","Augustyn","Bogusław","Piotr","Robert"],["Bartłomiej","Jakub","Katarzyna","Marian","Yvie"]],[["Aniela","Filip","Jakub","Józef","Lubomir","Maja","Zofia"],["Walter","Witomir","Zygmunt","Wouter"],["Aleksander","Antonina","Maria","Mariola","Świętosława"],["Grzegorz","Michał","Monika"],["Irena","Teodor","Waldemar"],["Gościwit","Jan"],["Benedykt","Bogumir","Ludmiła","Ludomiła"],["Marek","Michał","Piotr","Stanisław"],["Bożydar","Grzegorz","Karolina","Mikołaj"],["Częstomir","Jan"],["Filip","Franciszek","Iga","Ignacy","Lew","Lutogniew","Mira","Żegota"],["Dominik","Jan","Joanna","Wszemił","Pankracy"],["Andrzej","Ciechosław","Gloria","Magdalena","Piotr","Robert"],["Dobiesław","Wiktor","Maciej"],["Jan","Zofia","Abhishek"],["Andrzej","Jędrzej","Szymon","Wieńczysław"],["Bruno","Sławomir","Weronika","Wiktor"],["Aleksander","Aleksandra","Alicja","Edwin","Eryk","Eryka","Feliks","Irena","Myślibor"],["Augustyn","Celestyn","Mikołaj","Pękosław","Piotr","Timur"],["Bronimir","Teodor","Wiktoria"],["Donata","Jan","Tymoteusz","Wiktor"],["Emil","Helena","Jan","Julia","Ryta","Wiesław","Wiesława","Wisława"],["Budziwoj","Emilia","Iwona","Jan","Michał"],["Cieszysława","Jan","Joanna","Maria","Milena","Zula","Zuzanna"],["Grzegorz","Imisława","Maria Magdalena"],["Filip","Marianna","Paulina","Ewelina","Więcemił"],["Jan","Juliusz","Lucjan","Magdalena","Radowit"],["Augustyn","Jaromir","Wiktor","Wrocimir"],["Bogusława","Maksymilian","Maria","Magdalena","Teodor","Urszula"],["Feliks","Joanna"],["Aniela","Bożysława","Teodor"]],[["Bernard","Jakub","Konrad","Magdalena","Nikodem","Symeon","Świętopełk"],["Eugeniusz","Maria","Marianna","Mariana","Mikołaj","Piotr","Racisław"],["Konstantyn","Leszek","Paula","Tamara","Oliwia"],["Franciszek","Gościmił","Karol"],["Dobrociech","Dobromir","Dobrymir"],["Dominika Rak","Norbert","Paulina","Więcerad"],["Antoni","Ciechomir","Jarosław","Paweł","Robert","Wiesław","Wisław"],["Maksym","Seweryn","Wyszesław"],["Felicjan"],["Bogumił","Edgar","Małgorzata"],["Feliks","Radomił"],["Antonina","Jan","Leon","Wyszemir"],["Antoni","Chociemir","Lucjan","Maria Magdalena","Tobiasz"],["Eliza","Justyn","Justyna","Ninogniew"],["Angelina","Jolanta","Witold","Witołd","Witolda","Witosław"],["Alina","Aneta","Budzimir","Jan","Justyna"],["Agnieszka","Drogomysł","Franciszek","Laura","Marcjan","Radomił"],["Elżbieta","Marek","Marina","Paula"],["Julianna"],["Bogna","Bogumiła","Bożena","Franciszek","Michał","Rafaela","Rafał"],["Alicja","Domamir","Marta","Teodor"],["Broniwoj","Paulina"],["Józef","Piotr","Wanda","Zenon"],["Dan","Danisz","Danuta","Emilia","Jan"],["Lucja","Łucja","Tolisława"],["Jan","Paweł"],["Maria Magdalena","Władysław","Władysława"],["Ireneusz","Józef","Leon","Paweł"],["Dalebor","Paweł","Piotr"],["Ciechosława","Emilia","Lucyna","Kaitlyn"]],[["Halina","Marian","Hanya"],["Maria","Piotr. Jagoda"],["Jacek","Leon","Miłosław"],["Elżbieta","Józef","Julian","Teodor","Wielisław"],["Antoni","Bartłomiej","Jakub","Karolina","Michał"],["Chociebor","Dominik","Dominika","Łucja","Lucja","Niegosław"],["Antoni","Kira","Piotr","Benedykt","Cyryl","Lucjan"],["Adrian","Adrianna","Chwalimir","Edgar","Elżbieta","Eugeniusz"],["Łucja","Lucja","Mikołaj","Weronika","Zenon","Lauren","Sylwia"],["Aleksander","Amelia","Aniela","Filip"],["Cyprian","Kalina","Olga"],["Andrzej","Euzebiusz","Feliks","Henryk","Paweł","Piotr","Tolimir","Weronika"],["Ernest","Eugeniusz","Jakub","Justyna","Małgorzata","Radomiła","Sara"],["Damian","Dobrogost","Franciszek","Izabela","Marcelina"],["Daniel","Dawid","Henryk","Iga","Ignacy","Lubomysł","Niecisław","Włodzimierz","Żegota"],["Andrzej","Maria Magdalena","Marika","Stefan","James"],["Aleksander","Renger","Andrzej","Bogdan","Marcelina","Maria Magdalena","Aneta"],["Erwin","Kamil","Karolina","Robert","Szymon","Unisław"],["Lutobor","Wincenty"],["Czechoń","Czesław","Małgorzata","Paweł"],["Andrzej","Daniel","Paulina","Stojsław","Wiktor"],["Bolesława","Bolisława","Maria Magdalena","Milenia","Więcemiła"],["Bogna","Żelisław"],["Antoni","Kinga","Krystyna","Olga","Wojciecha"],["Jakub","Krzysztof","Sławosz","Walentyna"],["Anna","Baldev","Grażyna","Mirosława"],["Julia","Marta","Natalia","Wszebor"],["Marcela","Świętomir","Wiktor"],["Konstantyn","Maria","Marta","Olaf"],["Julia","Julita","Ludmiła","Maryna"],["Emilian","Helena","Iga","Ignacy","Ludomir"]],[["Konrad","Piotr"],["Borzysława","Karina","Maria","Stefan"],["Augusta","Lidia","Nikodem","Szczepan"],["Dominik","Maria","Mironieg","Nadia"],["Emil","Maria","Stanisława"],["Jakub","Sława","Stefan","Wincenty"],["Anna","Dobiemir","Donata","Dorota","Kajetan"],["Cyprian","Cyryl","Emil","Emilian","Emiliusz"],["Jan","Klarysa","Miłorad","Roman"],["Bogdan","Borys"],["Aleksander","Włodzimierz","Włodziwoj","Zula","Zuzanna"],["Klara","Lech","Piotr","",null,"Tara"],["Diana","Helena","Jan","Kasjan","Radomiła","Wojbor"],["Dobrowoj","Euzebiusz"],["Maria","Stefan"],["Domarad","Domarat","Joachim"],["Anastazja","Angelika","Anita","Eliza","Jacek","Jaczewoj","Joanna","Julianna","Miron","Żanna"],["Bogusława","Bronisław","Bradley","Bronisz","Helena","Ilona","Klara"],["Bolesław","Emilia","Jan","Julian","Juliusz","Piotr"],["Jan","Samuel","Samuela","Sieciech","Sobiesław","Świeciech"],["Emilian","Filipina","Franciszek","Joanna","Kazimiera","Męcimir"],["Cezary","Dalegor","Maria","Namysław","Tymoteusz","Zygfryd"],["Filip","Laurenty"],["Bartłomiej","Cieszymir","Jerzy","Joanna","Malina","Michalina","Albert"],["Grzegorz","Luiza","Michał","Sieciesław"],["Dobroniega","Joanna","Konstanty","Maksym","Maria"],["Cezary","Józef","Monika","Małgorzata","Teodor"],["Adelina","Aleksander","Aleksy","Augustyn","Patrycja","Sobiesław","Stronisław"],["Gita","Jan","Racibor","Sabina"],["Częstowoj","Miron","Rebeka","Róża","Szczęsna","Szczęsny"],["Bohdan","Paulina","Rajmund","Świętosław"]],[["Bronisław","Bronisława","Bronisz"],["Bohdan","Czesław","Eliza","Henryk","Julian","Stefan","Tobiasz","Witomysł"],["Antoni","Bartłomiej","Bronisław","Bronisz","Izabela","Jan","Joachim","Mojmir","Szymon","Wincenty","Zenon"],["Ida","Lilianna","Rościgniew","Róża","Rozalia"],["Dorota","Justyna","Stronisława","Wawrzyniec"],["Albin","Beata","Eugenia","Eugeniusz","Michał","Uniewit"],["Domasława","Domisława","Marek","Regina","Rena","Ryszard"],["Adrian","Adrianna","Maria","Radosław","Radosława","Klementyna"],["Augustyna","Aureliusz","Piotr","Ścibor","Ścibora","Sergiusz","Sobiesąd"],["Aldona","Łukasz","Mikołaj","Mścibor"],["Feliks","Jacek","Jan","Naczesław"],["Amadeusz","Maria","Piotr","Sylwin"],["Aleksander","Eugenia","Filip","Lubor","Morzysław","Szeliga"],["Bernard","Cyprian","Roksana","Siemomysł","Szymon"],["Maria","Nikodem"],["Cyprian","Edyta","Eugenia","Franciszek","Kamila","Kornel","Lucja","Łucja","Wiktor"],["Drogosław","Franciszek","Justyn","Justyna","Teodora"],["Dobrowit","Irena","Józef","Stefania"],["Konstancja","Teodor","Więcemir"],["Agnieszka","Barbara","Dionizy","Eustachiusz","Eustachy","Fausta","Faustyna","Filipina","Irena","Klemens","Mieczysława","Miłowuj","Oleg","Perpetua","Protazy"],["Bożeciech","Bożydar","Jonasz","Laurenty","Mateusz","Mira"],["Joachim","Maurycy","Prosimir","Scott","Tomasz"],["Boguchwała","Bogusław","Elżbieta","Krzysztof","Libert","Litoriusz","Liwiusz","Piotr","Tekla","Zachariusz"],["Gerard","Maria","Teodor","Tomir","Uniegost"],["Aurelia","Franciszek","Kamil","Ładysław","Piotr","Świętopełk","Wincenty","Władysław","Władysława"],["Cyprian","Euzebiusz","Justyna","Łękomir"],["Amadeusz","Damian"],["Jan","Luba","Lubosza","Marek","Nikita","Sylwin","Wacław","Wacława","Więcesław"],["Michał","Rafał","Gabriel"],["Grzegorz","Hieronim","Honoriusz","Imisław","Rachela","Wera","Wiera","Wiktor","Zofia"]],[["Danuta","Remigiusz","Cieszysław","Dan","Danisz","Igor","Jan","Remigiusz"],["Stanimir","Teofil"],["Gerard","Józefa","Sierosław","Teresa"],["Edwin","Franciszek","Konrad","Rozalia"],["Częstogniew","Donata","Igor","Justyn","Konstancjusz"],["Artur","Bronisław","Bronisz","Emil","Roman"],["Justyna","Marek","Maria","Rościsława","Stefan","Mirella"],["Bryda","Brygida","Laurencja","Marcin","Wojsława"],["Bogdan","Jan","Ludwik","Sara"],["Franciszek","Lutomir","Paulina","Tomił"],["Aldona","Dobromiła","Emil","Emilian","Emiliusz","Maria","Marian"],["Maksymilian","Witold"],["Daniel","Edward","Mikołaj","Siemisław"],["Alan","Bernard","Dominik"],["Jadwiga","Teresa"],["Aurelia","Gerard","Grzegorz"],["Lucyna","Małgorzata","Marian","Wiktor"],["Julian","Łukasz"],["Ferdynand","Piotr","Siemowit","Skarbimir","Ziemowit","Oliwia"],["Irena"],["Bernard","Celina","Dobromił","Elżbieta","Urszula"],["Filip","Halka"],["Iga","Ignacy","Jan","Marlena","Roman","Seweryn","Teodor","Włościsław","Żegota"],["Antoni","Boleczest","Filip","Marcin","Rafaela","Rafał","Soyazhe"],["Daria","Kryspin","Sambor","Taras"],["Dymitriusz","Łucjan","Lucyna","Ludmiła","Lutosław"],["Iwona","Sabina","Wincenty"],["Szymon","Tadeusz","Wszeciech"],["Euzebia","Franciszek","Lubogost","Teodor","Wioletta"],["Edmund","Klaudiusz","Przemysław","Sądosław"],["Antoni","Antonina","Godzimir","Lucylla","Łukasz","Dezemir"]],[["Andrzej","Seweryn","Warcisław","Wiktoryna"],["Bohdana","Bożydar","Małgorzata","Stojmir","Tobiasz"],["Bogumił","Cezary","Chwalisław","Hubert","Sylwia"],["Mściwój","Olgierd","Karol"],["Elżbieta","Florian","Jakub"],["Feliks","Leonard","Trzebowit","Ziemowit"],["Antoni","Florentyn","Przemił"],["Dymitr","Klaudiusz","Seweryn","Wiktor"],["Bogudar","Genowefa","Teodor","Ursyn"],["Andrzej","Lena","Leon","Ludomir","Stefan"],["Anastazja","Bartłomiej","Maciej","Marcin","Spycisław","Teodor"],["Cibor","Czcibor","Jonasz","Krystyn","Marcin","Renata","Witold"],["Arkadiusz","Eugeniusz","Jan","Mikołaj","Stanisław"],["Aga","Damian","Elżbieta","Emil","Emiliusz","Józef","Judyta","Ścibor","Ścibora","Wszerad"],["Alfons","Artur","Gurias","Idalia","Józef","Leopold","Leopoldyna","Przybygniew","Roger"],["Edmund","Marek","Maria","Niedamir","Otomar","Paweł","Piotr"],["Grzegorz"],["Agnieszka","Aniela","Cieszymysł","Klaudyna","Roman","Tomasz"],["Elżbieta","Mironiega","Paweł","Seweryn"],["Edmund","Feliks","Gareth","Sędzimir"],["Janusz","Konrad","Maria","Piotr","Regina","Rena","Twardosław","Wiesław"],["Cecylia","Marek","Wszemiła"],["Adela","Klemens","Przedwoj"],["Dobrosław","Emilia","Emma","Franciszek","Gerard","Jan","Pęcisław"],["Katarzyna","Tęgomir"],["Dobiemiest","Jan","Konrad","Lechosław","Lechosława","Leonard","Sylwester"],["Dominik","Maksymilian","Stojgniew","Walery"],["Gościrad","Grzegorz","Jakub","Lesław","Lesława","Zdzisław"],["Błażej","Bolemysł","Fryderyk","Przemysł"],["Andrzej","Justyna","Konstanty"]],[["Blanka","Długosz","Edmund","Iwa","Natalia","Sobiesława"],["Aurelia","Balbina","Bibiana","Budzisław","Budzisława","Ludwina","Paulina","Sulisław","Sylweriusz","Sylwery","Wiktoryn","Zbylut"],["Franciszek","Kasjan","Lucjusz","Unimir"],["Barbara","Hieronim","Krystian","Piotr"],["Gerald","Krystyna","Pęcisława"],["Emilian","Jarogniew","Mikołaj","Nicole"],["Marcin","Ninomysł"],["Boguwola","Maria","Światozar"],["Joachim","Wielisława","Wiesław"],["Andrzej","Daniel","Judyta","Julia","Maria"],["Daniela","Julia","Stefan","Waldemar","Wojmir"],["Aleksander","Dagmara"],["Lucja","Łucja","Otylia"],["Alfred","Izydor","Sławobor"],["Celina","Iga","Ignacy","Krystiana","Nina","Wolimir","Żegota"],["Alina","Zdzisława"],["Florian","Jolanta","Żyrosław"],["Bogusław","Gracjan","Laurencja","Wszemir","Samantha"],["Beniamin","Dariusz","Gabriela","Mścigniew","Tymoteusz"],["Bogumiła","Dominik"],["Tomasz","Tomisław"],["Beata","Drogomir","Franciszka","Zenon"],["Sławomir","Sławomira","Wiktoria"],["Adam","Adamina","Adela","Ewa","Ewelina","Grzegorz"],["Anastazja","Eugenia","Piotr"],["Szczepan","Wróciwoj","Sylwia","Anna","Marie","Magdalena"],["Cezary","Jan","Radomysł"],["Antoni","Dobrowiest","Emma"],["Dawid","Domawit","Dominik","Gosław","Jonatan","Marcin","Tomasz"],["Dawid","Eugeniusz","Katarzyna","Uniedrog"],["Korneliusz","Melania","Sebastian","Sylwester"]]];
+var IMIONA = [[["Mieczysław","Mieczysława","Mieszko"],["Sylwester","Abel","Achacy","Achacjusz","Aspazja","Bazyli","Izydor","Jakobina","Jakubina","Makary","Narcyz","Stefania","Strzeżysław","Sylwestra","Telesfor","Telesfora"],["Danuta","Piotr","Genowefa"],["Angelika","Grzegorz","Izabela","Aniela","Dobromir","Eugeniusz"],["Edward","Szymon","Emilian","Hania"],["Andrzej","Kacper","Bolemir","Kasper"],["Julian","Lucjan","Walenty"],["Seweryn","Mścisław"],["Antoni","Julian","Borzymir","Julianna"],["Jan","Paweł","Dobrosław"],["Feliks","Krzesimir","Matylda"],["Antoni","Arkadiusz","Czesław","Benedykt","Czesława","Ernest"],["Bogusława","Weronika","Bogumił"],["Feliks","Piotr","Nina","Szczęsny","Domosław","Radogost"],["Aleksander","Paweł","Dąbrówka","Dobrawa","Domasław"],["Marcel","Włodzimierz","Kevin"],["Antoni","Jan","Rościsław"],["Krystyna","Małgorzata","Piotr","Bogumił","Jaropełk"],["Andrzej","Bernard","Henryk","Mariusz","Marta","Erwin","Racimir","Sara"],["Sebastian","Dobiegniew","Fabian"],["Agnieszka","Jarosław","Jarosława","Marcela"],["Marta","Wincenty","Anastazy","Dobromysł","Dorian"],["Jan","Maria"],["Rafał","Tymoteusz","Felicja","Mirogniew","Rafaela"],["Miłosz","Paweł","Miłowan","Miłowit","Tatiana"],["Paulina","Wanda","Paula"],["Angelika","Ilona","Julian"],["Agnieszka","Julian","Karol","Piotr","Augustyn","Radomir"],["Hanna","Zdzisław","Walerian"],["Feliks","Maciej","Marcin","Martyna","Sebastian","Gerard"],["Jan","Piotr","Euzebiusz"]],[["Iga","Ignacy","Paweł","Dobrochna","Siemirad","Żegota"],["Joanna","Maria","Korneliusz","Miłosława"],["Błażej","Oskar","Stefan","Telimena"],["Andrzej","Jan","Joanna","Józef","Weronika","Gilbert","Witosława"],["Agata","Jakub","Jan","Paweł","Piotr","Aga"],["Antoni","Bogdan","Dorota","Szymon","Bohdan","Ksenia"],["Ryszard","Alfons","Parteniusz","Partenia","Romeusz","Romuald","Rozalia","Sulisław"],["Jan","Paweł","Piotr","Sebastian","Gniewomir"],["Bernard","Eryk","Eryka"],["Gabriel","Jacek","Elwira"],["Maria","Lucjan","Olgierd","Świętomira"],["Julian","Laurenty","Nora"],["Grzegorz","Katarzyna","Jordan","Toligniew","Linda"],["Józef","Konrad","Krystyna","Liliana","Mikołaj","Zenon","Dobiesława","Lilian","Niemir","Niemira","Cyryl"],["Józef","Georgina","Jordan","Jowita","Klaudiusz"],["Bernard","Danuta","Dan","Julianna"],["Franciszek","Julian","Łukasz","Zbigniew","Donata","Konstanty","Niegomir","Zbyszko"],["Zuzanna","Albert","Alberta","Krystiana","Więcesława"],["Henryk","Konrad","Arnold"],["Leon","Ludmiła","Ludomiła"],["Feliks","Eleonora","Teodor"],["Marta","Małgorzata","Piotr","Wiktor"],["Damian","Piotr","Seweryn","Bądzimir","Roma"],["Maciej","Piotr","Bogurad","Bogusz","Boguta"],["Cezary","Maciej","Małgorzata","Bolebor"],["Aleksander","Mirosław","Ewelina","Bogumił","Cezariusz"],["Aleksander","Gabriel","Gabriela","Anastazja","Sierosława"],["Józef","Roman","Lech"],["Roman","Dobronieg"]],[["Antoni","Antonina","Amelia","Feliks","Joanna","Józef","Piotr","Albin","Herakles","Leo"],["Franciszek","Helena","Henryk","Krzysztof","Michał","Paweł","Piotr","Radosław"],["Hieronim","Maryna"],["Adrian","Arkadiusz","Kazimierz","Łucja","Adriana","Eugeniusz"],["Adrian","Jan","Oliwia","Wacław","Adriana","Fryderyk","Wacława"],["Róża","Wiktor","Eugenia","Jordan","Klaudian","Wojsław"],["Paweł","Tomasz","Felicja"],["Beata","Jan","Julian","Stefan","Miligost","Miłogost"],["Dominik","Katarzyna","Franciszka"],["Aleksander","Borzysław","Cyprian"],["Benedykt","Drogosława","Edwin","Konstantyn","Rozyna"],["Bernard","Grzegorz","Blizbor","Józefina"],["Bożena","Krystyna","Marek","Ernest","Kasjan"],["Jakub","Leon","Michał","Bożeciecha","Matylda"],["Krzysztof","Gościmir","Klemens","Ludwika"],["Izabela","Henryka","Herbert"],["Jan","Patryk","Zbigniew","Gertruda","Zbyszko"],["Aleksander","Edward","Boguchwał","Cyryl"],["Bogdan","Józef"],["Aleksander","Aleksandra","Bogusław","Klaudia"],["Mikołaj","Benedykt","Lubomira"],["Bogusław","Katarzyna","Kazimierz","Paweł"],["Feliks","Katarzyna","Piotr"],["Gabriel","Marek","Szymon"],["Ireneusz","Łucja","Maria","Lutomysł","Wieńczysław"],["Feliks","Emanuel","Manuela","Teodor"],["Jan","Lidia","Benedykt","Ernest","Rupert"],["Antoni","Jan","Aniela"],["Cyryl"],["Amelia","Jan","Aniela","Częstobor"],["Kornelia","Beniamin","Dobromira"]],[["Grażyna","Katarzyna","Zbigniew","Teodora","Tolisław","Zbyszko"],["Franciszek","Władysław","Sądomir","Władysława"],["Antoni","Jakub","Ryszard","Cieszygor"],["Wacław","Benedykt","Izydor","Wacława"],["Irena","Wincenty","Jan","Borzywoj"],["Adam","Ireneusz","Katarzyna","Ada","Świętobor"],["Donata","Przecław"],["Cezary","Radosław","Sieciesława"],["Maja","Dobrosława","Dymitr"],["Antoni","Daniel","Henryk","Małgorzata","Michał"],["Filip","Leon","Marek","Jaromir"],["Andrzej","Wiktor","Zenon","Iwan","Juliusz","Siemiodrog"],["Jan","Małgorzata","Marcin","Przemysław","Justyn","Przemysł"],["Maria","Julianna","Justyn","Myślimir"],["Wacław","Anastazja","Leonid","Wacława"],["Julia","Erwin","Ksenia","Nikita","Nosisław"],["Jakub","Józef","Robert","Stefan","Klara","Radociech","Rudolf"],["Bogusław","Bogusława","Gościsław"],["Czesław","Leon","Tymon","Włodzimierz","Cieszyrad","Czechasz","Werner"],["Agnieszka","Czesław","Szymon","Czechoń","Nawoj","Teodor","Mario"],["Bartosz","Feliks","Konrad","Drogomił"],["Łukasz","Kajus","Kaja","Teodor"],["Helena","Jerzy","Wojciech","Gerard"],["Aleksander","Grzegorz","Joanna","Erwin"],["Jarosław","Marek"],["Maria","Marzena","Spycimir"],["Andrzej","Piotr","Bożebor","Martyn","Zyta"],["Maria","Paweł"],["Bogusław","Piotr","Robert","Angelina","Augustyn"],["Bartłomiej","Jakub","Katarzyna","Marian"]],[["Filip","Jakub","Józef","Maja","Zofia","Aniela","Lubomir"],["Zygmunt","Walter","Witomir"],["Aleksander","Antonina","Maria","Mariola","Świętosława"],["Grzegorz","Michał","Monika"],["Irena","Waldemar","Teodor"],["Jan","Gościwit"],["Benedykt","Bogumir","Ludmiła","Ludomiła"],["Marek","Michał","Piotr","Stanisław"],["Grzegorz","Karolina","Mikołaj","Bożydar"],["Jan","Częstomir"],["Filip","Franciszek","Iga","Ignacy","Lew","Lutogniew","Mira","Żegota"],["Dominik","Jan","Joanna","Wszemił","Pankracy"],["Andrzej","Magdalena","Piotr","Robert","Ciechosław","Gloria"],["Wiktor","Maciej","Dobiesław"],["Jan","Zofia"],["Andrzej","Szymon","Jędrzej","Wieńczysław"],["Sławomir","Weronika","Wiktor","Bruno"],["Aleksander","Aleksandra","Alicja","Eryk","Feliks","Irena","Edwin","Eryka","Myślibor"],["Mikołaj","Piotr","Augustyn","Celestyn","Pękosław","Timur"],["Wiktoria","Bronimir","Teodor"],["Jan","Tymoteusz","Wiktor","Donata"],["Emil","Helena","Jan","Julia","Wiesław","Wiesława","Ryta","Wisława"],["Emilia","Iwona","Jan","Michał","Budziwoj"],["Jan","Joanna","Maria","Milena","Zuzanna","Cieszysława","Zula"],["Grzegorz","Maria","Magdalena","Imisława"],["Filip","Marianna","Paulina","Ewelina","Więcemił"],["Jan","Magdalena","Juliusz","Lucjan","Radowit"],["Wiktor","Augustyn","Jaromir","Wrocimir"],["Bogusława","Maksymilian","Maria","Magdalena","Urszula","Teodor"],["Feliks","Joanna"],["Aniela","Bożysława","Teodor"]],[["Bernard","Jakub","Konrad","Magdalena","Nikodem","Symeon","Świętopełk"],["Maria","Marianna","Mikołaj","Piotr","Eugeniusz","Mariana","Racisław"],["Leszek","Oliwia","Konstantyn","Paula","Tamara"],["Franciszek","Karol","Gościmił"],["Dobrociech","Dobromir","Dobrymir"],["Dominika","Norbert","Paulina","Więcerad"],["Antoni","Jarosław","Paweł","Robert","Wiesław","Ciechomir","Wisław"],["Seweryn","Maksym","Wyszesław"],["Felicjan"],["Małgorzata","Bogumił","Edgar"],["Feliks","Radomił"],["Antonina","Jan","Leon","Wyszemir"],["Antoni","Maria","Magdalena","Chociemir","Lucjan","Tobiasz"],["Eliza","Justyna","Justyn","Ninogniew"],["Jolanta","Witold","Angelina","Witołd","Witolda","Witosław"],["Aneta","Jan","Justyna","Alina","Budzimir"],["Agnieszka","Franciszek","Laura","Drogomysł","Marcjan","Radomił"],["Elżbieta","Marek","Marina","Paula"],["Julianna"],["Bożena","Franciszek","Michał","Rafał","Bogna","Bogumiła","Rafaela"],["Alicja","Marta","Domamir","Teodor"],["Paulina","Broniwoj"],["Józef","Piotr","Wanda","Zenon"],["Danuta","Emilia","Jan","Dan","Danisz"],["Łucja","Tolisława"],["Jan","Paweł"],["Maria","Magdalena","Władysław","Władysława"],["Ireneusz","Józef","Leon","Paweł"],["Paweł","Piotr","Dalebor"],["Emilia","Lucyna","Ciechosława"]],[["Halina","Marian"],["Maria","Piotr","Jagoda"],["Jacek","Leon","Miłosław"],["Elżbieta","Józef","Julian","Teodor","Wielisław"],["Antoni","Bartłomiej","Jakub","Karolina","Michał"],["Dominik","Dominika","Łucja","Chociebor","Niegosław"],["Antoni","Piotr","Kira","Benedykt","Cyryl","Lucjan"],["Adrian","Adrianna","Elżbieta","Chwalimir","Edgar","Eugeniusz"],["Łucja","Mikołaj","Weronika","Zenon","Sylwia"],["Aleksander","Amelia","Filip","Aniela"],["Olga","Cyprian","Kalina"],["Andrzej","Feliks","Henryk","Paweł","Piotr","Weronika","Euzebiusz","Tolimir"],["Jakub","Justyna","Małgorzata","Ernest","Eugeniusz","Radomiła","Sara"],["Damian","Franciszek","Izabela","Marcelina","Dobrogost"],["Daniel","Dawid","Henryk","Iga","Ignacy","Włodzimierz","Lubomysł","Niecisław","Żegota"],["Andrzej","Maria","Magdalena","Stefan","Marika"],["Aleksander","Andrzej","Bogdan","Marcelina","Maria","Magdalena","Aneta"],["Kamil","Karolina","Robert","Szymon","Erwin","Unisław"],["Wincenty","Lutobor"],["Czesław","Małgorzata","Paweł","Czechoń"],["Andrzej","Daniel","Paulina","Wiktor","Stojsław"],["Maria","Magdalena","Bolesława","Bolisława","Milenia","Więcemiła"],["Bogna","Żelisław"],["Antoni","Kinga","Krystyna","Olga","Wojciecha"],["Jakub","Krzysztof","Sławosz","Walentyna"],["Anna","Grażyna","Mirosława"],["Julia","Marta","Natalia","Wszebor"],["Wiktor","Marcela","Świętomir"],["Maria","Marta","Konstantyn","Olaf"],["Julia","Julita","Ludmiła","Maryna"],["Helena","Iga","Ignacy","Emilian","Ludomir"]],[["Konrad","Piotr"],["Maria","Stefan","Borzysława","Karina"],["Lidia","Nikodem","Augusta","Szczepan"],["Dominik","Maria","Nadia","Mironieg"],["Emil","Maria","Stanisława"],["Jakub","Stefan","Wincenty","Sława"],["Anna","Dorota","Dobiemir","Donata","Kajetan"],["Emil","Cyprian","Cyryl","Emilian","Emiliusz"],["Jan","Roman","Klarysa","Miłorad"],["Bogdan","Borys"],["Aleksander","Włodzimierz","Zuzanna","Włodziwoj","Zula"],["Lech","Piotr","Klara"],["Diana","Helena","Jan","Kasjan","Radomiła","Wojbor"],["Dobrowoj","Euzebiusz"],["Maria","Stefan"],["Domarad","Domarat","Joachim"],["Angelika","Eliza","Jacek","Joanna","Anastazja","Anita","Jaczewoj","Julianna","Miron","Żanna"],["Bogusława","Bronisław","Helena","Ilona","Bronisz","Klara"],["Emilia","Jan","Julian","Piotr","Bolesław","Juliusz"],["Jan","Samuel","Samuela","Sieciech","Sobiesław","Świeciech"],["Franciszek","Joanna","Emilian","Filipina","Kazimiera","Męcimir"],["Cezary","Maria","Tymoteusz","Dalegor","Namysław","Zygfryd"],["Filip","Laurenty"],["Bartłomiej","Jerzy","Joanna","Michalina","Cieszymir","Malina","Albert"],["Grzegorz","Michał","Luiza","Sieciesław"],["Joanna","Maria","Dobroniega","Konstanty","Maksym"],["Cezary","Józef","Monika","Małgorzata","Teodor"],["Aleksander","Patrycja","Adelina","Aleksy","Augustyn","Sobiesław","Stronisław"],["Jan","Sabina","Gita","Racibor"],["Róża","Częstowoj","Miron","Rebeka","Szczęsna","Szczęsny"],["Paulina","Bohdan","Rajmund","Świętosław"]],[["Bronisław","Bronisława","Bronisz"],["Czesław","Eliza","Henryk","Julian","Stefan","Bohdan","Tobiasz","Witomysł"],["Antoni","Bartłomiej","Bronisław","Izabela","Jan","Szymon","Wincenty","Zenon","Bronisz","Joachim","Mojmir"],["Róża","Ida","Lilianna","Rościgniew","Rozalia"],["Dorota","Justyna","Stronisława","Wawrzyniec"],["Beata","Michał","Albin","Eugenia","Eugeniusz","Uniewit"],["Marek","Regina","Ryszard","Domasława","Domisława","Rena"],["Adrian","Adrianna","Maria","Radosław","Radosława","Klementyna"],["Piotr","Augustyna","Aureliusz","Ścibor","Ścibora","Sergiusz","Sobiesąd"],["Łukasz","Mikołaj","Aldona","Mścibor"],["Feliks","Jacek","Jan","Naczesław"],["Maria","Piotr","Amadeusz","Sylwin"],["Aleksander","Filip","Eugenia","Lubor","Morzysław","Szeliga"],["Bernard","Szymon","Cyprian","Roksana","Siemomysł"],["Maria","Nikodem"],["Edyta","Franciszek","Kamila","Łucja","Wiktor","Cyprian","Eugenia","Kornel"],["Franciszek","Justyna","Drogosław","Justyn","Teodora"],["Irena","Józef","Dobrowit","Stefania"],["Konstancja","Teodor","Więcemir"],["Agnieszka","Barbara","Irena","Dionizy","Eustachiusz","Eustachy","Fausta","Faustyna","Filipina","Klemens","Mieczysława","Miłowuj","Oleg","Perpetua","Protazy"],["Mateusz","Bożeciech","Bożydar","Jonasz","Laurenty","Mira"],["Tomasz","Joachim","Maurycy","Prosimir"],["Bogusław","Elżbieta","Krzysztof","Piotr","Boguchwała","Libert","Litoriusz","Liwiusz","Tekla","Zachariusz"],["Maria","Gerard","Teodor","Tomir","Uniegost"],["Franciszek","Kamil","Piotr","Wincenty","Władysław","Aurelia","Ładysław","Świętopełk","Władysława"],["Justyna","Cyprian","Euzebiusz","Łękomir"],["Damian","Amadeusz"],["Jan","Marek","Wacław","Luba","Lubosza","Nikita","Sylwin","Wacława","Więcesław"],["Michał","Rafał","Gabriel"],["Grzegorz","Wiktor","Zofia","Hieronim","Honoriusz","Imisław","Rachela","Wera","Wiera"]],[["Danuta","Remigiusz","Jan","Cieszysław","Dan","Danisz","Igor"],["Stanimir","Teofil"],["Teresa","Gerard","Józefa","Sierosław"],["Franciszek","Konrad","Edwin","Rozalia"],["Częstogniew","Donata","Igor","Justyn","Konstancjusz"],["Artur","Bronisław","Emil","Roman","Bronisz"],["Justyna","Marek","Maria","Stefan","Rościsława","Mirella"],["Marcin","Bryda","Brygida","Laurencja","Wojsława"],["Bogdan","Jan","Ludwik","Sara"],["Franciszek","Paulina","Lutomir","Tomił"],["Emil","Maria","Marian","Aldona","Dobromiła","Emilian","Emiliusz"],["Maksymilian","Witold"],["Daniel","Edward","Mikołaj","Siemisław"],["Bernard","Dominik","Alan"],["Jadwiga","Teresa"],["Grzegorz","Aurelia","Gerard"],["Lucyna","Małgorzata","Marian","Wiktor"],["Julian","Łukasz"],["Piotr","Oliwia","Ferdynand","Siemowit","Skarbimir","Ziemowit"],["Irena"],["Bernard","Elżbieta","Urszula","Celina","Dobromił"],["Filip","Halka"],["Iga","Ignacy","Jan","Roman","Seweryn","Marlena","Teodor","Włościsław","Żegota"],["Antoni","Filip","Marcin","Rafał","Boleczest","Rafaela"],["Daria","Kryspin","Sambor","Taras"],["Lucyna","Dymitriusz","Lucjan","Ludmiła","Lutosław"],["Iwona","Sabina","Wincenty"],["Szymon","Tadeusz","Wszeciech"],["Franciszek","Euzebia","Lubogost","Teodor","Wioletta"],["Przemysław","Edmund","Klaudiusz","Sądosław"],["Antoni","Antonina","Łukasz","Godzimir","Lucylla"]],[["Andrzej","Seweryn","Warcisław","Wiktoryna"],["Małgorzata","Bohdana","Bożydar","Stojmir","Tobiasz"],["Cezary","Hubert","Sylwia","Bogumił","Chwalisław"],["Karol","Mściwój","Olgierd"],["Elżbieta","Jakub","Florian"],["Feliks","Leonard","Trzebowit","Ziemowit"],["Antoni","Florentyn","Przemił"],["Seweryn","Wiktor","Dymitr","Klaudiusz"],["Genowefa","Bogudar","Teodor","Ursyn"],["Andrzej","Lena","Leon","Stefan","Ludomir"],["Bartłomiej","Maciej","Marcin","Anastazja","Spycisław","Teodor"],["Marcin","Renata","Witold","Cibor","Czcibor","Jonasz","Krystyn"],["Arkadiusz","Jan","Mikołaj","Stanisław","Eugeniusz"],["Damian","Elżbieta","Emil","Józef","Aga","Emiliusz","Judyta","Ścibor","Ścibora","Wszerad"],["Artur","Józef","Alfons","Gurias","Idalia","Leopold","Leopoldyna","Przybygniew","Roger"],["Marek","Maria","Paweł","Piotr","Edmund","Niedamir","Otomar"],["Grzegorz"],["Agnieszka","Roman","Tomasz","Aniela","Cieszymysł","Klaudyna"],["Elżbieta","Paweł","Seweryn","Mironiega"],["Feliks","Edmund","Sędzimir"],["Janusz","Konrad","Maria","Piotr","Regina","Wiesław","Rena","Twardosław"],["Marek","Cecylia","Wszemiła"],["Adela","Klemens","Przedwoj"],["Emilia","Franciszek","Jan","Dobrosław","Emma","Gerard","Pęcisław"],["Katarzyna","Tęgomir"],["Jan","Konrad","Sylwester","Dobiemiest","Lechosław","Lechosława","Leonard"],["Dominik","Maksymilian","Stojgniew","Walery"],["Grzegorz","Jakub","Zdzisław","Gościrad","Lesław","Lesława"],["Błażej","Bolemysł","Fryderyk","Przemysł"],["Andrzej","Justyna","Konstanty"]],[["Natalia","Blanka","Edmund","Iwa","Sobiesława"],["Paulina","Aurelia","Balbina","Bibiana","Budzisław","Budzisława","Ludwina","Sulisław","Sylweriusz","Sylwery","Wiktoryn","Zbylut"],["Franciszek","Kasjan","Lucjusz","Unimir"],["Barbara","Krystian","Piotr","Hieronim"],["Krystyna","Gerald","Pęcisława"],["Mikołaj","Emilian","Jarogniew","Nicole"],["Marcin","Ninomysł"],["Maria","Boguwola","Światozar"],["Wiesław","Joachim","Wielisława"],["Andrzej","Daniel","Julia","Maria","Judyta"],["Julia","Stefan","Waldemar","Daniela","Wojmir"],["Aleksander","Dagmara"],["Łucja","Otylia"],["Alfred","Izydor","Sławobor"],["Iga","Ignacy","Nina","Celina","Krystiana","Wolimir","Żegota"],["Alina","Zdzisława"],["Jolanta","Florian","Żyrosław"],["Bogusław","Gracjan","Laurencja","Wszemir"],["Dariusz","Gabriela","Tymoteusz","Beniamin","Mścigniew"],["Dominik","Bogumiła"],["Tomasz","Tomisław"],["Beata","Zenon","Drogomir","Franciszka"],["Sławomir","Wiktoria","Sławomira"],["Adam","Ewa","Ewelina","Grzegorz","Adamina","Adela"],["Piotr","Anastazja","Eugenia"],["Sylwia","Anna","Magdalena","Szczepan","Wróciwoj"],["Cezary","Jan","Radomysł"],["Antoni","Dobrowiest","Emma"],["Dawid","Dominik","Marcin","Tomasz","Domawit","Gosław","Jonatan"],["Dawid","Katarzyna","Eugeniusz","Uniedrog"],["Sebastian","Sylwester","Korneliusz","Melania"]]];
 var APP = (typeof window.Android !== "undefined");
 
 /* ---------- pamięć ---------- */
@@ -480,6 +578,7 @@ var UI = {
   list:'<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/>',
   gear:'<path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7 7 0 01-2 1.2L14.8 21h-4l-.3-2.4a7 7 0 01-2-1.2l-1.9.7-2-3.4 1.6-1.2a7 7 0 010-2.4L4.6 9.9l2-3.4 1.9.7a7 7 0 012-1.2L10.8 3h4l.3 2.4a7 7 0 012 1.2l1.9-.7 2 3.4-1.6 1.2a7 7 0 010 2.4z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>',
   palette:'<path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.4-1-2.4 0-.9.7-1.5 1.6-1.5H16a5 5 0 005-5c0-4.1-4-7.5-9-7.5z" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10" cy="7" r="1.4" fill="currentColor"/><circle cx="15" cy="7.5" r="1.4" fill="currentColor"/>',
+  timer:'<circle cx="12" cy="13.5" r="7.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 13.5V9.5M9.5 3h5M18.5 6.5l1.2 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   sunrise:'<path d="M4 18h16M7 18a5 5 0 0110 0" stroke="var(--sun)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 4v4M9.5 6.5L12 4l2.5 2.5M4.5 11l1.6 1M19.5 11l-1.6 1" stroke="var(--sun)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 21h12" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round"/>',
   leaf:'<path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" fill="var(--acc2)" opacity=".85"/><path d="M5 19L13 11" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round"/>',
   quote:'<path d="M5 17c0-4 1.5-7 5-9l1 1.5c-2 1.3-3 2.8-3 4.5h3v5H5zm8 0c0-4 1.5-7 5-9l1 1.5c-2 1.3-3 2.8-3 4.5h3v5h-6z" fill="var(--acc)" opacity=".8"/>'
@@ -519,11 +618,11 @@ function windDir(deg){ return ["N","NE","E","SE","S","SW","W","NW"][Math.round(d
 function hm(s){ return s ? s.slice(11,16) : "–"; }
 
 /* ---------- motywy ---------- */
-var THEMES=["comfy","it","sky"], THN={comfy:"Comfy",it:"IT",sky:"Szybowce"};
+var THEMES=["comfy","it","sky","farm"], THN={farm:"Gospodarstwo",comfy:"Comfy",it:"IT",sky:"Szybowce"};
 function applyTheme(t){
   document.body.className = "t-"+t; cfg.theme=t; save("cfg",cfg);
   each(".th",function(b){ b.className = "th"+(b.getAttribute("data-th")===t?" on":""); });
-  if(lastW) renderChart();
+  if(lastW){ renderChart(); renderFly(); } renderScene(); renderQuote();
 }
 
 /* ---------- ekrany i przesuwanie ---------- */
@@ -531,8 +630,8 @@ var cur=0, idleT=null;
 function go(i){
   cur=Math.max(0,Math.min(3,i));
   $("screens").style.transform="translateX("+(-cur*100)+"vw)";
-  $("screens").style.webkitTransform="translateX("+(-cur*100)+"vw)";
   each(".tab",function(t,k){ t.className="tab"+(k===cur?" on":""); });
+  $("scene").className=cur===0?"":"off";
   if(cur===1) renderChart();
   poke();
 }
@@ -540,16 +639,24 @@ function poke(){ clearTimeout(idleT); idleT=setTimeout(function(){ if(cur!==0 &&
 each(".tab",function(t){ t.addEventListener("click",function(){ go(+t.getAttribute("data-s")); }); });
 $("viewport").addEventListener("scroll",function(){ this.scrollLeft=0; this.scrollTop=0; });
 (function(){
-  var sx=0, sy=0, tracking=false, vp=$("viewport");
+  var sx=0, sy=0, st=0, mode=0, vp=$("viewport"), sc=$("screens"); // mode: 0 nic, 1 czeka, 2 przesuwa ekran, 3 przewija listę
+  function pos(px){ sc.style.transform="translateX("+px+"px)"; }
   vp.addEventListener("touchstart",function(e){
-    var tg=e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"){ tracking=false; return; }
-    sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true; poke();
+    var tg=e.target.tagName; mode=0; if(e.touches.length>1||tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT") return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; st=Date.now(); mode=1; poke();
   },{passive:true});
-  vp.addEventListener("touchend",function(e){
-    if(!tracking) return; tracking=false;
-    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)>window.innerWidth*0.08 && Math.abs(dx)>Math.abs(dy)*1.4) go(cur + (dx<0?1:-1));
+  vp.addEventListener("touchmove",function(e){
+    if(!mode||mode===3) return; var dx=e.touches[0].clientX-sx, dy=e.touches[0].clientY-sy;
+    if(mode===1){ if(Math.abs(dx)<12&&Math.abs(dy)<12) return; if(Math.abs(dy)>Math.abs(dx)){ mode=3; return; } mode=2; sc.style.transition="none"; }
+    if((cur===0&&dx>0)||(cur===3&&dx<0)) dx*=0.25;
+    pos(-cur*window.innerWidth+dx);
   },{passive:true});
+  function end(e){
+    if(mode!==2){ mode=0; return; } mode=0; sc.style.transition="";
+    var dx=e.changedTouches[0].clientX-sx, fast=Math.abs(dx)>40&&Date.now()-st<300;
+    go(e.type==="touchend"&&(fast||Math.abs(dx)>window.innerWidth*0.2) ? cur+(dx<0?1:-1) : cur);
+  }
+  vp.addEventListener("touchend",end,{passive:true}); vp.addEventListener("touchcancel",end,{passive:true});
   document.addEventListener("click",poke);
 })();
 
@@ -586,8 +693,8 @@ function holidays(y){
   holCache[y]=L; return L;
 }
 function holidayOn(d){ var L=holidays(d.getFullYear()), k=ymd(d), r=[]; for(var i=0;i<L.length;i++) if(ymd(L[i].d)===k) r.push(L[i]); return r; }
-function eventsOn(d){ var k=ymd(d), md=k.slice(5), r=[];
-  for(var i=0;i<events.length;i++){ var e=events[i]; if(e.yearly ? e.date.slice(5)===md : e.date===k) r.push(e); } return r; }
+function eventsOn(d){ var k=ymd(d), md=k.slice(5), r=[], leap=new Date(d.getFullYear(),1,29).getMonth()===1;
+  for(var i=0;i<events.length;i++){ var e=events[i]; if(e.yearly ? (e.date.slice(5)===md || (!leap&&md==="02-28"&&e.date.slice(5)==="02-29")) : e.date===k) r.push(e); } return r; }
 
 /* ---------- przysłowia ---------- */
 var PRZ_D = {"01-01":"Na Nowy Rok przybywa dnia na zajęczy skok.","02-02":"Gdy na Gromniczną z dachu ciecze, zima się jeszcze przywlecze.",
@@ -608,30 +715,36 @@ function getJSON(url, cb){
 }
 
 /* ---------- pogoda ---------- */
-var lastW = load("lastW", null);
+var lastW = load("lastW", null), wRetry=null, noSoil=false;
 function loadWeather(){
   var u = "https://api.open-meteo.com/v1/forecast?latitude="+cfg.lat+"&longitude="+cfg.lon+
     "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,dew_point_2m,cloud_cover"+
-    "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,dew_point_2m,cloud_cover,wind_speed_10m,wind_speed_850hPa,wind_direction_850hPa,cape"+
+    "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day,dew_point_2m,cloud_cover,relative_humidity_2m,"+(noSoil?"":"soil_temperature_6cm,soil_moisture_3_to_9cm,")+"wind_speed_10m,wind_speed_850hPa,wind_direction_850hPa,cape"+
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,daylight_duration,wind_speed_10m_max"+
     "&timezone=Europe%2FWarsaw&forecast_days=7&past_days=1";
   getJSON(u, function(err, j){
-    if(err){ setTimeout(loadWeather, 300000); return; }
+    clearTimeout(wRetry);
+    if(err && err.message==="HTTP 400" && !noSoil){ noSoil=true; loadWeather(); return; }
+    if(err || !j.current || !j.hourly){ wRetry=setTimeout(loadWeather, 120000); if(lastW) renderWeather(); else $("wDesc").textContent="Brak internetu – spróbuję ponownie"; return; }
     lastW = j; save("lastW", j); renderWeather();
   });
 }
-function hourIndex(H){ var now=new Date(), key=ymd(now)+"T"+pad(now.getHours()); for(var i=0;i<H.time.length;i++) if(H.time[i].slice(0,13)===key) return i; return 0; }
+function hourIndex(H){ var now=new Date(), key=ymd(now)+"T"+pad(now.getHours()); for(var i=0;i<H.time.length;i++) if(H.time[i].slice(0,13)===key) return i; return -1; }
 function dayIndex(D){ var td=ymd(new Date()); for(var q=0;q<D.time.length;q++) if(D.time[q]===td) return q; return 0; }
+function deg(v){ var r=Math.round(v); return r<0?"−"+(-r):String(r); }
 function renderWeather(){
   var j = lastW; if(!j || !j.current) return;
   var c = j.current, H=j.hourly, D=j.daily, start=hourIndex(H), di=dayIndex(D);
+  var old=(Date.now()-new Date(c.time+":00").getTime())>2*3600000;
+  if(start<0){ $("wPlace").textContent="Pogoda · "+cfg.place; $("wDesc").textContent="Brak aktualnej pogody"; $("wTemp").textContent="--"; $("wFeel").textContent="Sprawdź Wi-Fi – spróbuję ponownie za chwilę"; $("wUpd").textContent=""; $("wStats").innerHTML=""; $("hours").innerHTML=""; $("rainAlert").style.display="none"; return; }
+  if(old) c={time:c.time,temperature_2m:H.temperature_2m[start],apparent_temperature:null,weather_code:H.weather_code[start],is_day:H.is_day[start],wind_speed_10m:H.wind_speed_10m[start]};
   $("wPlace").textContent = "Pogoda · " + cfg.place; $("chartPlace").textContent = cfg.place;
-  $("wUpd").textContent = "aktualizacja " + c.time.slice(11,16);
+  $("wUpd").textContent = old ? "brak sieci · prognoza z "+c.time.slice(8,10)+"."+c.time.slice(5,7)+", "+c.time.slice(11,16) : "aktualizacja " + c.time.slice(11,16);
   $("wIcon").outerHTML = wIcon(c.weather_code, c.is_day).replace("<svg ","<svg id=\"wIcon\" ");
-  $("wTemp").innerHTML = Math.round(c.temperature_2m) + "<sup>°C</sup>";
+  $("wTemp").innerHTML = deg(c.temperature_2m) + "<sup>°C</sup>";
   $("wDesc").textContent = WMO[c.weather_code]||"–";
-  $("wFeel").textContent = "Odczuwalna " + Math.round(c.apparent_temperature) + "° · max " + Math.round(D.temperature_2m_max[di]) + "° / min " + Math.round(D.temperature_2m_min[di]) + "°";
-  $("wStats").innerHTML =
+  $("wFeel").textContent = (old?"":"Odczuwalna " + deg(c.apparent_temperature) + "° · ")+"max " + deg(D.temperature_2m_max[di]) + "° / min " + deg(D.temperature_2m_min[di]) + "°";
+  $("wStats").innerHTML = old ? "" :
     '<div class="chip"><span>Wiatr</span><b>'+Math.round(c.wind_speed_10m)+' km/h '+windDir(c.wind_direction_10m)+'</b></div>'+
     '<div class="chip"><span>Porywy</span><b>'+Math.round(c.wind_gusts_10m)+' km/h</b></div>'+
     '<div class="chip"><span>Wilgotność</span><b>'+Math.round(c.relative_humidity_2m)+'%</b></div>'+
@@ -639,7 +752,7 @@ function renderWeather(){
   var html = "";
   for(var k=start+1; k<=start+9 && k<H.time.length; k++){
     var pp = H.precipitation_probability[k];
-    html += '<div class="hr"><div>'+H.time[k].slice(11,13)+':00</div>'+wIcon(H.weather_code[k], H.is_day[k])+'<div class="t">'+Math.round(H.temperature_2m[k])+'°</div><div class="p">'+(pp>=20?pp+"%":"")+'</div></div>';
+    html += '<div class="hr"><div>'+H.time[k].slice(11,13)+':00</div>'+wIcon(H.weather_code[k], H.is_day[k])+'<div class="t">'+deg(H.temperature_2m[k])+'°</div><div class="p">'+(pp>=20?pp+"%":"")+'</div></div>';
   }
   $("hours").innerHTML = html;
 
@@ -658,8 +771,8 @@ function renderWeather(){
   for(z=di; z<D.time.length && z<di+7; z++){
     var dd=new Date(D.time[z]+"T12:00:00"), nm = z===di?"Dziś":(z===di+1?"Jutro":DAYS3[dd.getDay()]+" "+dd.getDate());
     var l=(D.temperature_2m_min[z]-tmin)/(tmax-tmin||1)*100, w=(D.temperature_2m_max[z]-D.temperature_2m_min[z])/(tmax-tmin||1)*100, pr=D.precipitation_sum[z];
-    h2+='<div class="dy"><div class="n">'+nm+'</div>'+wIcon(D.weather_code[z],1)+'<div class="mx">'+Math.round(D.temperature_2m_max[z])+'°</div>'+
-      '<div class="bar"><i style="left:'+l.toFixed(0)+'%;width:'+Math.max(w,6).toFixed(0)+'%"></i></div><div class="mn">'+Math.round(D.temperature_2m_min[z])+'°</div>'+
+    h2+='<div class="dy"><div class="n">'+nm+'</div>'+wIcon(D.weather_code[z],1)+'<div class="mx">'+deg(D.temperature_2m_max[z])+'°</div>'+
+      '<div class="bar"><i style="left:'+l.toFixed(0)+'%;width:'+Math.max(w,6).toFixed(0)+'%"></i></div><div class="mn">'+deg(D.temperature_2m_min[z])+'°</div>'+
       '<div class="p">'+(pr>=0.5?pr.toFixed(1)+" mm":"&nbsp;")+'</div><div class="ws">💨 '+Math.round(D.wind_speed_10m_max[z])+' km/h</div></div>';
   }
   $("days").innerHTML = h2;
@@ -667,17 +780,17 @@ function renderWeather(){
   var dl=D.daylight_duration[di], dlp=di>0?D.daylight_duration[di-1]:null, diff=dlp!==null?Math.round((dl-dlp)/60):null;
   var dTxt = diff===null?"":(diff>0?" · +"+diff+" min":(diff<0?" · −"+(-diff)+" min":" · bez zmian"));
   $("xSun").innerHTML = "Wschód "+hm(D.sunrise[di])+" · zachód "+hm(D.sunset[di])+"<small>Dzień trwa "+Math.floor(dl/3600)+" h "+Math.round((dl%3600)/60)+" min"+dTxt+"</small>";
-  renderFly(); if(cur===1) renderChart();
+  renderFly(); renderScene(); if(cur===1) renderChart();
 }
 
 /* wykres 24 h */
 function cssVar(n){ return getComputedStyle(document.body).getPropertyValue(n).trim(); }
 function renderChart(){
   var j=lastW, svg=$("chart"); if(!j||!j.hourly) return;
-  var H=j.hourly, s=hourIndex(H), n=25, W=svg.clientWidth||900, Ht=svg.clientHeight||300;
+  var H=j.hourly, s=hourIndex(H); if(s<0) return; var n=25, W=svg.clientWidth||900, Ht=svg.clientHeight||300;
   if(W<50) return;
   svg.setAttribute("viewBox","0 0 "+W+" "+Ht);
-  var padL=46, padR=16, padT=34, padB=58, cw=W-padL-padR, ch=Ht-padT-padB;
+  var padL=52, padR=30, padT=34, padB=58, cw=W-padL-padR, ch=Ht-padT-padB;
   var T=[], P=[], i, mn=99, mx=-99;
   for(i=0;i<n && s+i<H.time.length;i++){ T.push(H.temperature_2m[s+i]); P.push(H.precipitation[s+i]); mn=Math.min(mn,H.temperature_2m[s+i]); mx=Math.max(mx,H.temperature_2m[s+i]); }
   n=T.length; mn=Math.floor(mn-1); mx=Math.ceil(mx+1);
@@ -687,7 +800,7 @@ function renderChart(){
   // siatka
   for(var gt=Math.ceil(mn); gt<=mx; gt+=Math.max(1,Math.round((mx-mn)/4))){
     g+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(gt)+'" y2="'+Y(gt)+'" stroke="'+line+'" stroke-width="1"/>'+
-       '<text x="'+(padL-8)+'" y="'+(Y(gt)+5)+'" fill="'+mut+'" font-size="15" text-anchor="end">'+gt+'°</text>';
+       '<text x="'+(padL-8)+'" y="'+(Y(gt)+5)+'" fill="'+mut+'" font-size="15" text-anchor="end">'+deg(gt)+'°</text>';
   }
   // opady (słupki)
   for(i=0;i<n;i++){ if(P[i]>0.05){ var bh=(P[i]/pmax)*ch*0.55; g+='<rect x="'+(X(i)-cw/n*0.32)+'" y="'+(padT+ch-bh)+'" width="'+(cw/n*0.64)+'" height="'+bh+'" rx="3" fill="'+rain+'" opacity=".35"/>'; } }
@@ -699,7 +812,7 @@ function renderChart(){
   // etykiety co 3 h
   for(i=0;i<n;i+=3){
     g+='<circle cx="'+X(i)+'" cy="'+Y(T[i])+'" r="4.5" fill="'+acc+'"/>'+
-       '<text x="'+X(i)+'" y="'+(Y(T[i])-12)+'" fill="'+txt+'" font-size="17" font-weight="700" text-anchor="middle">'+Math.round(T[i])+'°</text>'+
+       '<text x="'+X(i)+'" y="'+(Y(T[i])-12)+'" fill="'+txt+'" font-size="17" font-weight="700" text-anchor="'+(i===0?"start":"middle")+'">'+deg(T[i])+'°</text>'+
        '<text x="'+X(i)+'" y="'+(Ht-padB+24)+'" fill="'+mut+'" font-size="15" text-anchor="middle">'+H.time[s+i].slice(11,16)+'</text>';
     var ic=wIcon(H.weather_code[s+i],H.is_day[s+i]).replace('<svg viewBox="0 0 64 64">','<svg x="'+(X(i)-14)+'" y="'+(Ht-padB+30)+'" width="28" height="28" viewBox="0 0 64 64">');
     g+=ic;
@@ -707,16 +820,50 @@ function renderChart(){
   svg.innerHTML=g;
 }
 
+/* warunki w polu (motyw Gospodarstwo) */
+function thi(t,rh){ return (1.8*t+32)-(0.55-0.0055*rh)*(1.8*t-26); }
+function renderField(){
+  var H=lastW.hourly, D=lastW.daily, s=hourIndex(H), di=dayIndex(D), mo=new Date().getMonth(), i, k; if(s<0) return;
+  $("flyTitle").textContent="Warunki w polu"; $("flyWhen").textContent="najbliższa doba";
+  function val(a,x,suf){ return a&&a[x]!==null&&a[x]!==undefined ? x2(a[x])+suf : "–"; } function x2(v){ return deg(v); }
+  // oprysk: wiatr do 4 m/s (14,4 km/h), 5–25 °C, bez deszczu przez 4 h, za dnia
+  function why(q){ var r=0; for(var z=q;z<q+5&&z<H.time.length;z++) r+=H.precipitation[z]||0;
+    if(H.wind_speed_10m[q]>14.4) return "za silny wiatr"; if(r>=0.2) return "deszcz w ciągu 4 h"; if(H.temperature_2m[q]<5) return "za zimno"; if(H.temperature_2m[q]>25) return "za gorąco"; return ""; }
+  var from=-1, to=-1; for(i=s;i<s+24&&i<H.time.length;i++){ if(H.is_day[i]&&!why(i)){ if(from<0) from=i; to=i; } else if(from>=0){ if(to-from>=1) break; from=-1; } }
+  var bad=why(s), lab, col, sub;
+  if(mo===11||mo<2){ lab="Poza sezonem"; col="#7d8f86"; sub="oprysków – pole odpoczywa"; }
+  else if(from>=0&&to>from){ lab=from===s?"Można pryskać":"Oprysk od "+H.time[from].slice(11,16); col=from===s?"#3f8a3a":"#c98a1e"; sub="okno "+H.time[from].slice(11,16)+"–"+pad((+H.time[to].slice(11,13)+1)%24)+":00"+(H.time[from].slice(0,10)!==ymd(new Date())?" jutro":""); }
+  else { lab="Nie pryskać"; col="#b5432e"; sub=bad||"brak okna w ciągu doby"; }
+  var rain=0, tmin=99, tm=-99; for(i=s;i<s+24&&i<H.time.length;i++){ rain+=H.precipitation[i]||0; tmin=Math.min(tmin,H.temperature_2m[i]); if(H.relative_humidity_2m) tm=Math.max(tm,thi(H.temperature_2m[i],H.relative_humidity_2m[i])); }
+  var cow=tm<-90?"–":(tm<68?"komfort":(tm<72?"lekki stres":(tm<80?"stres cieplny":"silny stres!")));
+  // najdłuższe okno bez deszczu
+  var best=[0,0], st=-1; for(k=di;k<=D.time.length;k++){ var dry=k<D.time.length&&D.precipitation_sum[k]<0.5; if(dry&&st<0) st=k; if(!dry&&st>=0){ if(k-st>best[1]) best=[st,k-st]; st=-1; } }
+  function dn(q){ var d=new Date(D.time[q]+"T12:00:00"); return q===di?"dziś":(q===di+1?"jutro":DAYS3[d.getDay()]+" "+d.getDate()); }
+  var dryTxt=best[1]?(best[1]===1?"Bez deszczu: "+dn(best[0]):"Najdłużej bez deszczu: "+dn(best[0])+" – "+dn(best[0]+best[1]-1)+" ("+best[1]+" dni)"):"Codziennie możliwy deszcz";
+  if(mo>=4&&mo<=8) dryTxt+=best[1]>=3?". Dobry czas na sianokosy!":". Na siano za krótko.";
+  var rows=""; for(k=di;k<di+6&&k<D.time.length;k++) rows+='<tr><td>'+dn(k)+'</td><td>'+deg(D.temperature_2m_min[k])+'°</td><td>'+deg(D.temperature_2m_max[k])+'°</td><td>'+D.precipitation_sum[k].toFixed(1).replace(".",",")+' mm</td><td>'+Math.round(D.wind_speed_10m_max[k])+' km/h</td></tr>';
+  var ch=function(t,v){ return '<div class="chip"><span>'+t+'</span><b>'+v+'</b></div>'; };
+  $("flyBody").innerHTML='<div class="fly-score"><span class="badge" style="background:'+col+'">'+lab+'</span><span class="muted" style="font-size:1.8vh">'+sub+'</span></div><div class="fly-grid">'+
+    ch("Gleba 6 cm",val(H.soil_temperature_6cm,s,"°C"))+ch("Wilgotność gleby",H.soil_moisture_3_to_9cm&&H.soil_moisture_3_to_9cm[s]!==null?Math.round(H.soil_moisture_3_to_9cm[s]*100)+"%":"–")+
+    ch("Opad 24 h",rain.toFixed(1).replace(".",",")+" mm")+ch(tmin<0?"Przymrozek":"Najniższa temp.",deg(tmin)+"°C")+ch("Krowy (THI)",cow)+ch("Wiatr teraz",(H.wind_speed_10m[s]/3.6).toFixed(1).replace(".",",")+" m/s")+
+    '</div><table class="flyt"><tr><th>Dzień</th><th>Min</th><th>Max</th><th>Opad</th><th>Wiatr</th></tr>'+rows+'</table><div style="margin-top:1.4vh;font-size:1.9vh;font-weight:700;color:var(--acc)">'+dryTxt+'</div>'+
+    '<div class="fly-note">Oprysk: wiatr do 4 m/s, 5–25°C, bez deszczu przez 4 h. Zawsze sprawdź etykietę środka i pogodę na miejscu.</div>';
+}
+
 /* warunki lotowe */
 function renderFly(){
+  if(!lastW||!lastW.hourly) return;
+  if(cfg.theme==="farm"){ renderField(); return; } $("flyTitle").textContent="Warunki lotowe";
   var j=lastW; if(!j||!j.hourly) return;
-  var H=j.hourly, today=ymd(new Date()), hrs=[];
+  var H=j.hourly, nw=new Date(), tom=nw.getHours()>=16, today=ymd(tom?addDays(nw,1):nw), hrs=[];
+  $("flyWhen").textContent=(tom?"jutro":"dziś")+", 11–16";
   for(var i=0;i<H.time.length;i++){ var h=+H.time[i].slice(11,13); if(H.time[i].slice(0,10)===today && h>=11 && h<=16) hrs.push(i); }
   if(!hrs.length){ $("flyBody").innerHTML='<span class="muted">Brak danych</span>'; return; }
   function avg(a){ var s=0,c=0; for(var k=0;k<hrs.length;k++){ var v=a[hrs[k]]; if(v!==null&&v!==undefined){ s+=v; c++; } } return c?s/c:null; }
   function mx(a){ var m=-1e9; for(var k=0;k<hrs.length;k++){ var v=a[hrs[k]]; if(v!==null&&v!==undefined&&v>m) m=v; } return m; }
   var T=avg(H.temperature_2m), Td=avg(H.dew_point_2m), base=Math.max(0,Math.round((T-Td)*125/50)*50);
-  var w10=avg(H.wind_speed_10m), w850=H.wind_speed_850hPa?avg(H.wind_speed_850hPa):null, d850=H.wind_direction_850hPa?avg(H.wind_direction_850hPa):null;
+  var w10=avg(H.wind_speed_10m), w850=H.wind_speed_850hPa?avg(H.wind_speed_850hPa):null, d850=null;
+  if(H.wind_direction_850hPa){ var vx=0,vy=0; hrs.forEach(function(q){ var an=H.wind_direction_850hPa[q]; if(an===null||an===undefined) return; an*=Math.PI/180; vx+=Math.cos(an); vy+=Math.sin(an); }); d850=(Math.atan2(vy,vx)*180/Math.PI+360)%360; }
   var cc=avg(H.cloud_cover), rain=0; for(var r=0;r<hrs.length;r++) rain+=H.precipitation[hrs[r]]||0;
   var cape=H.cape?mx(H.cape):0;
   var score=0;
@@ -725,9 +872,10 @@ function renderFly(){
   if(base>=1000) score+=1; if(base>=1500) score+=1; if(cape>150) score+=1; if(cape>1500) score-=2;
   var lv, col;
   if(rain>=1||score<=2){ lv="Nielotne"; col="#9a9a9a"; } else if(score<=4){ lv="Słabe"; col="#d39a2a"; } else if(score<=6){ lv="Dobre"; col="#4f9a4a"; } else { lv="Bardzo dobre"; col="#1f8a3a"; }
-  var month=new Date().getMonth(); var season=(month<3||month>9);
+  var month=new Date().getMonth(); var season=(month<2||month>9);
+  if(season&&lv!=="Nielotne"){ lv="Bez termiki"; col="#5c7f9c"; }
   $("flyBody").innerHTML =
-    '<div class="fly-score"><span class="badge" style="background:'+col+'">'+lv+'</span><span class="muted" style="font-size:1.8vh">'+(season?"poza sezonem termicznym":"ocena termiki na dziś")+'</span></div>'+
+    '<div class="fly-score"><span class="badge" style="background:'+col+'">'+lv+'</span><span class="muted" style="font-size:1.8vh">'+(season?"poza sezonem termicznym":"ocena termiki na "+(tom?"jutro":"dziś"))+'</span></div>'+
     '<div class="fly-grid">'+
     '<div class="chip"><span>Podstawa chmur</span><b>~'+base+' m</b></div>'+
     '<div class="chip"><span>Zachmurzenie</span><b>'+Math.round(cc)+'%</b></div>'+
@@ -735,13 +883,16 @@ function renderFly(){
     '<div class="chip"><span>Wiatr ~1500 m</span><b>'+(w850!==null?Math.round(w850)+' km/h '+windDir(d850):'–')+'</b></div>'+
     '<div class="chip"><span>CAPE (max)</span><b>'+Math.round(cape)+' J/kg</b></div>'+
     '<div class="chip"><span>Opad 11–16</span><b>'+rain.toFixed(1)+' mm</b></div>'+
-    '</div><div class="fly-note">Podstawa chmur liczona z różnicy temperatury i punktu rosy (×125 m). To orientacyjna ocena – przed lotem sprawdź prognozę lotniczą i komunikaty.</div>';
+    '</div><table class="flyt"><tr><th>Godz.</th><th>Temp.</th><th>Podstawa</th><th>Chmury</th><th>Wiatr</th></tr>'+hrs.map(function(q){
+      return '<tr><td>'+H.time[q].slice(11,16)+'</td><td>'+deg(H.temperature_2m[q])+'°</td><td>'+Math.max(0,Math.round((H.temperature_2m[q]-H.dew_point_2m[q])*125/50)*50)+' m</td><td>'+Math.round(H.cloud_cover[q])+'%</td><td>'+Math.round(H.wind_speed_10m[q])+' km/h</td></tr>'; }).join("")+'</table><div class="fly-note">Podstawa chmur liczona z różnicy temperatury i punktu rosy (×125 m). To orientacyjna ocena – przed lotem sprawdź prognozę lotniczą i komunikaty.</div>';
 }
 
 /* powietrze */
+var airRetry=null;
 function loadAir(){
   getJSON("https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+cfg.lat+"&longitude="+cfg.lon+"&current=european_aqi,pm10,pm2_5&timezone=Europe%2FWarsaw", function(err, j){
-    if(err || !j.current){ $("xAir").innerHTML = "Powietrze<small>brak danych</small>"; return; }
+    clearTimeout(airRetry);
+    if(err || !j.current || j.current.european_aqi===null){ $("xAir").innerHTML = "Powietrze<small>brak danych</small>"; airRetry=setTimeout(loadAir,180000); return; }
     var a=j.current.european_aqi, lv, col;
     if(a<=20){lv="bardzo dobre";col="#8cc97a";} else if(a<=40){lv="dobre";col="#b8d27a";} else if(a<=60){lv="umiarkowane";col="#ecc95a";}
     else if(a<=80){lv="złe";col="#f2994b";} else if(a<=100){lv="bardzo złe";col="#ff6b6b";} else {lv="fatalne – nie wietrz";col="#c86bff";}
@@ -758,7 +909,7 @@ function renderMoon(){
   var ill=(1-Math.cos(2*Math.PI*ph))/2;
   // rysunek fazy
   var r=18, cx=22, cy=22, k=Math.cos(2*Math.PI*ph), sweep=ph<0.5?1:0, rx=Math.abs(k)*r;
-  var d='M'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 '+sweep+' '+cx+' '+(cy+r)+' A'+rx.toFixed(2)+' '+r+' 0 0 '+((ph<0.25||(ph>=0.5&&ph<0.75))?(sweep?0:1):sweep)+' '+cx+' '+(cy-r);
+  var d='M'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 '+sweep+' '+cx+' '+(cy+r)+' A'+rx.toFixed(2)+' '+r+' 0 0 '+((ph<0.25||(ph>=0.5&&ph<0.75))?0:1)+' '+cx+' '+(cy-r);
   $("moonIcon").innerHTML='<svg viewBox="0 0 44 44" style="width:4.4vh;height:4.4vh"><circle cx="22" cy="22" r="18" fill="var(--card2)" stroke="var(--line)"/><path d="'+d+'" fill="var(--sun)" opacity=".9"/></svg>';
   var toFull=SYN/2-a; if(toFull<0) toFull+=SYN; var toNew=SYN-a;
   var nf=new Date(now.getTime()+toFull*86400000), nn=new Date(now.getTime()+toNew*86400000);
@@ -767,26 +918,31 @@ function renderMoon(){
 }
 
 /* ---------- zegar / nowy dzień ---------- */
-var lastDay="";
+var lastDay="", lastHour=-1;
 function tick(){
   var now=new Date();
   $("time").innerHTML = pad(now.getHours())+":"+pad(now.getMinutes())+"<small>"+pad(now.getSeconds())+"</small>";
   $("nTime").textContent = pad(now.getHours())+":"+pad(now.getMinutes());
-  var k=ymd(now); if(k!==lastDay){ lastDay=k; newDay(now); }
+  var k=ymd(now); if(k!==lastDay){ lastDay=k; lastHour=now.getHours(); newDay(now); }
+  else if(now.getHours()!==lastHour){ lastHour=now.getHours(); renderWeather(); renderScene(); }
+  else if(now.getSeconds()===0&&now.getMinutes()%10===0) renderScene();
+  tickTimer();
   checkNight(now);
 }
+var FARM=["Żołądek krowy ma cztery komory: żwacz, czepiec, księgi i trawieniec.","Wzór na nosie każdej krowy jest niepowtarzalny – jak odcisk palca.","Krowa w pełni laktacji potrafi wypić ponad 100 litrów wody dziennie.","Krowa przeżuwa zwykle około 8 godzin na dobę.","Krowa ma 32 zęby, ale żadnych górnych siekaczy.","Krowy lubią leżeć: najlepiej 12–14 godzin na dobę.","Ciąża krowy trwa około 280 dni, czyli nieco ponad 9 miesięcy.","Na każdy litr mleka przez wymię przepływa kilkaset litrów krwi.","Krowa widzi niemal dookoła siebie, prawie bez obracania głowy.","Krowy rozpoznają się nawzajem i mają w stadzie swoją hierarchię."];
+function renderQuote(){ var now=new Date(), md=ymd(now).slice(5), doy=daysBetween(new Date(now.getFullYear(),0,1),now);
+  $("proverb").textContent = PRZ_D[md] || (cfg.theme==="farm" ? FARM[doy%FARM.length] : PRZ_M[now.getMonth()+1]) || ("Dziś imieniny m.in. "+(names(now)[0]||"–")+" – nie zapomnij o życzeniach!"); }
 function newDay(now){
   var dn=DAYS[now.getDay()];
   $("date").innerHTML = "<b>"+dn.charAt(0).toUpperCase()+dn.slice(1)+"</b>, "+now.getDate()+" "+MON[now.getMonth()]+" "+now.getFullYear();
   $("nDate").textContent = dn+", "+now.getDate()+" "+MON[now.getMonth()];
   var doy=daysBetween(new Date(now.getFullYear(),0,1),now)+1, dy=daysBetween(now,new Date(now.getFullYear(),11,31));
-  var hol=holidayOn(now), info="Dzień "+doy+" roku · do końca roku "+dy+" dni";
+  var hol=holidayOn(now), info="Dzień "+doy+" roku"+(dy>0?" · do końca roku "+dy+(dy===1?" dzień":" dni"):" · ostatni dzień roku!");
   if(hol.length) info=hol.map(function(h){return h.t;}).join(", ")+" · "+info;
   $("dayinfo").textContent = info;
-  $("namesToday").textContent = shortNames(names(now),6) || "–";
-  $("namesTomorrow").textContent = "Jutro: "+(shortNames(names(addDays(now,1)),5) || "–");
-  var md=ymd(now).slice(5);
-  $("proverb").textContent = PRZ_D[md] || PRZ_M[now.getMonth()+1] || ("Dziś imieniny m.in. "+(names(now)[0]||"–")+" – nie zapomnij o życzeniach!");
+  $("namesToday").textContent = shortNames(names(now),4) || "–";
+  $("namesTomorrow").textContent = "Jutro: "+(shortNames(names(addDays(now,1)),4) || "–");
+  renderQuote();
   $("qDate").value = ymd(now);
   calMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   renderCal(); renderUpcoming(); renderMoon(); renderWeather();
@@ -831,8 +987,9 @@ function upHtml(items){
       (it.sub?'<small>'+it.sub+'</small>':'')+'</div><div class="cnt">'+(n===0?"dziś":(n===1?"jutro":"za "+n+" dni"))+'</div></li>'; }
   return html || '<li class="li muted">Brak wydarzeń</li>';
 }
-function renderUpcoming(){ $("upShort").innerHTML=upHtml(upcomingItems(4)); $("upLong").innerHTML=upHtml(upcomingItems(7)); }
+function renderUpcoming(){ $("upShort").innerHTML=upHtml(upcomingItems(4)); $("upLong").innerHTML=upHtml(upcomingItems(9)); }
 function addEvent(date,title,yearly){ events.push({id:Date.now(),date:date,title:title,yearly:yearly}); save("events",events); renderCal(); renderUpcoming(); }
+$("qTitle").addEventListener("keydown",function(e){ if(e.keyCode===13) $("qAdd").click(); });
 $("qAdd").addEventListener("click",function(){ var d=$("qDate").value, t=$("qTitle").value.trim(); if(!d||!t) return;
   addEvent(d,t,$("qYearly").checked); $("qTitle").value=""; toast("Dodano: "+t); });
 $("calPrev").addEventListener("click",function(){ calShift(-1); });
@@ -862,6 +1019,9 @@ var notesT=null;
 $("notes").value = load("notes","");
 $("notes").addEventListener("input",function(){ clearTimeout(notesT); $("notesSaved").textContent="…";
   notesT=setTimeout(function(){ save("notes",$("notes").value); $("notesSaved").textContent="zapisano"; },700); });
+
+$("notes").addEventListener("focus",function(){ if(APP){ this.style.flex="none"; this.style.height="38vh"; } });
+$("notes").addEventListener("blur",function(){ this.style.flex=""; this.style.height=""; save("notes",this.value); });
 
 /* ---------- radio ---------- */
 var audio=null, station=load("radioLast",null), playing=false, rTab="fav", topCache=null;
@@ -913,16 +1073,23 @@ function updRadioUI(){
   $("radioMini").style.display = playing?"flex":"none"; $("rMiniName").textContent = station?station.name:"";
   if(window._rList) renderRadioList(window._rList, rTab==="fav"?"Brak ulubionych – dodaj gwiazdką w „Popularne” lub „Szukaj”.":undefined);
 }
-function playStation(s){
-  stopRadio(true); station=s; save("radioLast",s);
-  audio=new Audio(); audio.preload="none"; audio.volume=cfg.volume/100;
-  audio.onplaying=function(){ setState("Gra na żywo"); };
-  audio.onwaiting=function(){ setState("Buforowanie…"); };
-  audio.onerror=function(){ playing=false; setState("Nie mogę odtworzyć tej stacji – spróbuj innej"); updRadioUI(); };
-  audio.src=s.url; setState("Łączenie…"); playing=true; updRadioUI();
-  var p=audio.play(); if(p&&p.catch) p.catch(function(){ playing=false; setState("Dotknij ▶, aby odtworzyć"); updRadioUI(); });
+var rTry=0, rTimer=null, rOk=false;
+function busy(){ if(APP){ try{ Android.setBusy(playing||!!tmEnd); }catch(e){} } }
+function retryRadio(why){
+  clearTimeout(rTimer); if(!playing||!station) return;
+  if(rTry>=(rOk?20:2)){ stopRadio(true); setState("Nie mogę odtworzyć tej stacji – spróbuj innej"); updRadioUI(); return; }
+  rTry++; setState(why+" – próbuję ponownie…"); rTimer=setTimeout(function(){ if(playing) startAudio(station); }, Math.min(15000,2000*rTry));
 }
-function stopRadio(silent){ if(audio){ try{ audio.pause(); audio.src=""; audio.load(); }catch(e){} audio=null; } playing=false; if(!silent){ setState("Zatrzymano"); updRadioUI(); } }
+function dropAudio(){ clearTimeout(rTimer); if(audio){ var a=audio; audio=null; a.onplaying=a.onwaiting=a.onerror=a.onended=a.onstalled=null; try{ a.pause(); a.removeAttribute("src"); a.load(); }catch(e){} } }
+function startAudio(s){
+  dropAudio(); var a=audio=new Audio(); a.preload="none"; a.volume=cfg.volume/100;
+  a.onplaying=function(){ rTry=0; rOk=true; clearTimeout(rTimer); setState("Gra na żywo"); };
+  a.onwaiting=function(){ setState("Buforowanie…"); clearTimeout(rTimer); rTimer=setTimeout(function(){ retryRadio("Słabe połączenie"); },20000); };
+  a.onerror=a.onended=function(){ retryRadio("Przerwało połączenie"); };
+  a.src=s.url; var p=a.play(); if(p&&p.catch) p.catch(function(e){ if(a!==audio) return; if(e&&e.name==="NotAllowedError"){ stopRadio(true); setState("Dotknij ▶, aby odtworzyć"); updRadioUI(); } });
+}
+function playStation(s){ rTry=0; rOk=false; station=s; save("radioLast",s); playing=true; setState("Łączenie…"); startAudio(s); updRadioUI(); busy(); }
+function stopRadio(silent){ dropAudio(); playing=false; if(!silent){ setState("Zatrzymano"); updRadioUI(); } busy(); }
 function toggleRadio(){ if(playing) stopRadio(); else if(station) playStation(station); else { go(3); toast("Wybierz stację z listy"); } }
 $("rPlay").addEventListener("click",toggleRadio);
 $("btnRadio").addEventListener("click",toggleRadio);
@@ -946,7 +1113,7 @@ var wakeUntil=0;
 function isNightHour(h){ if(!cfg.nightOn) return false; var f=cfg.nightFrom,t=cfg.nightTo; return f===t?false:(f<t?(h>=f&&h<t):(h>=f||h<t)); }
 function brightness(v){ if(APP){ try{ Android.setBrightness(v); }catch(e){} } }
 function checkNight(now){
-  var on=isNightHour(now.getHours()) && Date.now()>wakeUntil && $("settings").style.display!=="flex", n=$("night");
+  var on=isNightHour(now.getHours()) && Date.now()>wakeUntil && $("settings").style.display!=="flex" && $("timer").style.display!=="flex", n=$("night");
   if(on){ if(n.style.display!=="flex"){ n.style.display="flex"; brightness(0.03); go(0); }
     if(now.getSeconds()===0){ var t=$("nTime"); t.style.left=(Math.random()*20-10)+"vw"; t.style.top=(Math.random()*20-10)+"vh"; } }
   else if(n.style.display==="flex"){ n.style.display="none"; brightness(-1); }
@@ -955,12 +1122,15 @@ $("night").addEventListener("click",function(){ wakeUntil=Date.now()+60000; $("n
 
 /* ---------- soundbar / YouTube ---------- */
 window.onSoundbarResult=function(ok,msg){ toast(msg,!ok); };
+window.onSoundbarState=function(on){ $("btnBt").className="qb"+(on?" link":""); };
+function askSoundbar(){ if(APP&&cfg.soundbar){ try{ Android.querySoundbar(cfg.soundbar); }catch(e){} } }
 function openIntent(url,pkg){ try{ if(window.fully){ if(pkg&&fully.startApplication){ fully.startApplication(pkg); return; } if(fully.startIntent){ fully.startIntent(url); return; } } }catch(e){} window.location.href=url; }
 $("btnBt").addEventListener("click",function(){
   if(APP){ if(cfg.soundbar){ toast("Łączę z: "+(cfg.soundbarName||"soundbar")+"…"); Android.connectSoundbar(cfg.soundbar); } else { toast("Wybierz soundbar w ustawieniach"); openSettings(); } return; }
   openIntent("intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end",null);
 });
 $("btnYt").addEventListener("click",function(){
+  if(playing) stopRadio();
   if(APP){ Android.openYouTube(); return; }
   if(/Android/i.test(navigator.userAgent)) openIntent("intent://www.youtube.com/#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=https%3A%2F%2Fm.youtube.com;end","com.google.android.youtube");
   else window.open("https://www.youtube.com","_blank");
@@ -986,6 +1156,7 @@ function fillSoundbars(){
 function openSettings(){
   $("geoCur").textContent="Obecnie: "+cfg.place+" ("+cfg.lat.toFixed(3)+", "+cfg.lon.toFixed(3)+")";
   fillHours($("nightFrom"),cfg.nightFrom); fillHours($("nightTo"),cfg.nightTo); $("nightOn").checked=!!cfg.nightOn;
+  try{ $("verInfo").textContent=APP?"Dashboard Domowy, wersja "+Android.version():""; }catch(e){}
   renderEvList(); $("geoRes").innerHTML=""; if(APP) fillSoundbars();
   $("settings").style.display="flex"; $("night").style.display="none";
 }
@@ -999,8 +1170,10 @@ $("exitBtn").addEventListener("click",function(){ if(APP) Android.exitApp(); });
 $("themeBtn").addEventListener("click",function(){ var i=(THEMES.indexOf(cfg.theme)+1)%THEMES.length; applyTheme(THEMES[i]); toast("Motyw: "+THN[THEMES[i]]); });
 each(".th",function(b){ b.addEventListener("click",function(){ applyTheme(b.getAttribute("data-th")); }); });
 $("sbSave").addEventListener("click",function(){ var sel=$("sbSelect"), v=sel.value; if(!v) return;
-  cfg.soundbar=v; cfg.soundbarName=sel.options[sel.selectedIndex].text.replace(" 🔊",""); save("cfg",cfg); toast("Zapisano soundbar: "+cfg.soundbarName); });
+  cfg.soundbar=v; cfg.soundbarName=sel.options[sel.selectedIndex].text.replace(" 🔊",""); save("cfg",cfg); toast("Zapisano soundbar: "+cfg.soundbarName); askSoundbar(); });
 $("sbBt").addEventListener("click",function(){ if(APP) Android.openBluetoothSettings(); });
+$("geoQ").addEventListener("focus",function(){ var p=document.querySelector("#settings .panel"); p.scrollTop+=this.getBoundingClientRect().top-p.getBoundingClientRect().top-60; });
+$("geoQ").addEventListener("keydown",function(e){ if(e.keyCode===13) $("geoBtn").click(); });
 $("geoBtn").addEventListener("click",function(){
   var q=$("geoQ").value.trim(); if(!q) return; $("geoRes").innerHTML='<div class="muted">Szukam…</div>';
   getJSON("https://geocoding-api.open-meteo.com/v1/search?count=8&language=pl&format=json&name="+encodeURIComponent(q),function(err,j){
@@ -1017,16 +1190,147 @@ $("geoBtn").addEventListener("click",function(){
 $("evList").addEventListener("click",function(ev){ var id=ev.target.getAttribute&&ev.target.getAttribute("data-id"); if(!id) return;
   events=events.filter(function(e){return String(e.id)!==id;}); save("events",events); renderEvList(); renderCal(); renderUpcoming(); });
 
+/* ---------- minutnik ---------- */
+var tmEnd=load("tmEnd",0), ringing=false, actx=null, beepT=null;
+if(tmEnd && Date.now()-tmEnd>600000){ tmEnd=0; save("tmEnd",0); }
+function mmss(ms){ var t=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(t/3600), m=Math.floor(t%3600/60); return (h?h+":":"")+pad(m)+":"+pad(t%60); }
+function drawTimer(){ var left=tmEnd?tmEnd-Date.now():0; $("tmBig").textContent=mmss(left);
+  $("btnTmT").textContent=tmEnd?mmss(left):"Minutnik"; $("btnTm").className="qb"+(tmEnd?" on":""); }
+function tickTimer(){ if(!tmEnd) return; drawTimer(); if(!ringing && Date.now()>=tmEnd) ring(); }
+function beep(){ if(!actx) return; for(var i=0;i<3;i++){ var o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+i*0.22;
+  o.type="triangle"; o.frequency.value=i===2?1175:880; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.7,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.21); } }
+function audioReady(){ try{ var A=window.AudioContext||window.webkitAudioContext; if(!actx&&A) actx=new A(); if(actx&&actx.resume) actx.resume(); }catch(e){} }
+function ring(){ ringing=true; audioReady(); if(audio) audio.volume=cfg.volume/100*0.2;
+  $("night").style.display="none"; brightness(-1);
+  $("timer").className="ring"; $("tmTitle").textContent="Czas minął!"; $("tmGrid").style.display="none"; $("tmStop").style.display="none"; $("tmClose").textContent="Wyłącz";
+  $("timer").style.display="flex"; beep(); var n=0; beepT=setInterval(function(){ if(++n>90) endTimer(); else beep(); },1300); }
+function endTimer(){ clearInterval(beepT); ringing=false; tmEnd=0; save("tmEnd",0); if(audio) audio.volume=cfg.volume/100;
+  $("timer").className=""; $("tmTitle").textContent="Minutnik"; $("tmGrid").style.display=""; $("tmStop").style.display=""; $("tmClose").textContent="Gotowe"; drawTimer(); busy(); }
+function closeTimer(){ if(ringing) endTimer(); $("timer").style.display="none"; wakeUntil=Date.now()+60000; }
+$("btnTm").addEventListener("click",function(){ audioReady(); drawTimer(); $("timer").style.display="flex"; });
+$("tmGrid").addEventListener("click",function(e){ var m=+e.target.getAttribute("data-m"); if(!m) return; audioReady();
+  tmEnd=(tmEnd||Date.now())+m*60000; save("tmEnd",tmEnd); drawTimer(); busy(); });
+$("tmStop").addEventListener("click",endTimer);
+$("tmClose").addEventListener("click",closeTimer);
+$("timer").addEventListener("click",function(e){ if(e.target.id==="timer") closeTimer(); });
+
+/* przycisk Wstecz w tablecie: zamyka okno albo wraca na Start */
+window.onBack=function(){ if($("timer").style.display==="flex") closeTimer(); else if($("settings").style.display==="flex") closeSettings(); else go(0); };
+window.onAppResume=function(){ askSoundbar(); if(lastW&&lastW.current&&Date.now()-new Date(lastW.current.time+":00").getTime()>1800000) loadWeather(); };
+
+/* ---------- żywy domek ---------- */
+function hello(now){
+  var y=now.getFullYear(), k=ymd(now), md=k.slice(5), h=now.getHours(), E=easter(y);
+  if(md==="12-24"||md==="12-25"||md==="12-26"||k===ymd(E)||k===ymd(addDays(E,1))) return "Wesołych Świąt!";
+  if(md==="12-31"||md==="01-01") return "Szczęśliwego Nowego Roku!";
+  return h<4||h>=22?"Dobranoc":(h<18?"Dzień dobry":"Dobry wieczór");
+}
+function wheel(x,y,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2b2e31"/><g class="wh" style="transform-origin:'+x+'px '+y+'px"><circle cx="'+x+'" cy="'+y+'" r="'+(r*.58)+'" fill="#f1e3bd"/><path d="M'+(x-r*.5)+' '+y+'h'+r+'M'+x+' '+(y-r*.5)+'v'+r+'" stroke="#a78d52" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.2)+'" fill="#7c6637"/></g>'; }
+function tractorHtml(dark){
+  var phase=(Date.now()/1000)%34;
+  return '<div id="tractor" style="animation-delay:-'+phase.toFixed(1)+'s"><svg viewBox="0 0 134 62" xmlns="http://www.w3.org/2000/svg">'+
+    (dark?'<path d="M131 32 L190 20 V58 Z" fill="#ffe9a0" opacity=".4"/>':'')+
+    '<circle cx="16" cy="27" r="12" fill="#e2bb5a" stroke="#b98d34" stroke-width="1.500"/><circle cx="38" cy="27" r="12" fill="#e2bb5a" stroke="#b98d34" stroke-width="1.500"/><path d="M16 20a7 7 0 107 7M38 20a7 7 0 107 7" fill="none" stroke="#b98d34" stroke-width="1.500"/>'+
+    '<path d="M0 39h54v6H0zM54 41h16v3H54z" fill="#7a4a2f"/>'+wheel(27,50,9)+
+    '<path d="M70 12h27l5 20h-34z" fill="'+(dark?"#ffe3a0":"#cfe8f2")+'" stroke="#a8281f" stroke-width="3" stroke-linejoin="round"/><rect x="66" y="8" width="35" height="5" rx="2.500" fill="#a8281f"/>'+
+    '<circle cx="84" cy="21" r="4.500" fill="#f0c39a"/><path d="M78.500 18.500q5.500-6 11 0z" fill="#3f6f9c"/><path d="M79 32q0-6 5-6t5 6z" fill="#3f6f9c"/>'+
+    '<path d="M66 31h36l27 3q3 1 3 4v11H66z" fill="#cf3a2c"/><path d="M106 38h20M106 42h20" stroke="#8f2018" stroke-width="1.800"/><rect x="112" y="16" width="4" height="18" rx="1.500" fill="#4a4f53"/><circle cx="131" cy="38" r="2.400" fill="#ffe28a"/>'+
+    '<path d="M63 40a17 17 0 0134 0z" fill="#a8281f"/>'+wheel(80,45,16)+wheel(119,51,10)+'</svg></div>';
+}
+function cowHtml(dark,late,snowy){
+  var w=dark?"#cfd3dc":"#fffdf8", b="#2d2a2b", pk="#eeb1a6";
+  return '<svg id="front" viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><g id="cow">'+
+    '<ellipse cx="102" cy="250" rx="46" ry="4" fill="#000" opacity=".14"/>'+
+    '<g class="ctail"><path d="M139 199q10 8 6 27" fill="none" stroke="'+w+'" stroke-width="3.500" stroke-linecap="round"/><path d="M145 224q6 6 0 13q-6-6 0-13z" fill="'+b+'"/></g>'+
+    '<g fill="'+w+'"><rect x="72" y="224" width="9" height="25" rx="3"/><rect x="85" y="224" width="9" height="25" rx="3"/><rect x="114" y="224" width="9" height="25" rx="3"/><rect x="128" y="224" width="9" height="25" rx="3"/></g><g fill="'+b+'"><rect x="72" y="244" width="9" height="6" rx="1.500"/><rect x="85" y="244" width="9" height="6" rx="1.500"/><rect x="114" y="244" width="9" height="6" rx="1.500"/><rect x="128" y="244" width="9" height="6" rx="1.500"/></g>'+
+    '<path d="M103 228q9 12 18 0z" fill="'+pk+'"/><path d="M107 232v5M116 232v5" stroke="'+pk+'" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M66 208q0-16 16-16h44q16 0 16 16v8q0 16-16 16H82q-16 0-16-16z" fill="'+w+'"/>'+
+    '<path d="M92 192h22q4 14-7 19q-14 3-17-8q-1-7 2-11zM130 192.500q12 3 12 15.500v8q-12 1-14-9q-1-9 2-14.500zM72 222q9-7 16 1q3 6 0 9h-6q-8 0-10-10z" fill="'+b+'"/>'+
+    '<g class="chead"><path d="M58 193q10-2 18 8l-2 18q-12 0-18-10z" fill="'+w+'"/><path d="M45 184q-5-4-3-10M63 184q5-4 3-10" stroke="#d9c79a" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M42 189q-11-3-13 4q7 6 14 2zM66 189q11-3 13 4q-7 6-14 2z" fill="'+b+'"/>'+
+    '<path d="M41 192q0-10 13-10t13 10l-2 19q-2 6-11 6t-11-6z" fill="'+w+'"/><path d="M55 182q12 0 12 10l-1 10q-9 1-11-6z" fill="'+b+'"/><ellipse cx="54" cy="212" rx="13" ry="8" fill="'+pk+'"/><circle cx="49.500" cy="211" r="1.700" fill="#a8665c"/><circle cx="58.500" cy="211" r="1.700" fill="#a8665c"/>'+
+    (late?'<path d="M45 198h5M58 198h5" stroke="'+b+'" stroke-width="2" stroke-linecap="round"/>':'<circle cx="47.500" cy="197" r="2.400" fill="'+b+'"/><circle cx="60.500" cy="197" r="3.600" fill="#fff"/><circle cx="60.500" cy="197" r="2.400" fill="'+b+'"/>')+
+    '<path d="M62 219q6 3 11 0" stroke="#b5432e" stroke-width="3" fill="none"/><path d="M64 221h7l1.500 8h-10z" fill="#f0ad2e"/></g>'+
+    (late?'<g fill="#fff" font-family="Nunito,sans-serif" font-weight="700"><text x="74" y="178" font-size="13">z</text><text x="84" y="166" font-size="17">z</text><text x="97" y="152" font-size="21">Z</text></g>':
+      (snowy?'':'<g fill="#f4d35e"><circle cx="38" cy="250" r="2.500"/><circle cx="156" cy="246" r="2.500"/></g><g fill="#fff"><circle cx="166" cy="253" r="2.500"/><circle cx="64" cy="255" r="2.500"/></g>'))+'</g></svg>';
+}
+function synth(freqs,len,cut,vol){ audioReady(); if(!actx) return; try{ var o=actx.createOscillator(), f=actx.createBiquadFilter(), g=actx.createGain(), t=actx.currentTime+0.02;
+  o.type="sawtooth"; f.type="lowpass"; f.frequency.setValueAtTime(cut*0.5,t); f.frequency.linearRampToValueAtTime(cut,t+len*0.35); f.frequency.linearRampToValueAtTime(cut*0.45,t+len);
+  o.frequency.setValueAtTime(freqs[0],t); for(var i=1;i<freqs.length;i++) o.frequency.linearRampToValueAtTime(freqs[i],t+len*i/(freqs.length-1));
+  g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.12); g.gain.setValueAtTime(vol,t+len*0.7); g.gain.linearRampToValueAtTime(0.0001,t+len);
+  o.connect(f); f.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+0.05); }catch(e){} }
+function moo(){ synth([115,165,158,150,98],1.5,750,0.5); var c=$("front"); c.setAttribute("class","moo"); setTimeout(function(){ if(c) c.setAttribute("class",""); },1600);
+  var M=["Muuu! 🐄","Muuu… masz trochę kukurydzy?","Muuu! Pamiętaj o dojeniu!","Muuu… dobrej trawy nigdy za wiele!"]; toast(M[Math.floor(Math.random()*M.length)]); }
+function engine(){ var f=[]; for(var i=0;i<24;i++) f.push(i%2?62:38); synth(f,1.8,420,0.4); }
+function renderScene(){
+  var box=$("scene"), now=new Date(), nowM=now.getHours()*60+now.getMinutes(), rise=390, set=1170, code=1, temp=12, snowy=false, i;
+  function mins(t){ return +t.slice(11,13)*60 + +t.slice(14,16); }
+  if(lastW&&lastW.hourly){ var H=lastW.hourly, D=lastW.daily, hi=hourIndex(H);
+    if(hi>=0){ var di=dayIndex(D), fresh=lastW.current&&Date.now()-new Date(lastW.current.time+":00").getTime()<7200000;
+      rise=mins(D.sunrise[di]); set=mins(D.sunset[di]); code=fresh?lastW.current.weather_code:H.weather_code[hi]; temp=fresh?lastW.current.temperature_2m:H.temperature_2m[hi];
+      for(i=Math.max(0,hi-20);i<=hi;i++){ var cc=H.weather_code[i]; if(((cc>=71&&cc<=77)||cc===85||cc===86)&&temp<2) snowy=true; } } }
+  var it=cfg.theme==="it", dusk=Math.abs(nowM-rise)<40||Math.abs(nowM-set)<40, day=nowM>rise&&nowM<set, dark=!day;
+  var snow=(code>=71&&code<=77)||code===85||code===86, rain=(code>=51&&code<=67)||(code>=80&&code<=82)||code>=95, fog=code===45||code===48, grey=code===3||rain||snow||fog;
+  var sky= it?["#07110d","#0b1b15"] : dusk?["#6f7fb5","#f3b48a"] : dark?["#111b36","#34406a"] : grey?["#93a7b8","#d3dbe0"] : ["#6fb4e6","#d3ecf8"];
+  var g1=it?"#0c1a16":(snowy?(dark?"#8797bb":"#e3ebf2"):(dark?"#2f4a45":"#93b873")), g2=it?"#0e211a":(snowy?(dark?"#a9b7d4":"#f7fafc"):(dark?"#26403a":"#78a35c"));
+  var st=it?' stroke="#39ff88" stroke-width="1.6"':'', wall=it?"#0b1712":(dark&&!dusk?"#b9a58e":"#f6ead6"), roof=it?"#0f2a1e":(dark&&!dusk?"#7d3f2b":"#c0603a"), win=(dark||dusk)?"#ffd36b":(it?"#0f2a2f":"#a9d2ea"), wood=it?"#0f2a1e":"#7a4a2f", pine=it?"#0f2a1e":(dark?"#234b3d":"#3f7a55");
+  var s='<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs><rect x="-200" width="760" height="260" fill="url(#skyG)"/>';
+  if(dark&&!grey){ var S=[[30,60],[70,95],[118,52],[160,84],[205,40],[248,70],[292,46],[330,92],[95,125],[318,130]]; for(i=0;i<S.length;i++) s+='<circle cx="'+S[i][0]+'" cy="'+S[i][1]+'" r="'+(i%3?1.3:2)+'" fill="#fff" opacity=".8"/>'; }
+  // słońce / księżyc wędruje po niebie
+  var p=day?(nowM-rise)/(set-rise):((nowM-set+1440)%1440)/((rise-set+1440)%1440||1), sx=40+280*p, sy=128-76*Math.sin(Math.PI*p);
+  if(!grey) s+= day?'<circle cx="'+sx+'" cy="'+sy+'" r="27" fill="#ffd76a" opacity=".28"/><circle cx="'+sx+'" cy="'+sy+'" r="17" fill="#ffc83d"/>'
+                   :'<circle cx="'+sx+'" cy="'+sy+'" r="14" fill="#f4eed2"/><circle cx="'+(sx-4)+'" cy="'+(sy-3)+'" r="2.6" fill="#ddd3ac"/><circle cx="'+(sx+5)+'" cy="'+(sy+4)+'" r="2" fill="#ddd3ac"/>';
+  s+='<path d="M-200 196 Q-60 150 60 184 T250 176 T560 190 V260 H-200Z" fill="'+g1+'"'+st+'/>';
+  if(cfg.theme==="sky") s+='<g transform="translate(262 74) rotate(-8)"><path d="M-44 0 L-4 -3 L6 -5 L44 0 L6 2 L-2 4 Z" fill="#fff"/><path d="M-4 -1 L30 9 L36 2 L38 3 L36 12 L4 6Z" fill="#fff"/><path d="M-44 0l9 -1v2z M44 0l-9 -1v2z" fill="#e6492b"/></g>';
+  function tree(x,y,k){ var t='<g transform="translate('+x+' '+y+') scale('+k+')"><rect x="-4" y="-8" width="8" height="12" fill="'+wood+'"/><path d="M0 -78 L18 -50 H10 L26 -28 H15 L32 -6 H-32 L-15 -28 H-26 L-10 -50 H-18Z" fill="'+pine+'"'+st+' stroke-linejoin="round"/>';
+    if(snowy&&!it) t+='<path d="M0 -78 L18 -50 Q8 -57 0 -51 Q-8 -57 -18 -50Z M-26 -28 L-12 -47 Q0 -38 12 -47 L26 -28 Q10 -36 0 -29 Q-10 -36 -26 -28Z" fill="#fff" opacity=".92"/>';
+    var md=ymd(now).slice(5); if(k>1&&(md>="12-06"||md<="01-06")){ var B=[[0,-58,"#ffd36b"],[-9,-40,"#ff6b5e"],[8,-36,"#6fd0ff"],[-14,-18,"#ffd36b"],[2,-20,"#ff6b5e"],[17,-14,"#8be38b"],[-22,-10,"#6fd0ff"]]; for(var b=0;b<B.length;b++) t+='<circle cx="'+B[b][0]+'" cy="'+B[b][1]+'" r="2.8" fill="'+B[b][2]+'"/>'; t+='<path d="M0 -88l2.6 6 6.4.6-4.9 4.2 1.5 6.2L0 -74.300l-5.600 3.300 1.500-6.200-4.900-4.200 6.400-.6z" fill="#ffd36b"/>'; }
+    return t+'</g>'; }
+  var farm=cfg.theme==="farm", late=now.getHours()>=21||now.getHours()<5, mon=now.getMonth();
+  if(farm&&!snowy){ g2=dark?"#33502f":(mon===6||mon===7?"#dcb552":(mon>=9||mon<2?"#a59a62":"#86ad55")); }
+  s+=farm?tree(44,200,.62)+tree(66,204,.5):tree(52,212,.8)+tree(318,206,.72);
+  s+='<path d="M-200 222 Q0 196 170 212 T560 206 V260 H-200Z" fill="'+g2+'"'+st+'/>';
+  if(farm){
+    for(i=0;i<7;i++) s+='<path d="M'+(170+(i-3)*16)+' 214 L'+(170+(i-3)*74)+' 262" stroke="#000" stroke-opacity=".08" stroke-width="3"/>';
+    // silos, obora
+    s+='<rect x="292" y="112" width="24" height="98" fill="'+(dark?"#8490a0":"#cdd6dc")+'"/><path d="M292 113a12 13 0 0124 0z" fill="'+(snowy?"#fff":(dark?"#66727f":"#9fb0ba"))+'"/><path d="M292 134h24M292 156h24M292 178h24" stroke="#000" stroke-opacity=".12" stroke-width="2"/>';
+    s+='<path d="M186 210 V158 L200 134 L236 114 L272 134 L286 158 V210Z" fill="'+(dark&&!dusk?"#7a3b2c":"#b5503a")+'"/><path d="M178 163 L195 131 L236 107 L277 131 L294 163 L285 164 L271 137 L236 117 L201 137 L187 164Z" fill="'+(snowy?"#fff":(dark?"#2d3b33":"#4a5d50"))+'"/>';
+    s+='<rect x="214" y="168" width="44" height="42" fill="'+(dark?"#5c2c20":"#8e3b29")+'" stroke="#f7eedd" stroke-width="2.500"/><path d="M214 168l44 42M258 168l-44 42M236 168v42" stroke="#f7eedd" stroke-width="2.500"/><rect x="227" y="136" width="18" height="16" rx="2" fill="'+(dark||dusk?"#ffd36b":"#5b3527")+'" stroke="#f7eedd" stroke-width="2.500"/>';
+    s+='<rect x="194" y="174" width="13" height="13" fill="'+win+'" stroke="#f7eedd" stroke-width="2"/><rect x="265" y="174" width="13" height="13" fill="'+win+'" stroke="#f7eedd" stroke-width="2"/>';
+    if(mon>=5&&mon<=8) s+='<g fill="#e2bb5a" stroke="#b98d34" stroke-width="1.500"><circle cx="150" cy="204" r="9"/><circle cx="166" cy="206" r="9"/></g><path d="M150 199a5 5 0 105 5M166 201a5 5 0 105 5" fill="none" stroke="#b98d34" stroke-width="1.500"/>';
+  } else {
+  // dom
+  s+='<rect x="212" y="112" width="15" height="34" fill="'+(it?"#0b1712":"#a5523a")+'"'+st+'/>'+(snowy&&!it?'<rect x="209" y="108" width="21" height="7" rx="3.500" fill="#fff"/>':'');
+  s+='<rect x="132" y="158" width="108" height="66" rx="3" fill="'+wall+'"'+st+'/><path d="M118 163 L186 108 L254 163 Q256 169 248 169 H124 Q116 169 118 163Z" fill="'+(snowy&&!it?"#fff":roof)+'"'+st+'/>';
+  if(snowy&&!it) s+='<path d="M124 169 Q116 169 119 162 Q130 170 142 163 Q156 171 170 163 Q186 172 202 163 Q216 171 230 163 Q242 170 253 162 Q256 169 248 169Z" fill="'+roof+'"/>';
+  s+='<rect x="174" y="184" width="24" height="40" rx="3" fill="'+wood+'"'+st+'/><circle cx="193" cy="205" r="1.800" fill="#ffd36b"/>';
+  function wd(x){ return (win==="#ffd36b"?'<rect x="'+(x-5)+'" y="177" width="34" height="32" rx="6" fill="#ffd36b" opacity=".28"/>':'')+'<rect x="'+x+'" y="182" width="24" height="22" rx="2" fill="'+win+'" stroke="'+(it?"#39ff88":"#fff")+'" stroke-width="2"/><path d="M'+(x+12)+' 182v22M'+x+' 193h24" stroke="'+(it?"#39ff88":"#fff")+'" stroke-width="1.600"/>'; }
+  s+=wd(142)+wd(206)+tree(98,236,1.05);
+  s+='<path d="M176 224h20l16 36h-58z" fill="'+(it?"#0b1712":(snowy?"#d9e2ec":"#d9c3a0"))+'" opacity="'+(dark?".6":"1")+'"/>';
+  }
+  var html='<svg class="bg" viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">'+s+'</svg><div id="hello">'+hello(now)+'</div>';
+  if(farm) html+=(late?"":tractorHtml(dark))+cowHtml(dark,late,snowy);
+  // ruch: chmury, opady, dym, mgła
+  var nc=grey?3:(code===0?0:2);
+  for(i=0;i<nc;i++) html+='<div class="fx cl'+(dark?" nt":(rain?" dk":""))+'" style="left:0;top:'+(6+i*4.500)+'vh;animation-delay:-'+(i*24+12)+'s"></div>';
+  if(rain||snow){ var n=rain?(code===51||code===61||code===80?9:16):16; for(i=0;i<n;i++) html+='<div class="fx '+(rain?"rain":"snow")+'" style="left:'+((i*37)%100+3)+'%;animation-delay:-'+((i*0.61)%(rain?0.95:7)).toFixed(2)+'s"></div>'; }
+  if(fog) for(i=0;i<3;i++) html+='<div class="fx fog" style="bottom:'+(2+i*5)+'vh;animation-delay:-'+(i*5)+'s"></div>';
+  box.innerHTML=html;
+  if(farm){ var tk=Math.max(box.clientWidth/360,box.clientHeight/260), tr=$("tractor"); if(tr){ tr.style.width=134*tk+"px"; tr.style.height=62*tk+"px"; tr.style.bottom=26*tk+"px"; tr.onclick=function(){ toast("Pyr, pyr, pyr… 🚜"); engine(); }; } $("cow").onclick=moo; }
+  if(temp<12&&!farm){ var sv=box.querySelector("svg"), kx=Math.max(box.clientWidth/360,box.clientHeight/260), px=box.clientWidth/2+(219-180)*kx-6, py=(260-108)*kx;
+    for(i=0;i<3;i++){ var sm=document.createElement("div"); sm.className="fx smoke"; sm.style.left=px+"px"; sm.style.bottom=py+"px"; sm.style.animationDelay="-"+(i*2)+"s"; box.appendChild(sm); } }
+}
+
 /* ---------- start ---------- */
 uiIcons();
 applyTheme(cfg.theme);
 renderShop(); updRadioUI(); showTab(favs.length?"fav":"top");
 if(station) setState("Ostatnio: dotknij ▶, aby włączyć");
-tick(); setInterval(tick,1000);
+drawTimer(); tick(); setInterval(tick,1000); askSoundbar(); busy();
 loadWeather(); loadAir();
 setInterval(loadWeather,15*60000); setInterval(loadAir,30*60000); setInterval(renderMoon,60*60000);
-window.addEventListener("resize",function(){ if(cur===1) renderChart(); });
-setInterval(function(){ var n=new Date(); if(n.getHours()===3&&n.getMinutes()===30&&n.getSeconds()<2&&!playing) location.reload(); },1000);
+window.addEventListener("resize",function(){ if(cur===1) renderChart(); renderScene(); });
+setInterval(function(){ var n=new Date(); if(n.getHours()===3&&n.getMinutes()===30&&n.getSeconds()===0&&!playing&&!tmEnd) location.reload(); },1000);
 poke();
 })();
 </script>
