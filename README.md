@@ -1,7 +1,7 @@
 # Dashboard Domowy
 
 Aplikacja na tablet Lenovo TB-X104L (Android 8.1): pełnoekranowy domowy dashboard
-(4 ekrany: Start, Pogoda z wykresem i warunkami lotowymi, Kalendarz, Dom z listą zakupów, notatkami i radiem; 4 motywy: Comfy, IT, Szybowce, Gospodarstwo) z przyciskami
+(4 ekrany: Start, Pogoda z wykresem i warunkami lotowymi, Kalendarz, Dom z listą zakupów, notatkami i radiem; 12 motywów: Comfy, IT, Szybowce, Gospodarstwo oraz moduły Leśny dom, Zielarka, Ogrodnik, Pszczelarz, Wędkarz, Kuchnia, Budowlaniec, Fotograf i niebo) z przyciskami
 **Soundbar** (łączenie Bluetooth jednym dotknięciem) i **YouTube**.
 Na Starcie jest też minutnik i żywy domek, który zmienia się z pogodą, porą dnia i świętami.
 
@@ -9,6 +9,7 @@ Na Starcie jest też minutnik i żywy domek, który zmienia się z pogodą, por�
 Najnowszy plik APK: zakładka **Releases** → `DashboardDomowy.apk`.
 
 ## Zmiany w dashboardzie
+Moduły (terminy, przepisy, sceny) są w `app/src/main/assets/moduly.js`, reszta w `dashboard.html`.
 Edytuj `app/src/main/assets/dashboard.html` – po każdym wypchnięciu zmian GitHub sam zbuduje nowe APK.
 Nowa wersja instaluje się „na wierzch”, ustawienia zostają.
 
