@@ -43,6 +43,10 @@ nav .plus .i{background:var(--acc);color:#fff;width:46px;height:46px;border-radi
 .racts button{border:none;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;background:var(--card2);color:var(--txt);min-height:48px;min-width:96px}
 .racts{margin-top:9px} .chips .chip{min-height:44px} .dchips button{min-height:46px}
 .racts button.g{background:#dcebd2;color:#24502c} .racts button.r{background:#f6dcd6;color:#9b2d1f} .racts button.b{background:#dbe6f2;color:#22466e}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}
+.phgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--card2)}
+.phbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px} .phbtns button{min-height:52px;font-size:16px;font-weight:700;border:none;border-radius:14px;background:var(--card2);color:var(--txt)}
+.phprev img{max-width:160px;border-radius:12px;margin-top:8px;display:block}
 .bigacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .bigacts button{border:none;border-radius:16px;padding:16px 10px;font-size:17px;font-weight:800;background:var(--card);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08);min-height:64px;display:flex;align-items:center;justify-content:center;gap:8px}
 .bigacts button .i{font-size:26px}
@@ -191,7 +195,7 @@ var db = load();
 function load(){
   var d=null; try{ d=JSON.parse(localStorage.getItem(DBKEY)); }catch(e){}
   d = d || {};
-  d.a = d.a || {}; d.e = d.e || {}; d.m = d.m || {}; d.pending = d.pending || {}; d.rev = d.rev || 0;
+  d.a = d.a || {}; d.e = d.e || {}; d.m = d.m || {}; d.f = d.f || {}; d.pending = d.pending || {}; d.rev = d.rev || 0;
   for(var pk in d.pending){ var pv=d.pending[pk]; if(pv && typeof pv==="object") d.pending[pk]=pv.updated||1; } // stary format kolejki
   d.cfg = d.cfg || {}; var C={server:"", farm:"Moje gospodarstwo", gest:283, dry:60, vwp:50, cycle:21, checkFrom:35, heiferMonths:15, clockOff:0};
   for(var k in C) if(d.cfg[k]===undefined) d.cfg[k]=C[k];
@@ -614,6 +618,10 @@ function renderCow(id){
     '</table><div style="font-size:12px;color:var(--mut);margin-top:6px">LKS – komórki somatyczne w tys./ml: do 200 dobrze, 200–400 uwaga, powyżej 400 zapalenie wymienia. Mocznik – norma ok. 150–300 mg/l.</div></div>';
   if(a.lact && a.lact.length) h+='<div class="card"><div class="ct">📊 Laktacje (wydajność 305-dniowa, PFHBiPM)</div><table class="tbl"><tr><th>Lakt.</th><th>Dni</th><th>Mleko kg</th><th>tł %</th><th>bi %</th></tr>'+
     a.lact.map(function(x){ return '<tr><td>'+x.lak+'</td><td>'+x.dni+'</td><td><b>'+x.kg+'</b></td><td>'+x.tl+'</td><td>'+x.bi+'</td></tr>'; }).join("")+'</table></div>';
+  var phs=photosOf(a.id);
+  h+='<div class="card"><div class="ct">📷 Zdjęcia'+(phs.length?' <span class="n">'+phs.length+'</span>':'')+'</div>'+
+    (phs.length?'<div class="phgrid">'+phs.map(function(f){ return '<img src="'+f.data+'" data-phview="'+f.id+'" alt="zdjęcie '+fd(f.date)+'">'; }).join("")+'</div>':'<div style="font-size:14px;color:var(--mut);margin-bottom:8px">Brak zdjęć. Dodaj zdjęcie – np. cielęcia po urodzeniu, wymienia, racicy.</div>')+
+    '<div class="phbtns"><button data-phadd="cam|'+a.id+'">📷 Zrób zdjęcie</button><button data-phadd="gal|'+a.id+'">🖼 Z galerii</button></div></div>';
   h+='<div class="card"><div class="ct">Historia <span style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:6px">– stuknij wpis, żeby poprawić</span></div><ul class="tl">';
   var ev=r.ev.slice().reverse();
   if(!ev.length) h+='<li class="empty">Brak zdarzeń</li>';
@@ -789,6 +797,7 @@ function openEventForm(list, type, ev){
       '<label class="f">Masa cielęcia (kg) *</label><input type="number" id="eCalfKg" inputmode="decimal" step="0.5" min="5" max="90" placeholder="np. 40" value="'+esc(e.calfKg||"")+'">'+
       '<div style="font-size:12px;color:var(--mut);margin-top:4px">Wymagane. Cielę HF waży zwykle 35–45 kg. Jeśli nie ważyłeś – wpisz szacunek (np. z miarki na obwód klatki).</div>'+
       '<label class="f">Kolczyk cielęcia (można dopisać później)</label><input type="text" id="eCalfEar" value="'+esc(e.calfEar||"")+'" placeholder="PL…">'+
+      (!ev?'<label class="f">Zdjęcie cielęcia (nieobowiązkowe)</label><div class="phbtns"><button type="button" id="eCam">📷 Zrób zdjęcie</button><button type="button" id="eGal">🖼 Z galerii</button></div><div class="phprev" id="ePhPrev"></div>':'')+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eHard" style="width:auto;margin-right:8px"'+(e.hard?" checked":"")+'> Poród trudny / z pomocą</label>'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eIrz" style="width:auto;margin-right:8px"'+(e.irz?" checked":"")+'> Zgłoszone do IRZplus</label>'+
       (!ev?'<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eAddCalf" checked style="width:auto;margin-right:8px"> Dodaj cielę do ewidencji (z numerem tymczasowym)'+(pred?' – matka i buhaj A2A2 → cielę prawdopodobnie A2A2':'')+'</label>':'');
@@ -826,7 +835,9 @@ function openEventForm(list, type, ev){
   h+='<label class="f">Uwagi</label><input type="text" id="eText" value="'+esc(e.text||"")+'">';
   if(ev) h+='<button class="btn red wide" id="eDel" style="margin-top:14px">🗑 Usuń ten wpis</button>';
   h+='<button class="btn wide big" id="eSave">Zapisz'+(multi?' ('+list.length+' szt.)':'')+'</button>';
-  openModal(h); bindTpl(type); if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex"); if($("eSem")) bindSeg("eSem"); if($("eTod")) bindSeg("eTod"); if($("eCSex2")) bindSeg("eCSex2");
+  openModal(h); bindTpl(type); calfPhoto=null;
+  if($("eCam")){ var setPh=function(d){ calfPhoto=d; $("ePhPrev").innerHTML='<img src="'+d+'"><div style="font-size:12px;color:var(--mut)">Zdjęcie zapisze się na karcie cielęcia</div>'; };
+    $("eCam").onclick=function(){ pickPhoto(true,setPh); }; $("eGal").onclick=function(){ pickPhoto(false,setPh); }; } if($("eRes")) bindSeg("eRes"); if($("eCSex")) bindSeg("eCSex"); if($("eSem")) bindSeg("eSem"); if($("eTod")) bindSeg("eTod"); if($("eCSex2")) bindSeg("eCSex2");
   if($("eTwin")) $("eTwin").onchange=function(){ $("twinBox").style.display=this.checked?"block":"none"; };
   if($("eDel")) $("eDel").onclick=function(){ ev.deleted=true; put("e",ev); closeModal(); render(); undoToast("Usunięto: "+ET[type].n+" "+fd(ev.date), function(){ ev.deleted=false; put("e",ev); render(); }); };
   var pregNeg={};
@@ -866,10 +877,11 @@ function openEventForm(list, type, ev){
         var ins=info(an).ev.filter(function(x){return x.type==="insem" && x.date<rec.date;}).pop();
         var calf={id:uid(), nr:firstFree(true), nrTmp:true, ear:rec.calfEar, name:"", born:rec.date, sex:rec.calfSex, mother:an.ear||"", father:ins?ins.bull||"":"", breed:an.breed||"",
           a2:"", birthKg:rec.calfKg||null, notes:(an.a2==="A2A2"&&ins&&ins.bullA2)?"Matka i ojciec A2A2 – prawdopodobnie A2A2 (potwierdź badaniem)":""};
-        put("a",calf);
+        put("a",calf); if(calfPhoto){ addPhoto(calf.id, rec.date, calfPhoto, "przy urodzeniu"); calfPhoto=null; }
         if($("eTwin") && $("eTwin").checked && segVal("eCSex2")!=="X"){ var c2={}; for(var kk in calf) c2[kk]=calf[kk]; c2.id=uid(); c2.ear=""; c2.sex=segVal("eCSex2"); c2.birthKg=rec.calfKg2||null; c2.nr=firstFree(true); c2.notes="bliźnię"+(calf.sex!==c2.sex?" różnopłciowe – sprawdź frymartynizm":""); put("a",c2); rec.twins=true; put("e",rec); }
       }
     });
+    if(type==="calving" && calfPhoto && list[0]){ addPhoto(list[0].id, date, calfPhoto, "cielę z wycielenia"); calfPhoto=null; }
     closeModal(); toast("Zapisano: "+ET[type].n+(multi?" · "+list.length+" szt.":"")); render(); scheduleAlerts();
   };
 }
@@ -1063,6 +1075,32 @@ function scheduleAlerts(){ clearTimeout(alertT); alertT=setTimeout(function(){
   var N=alertCfg(); try{ Android.scheduleAlerts(N.on?JSON.stringify(computeAlerts()):"[]"); }catch(e){} }, 2000); }
 window.openCow=function(id){ if(db.a[id]){ closeModal(); stack=["today"]; view="cow:"+id; render(); } };
 
+/* ---------- ZDJĘCIA ---------- */
+var calfPhoto=null;
+function photosOf(aid){ var L=[]; for(var k in (db.f||{})){ var f=db.f[k]; if(!f.deleted && f.aid===aid && f.data) L.push(f); } return L.sort(function(x,y){ return x.date<y.date?1:-1; }); }
+function addPhoto(aid, date, data, note){ db.f=db.f||{}; var f={id:uid(), aid:aid, date:date||today(), data:data, note:note||""}; put("f",f); return f; }
+function pickPhoto(cam, cb){
+  var inp=document.createElement("input"); inp.type="file"; inp.accept="image/*"; if(cam) inp.setAttribute("capture","environment");
+  inp.style.display="none"; document.body.appendChild(inp);
+  inp.onchange=function(){ var file=inp.files&&inp.files[0]; document.body.removeChild(inp); if(!file) return;
+    var rd=new FileReader(); rd.onload=function(){ var img=new Image(); img.onload=function(){
+        var M=720, w=img.naturalWidth, h=img.naturalHeight, sc=Math.min(1, M/Math.max(w,h)), c=document.createElement("canvas");
+        c.width=Math.round(w*sc); c.height=Math.round(h*sc); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        var d=c.toDataURL("image/jpeg",0.68); cb(d); };
+      img.onerror=function(){ toast("Nie udało się odczytać zdjęcia"); }; img.src=rd.result; };
+    rd.readAsDataURL(file); };
+  inp.click();
+}
+document.addEventListener("click", function(ev){
+  var t=ev.target.closest ? ev.target.closest("[data-phadd],[data-phview]") : null; if(!t) return; ev.stopPropagation();
+  if(t.hasAttribute("data-phadd")){ var p=t.getAttribute("data-phadd").split("|");
+    pickPhoto(p[0]==="cam", function(d){ addPhoto(p[1], today(), d, ""); toast("Zdjęcie dodane"); render(); }); return; }
+  var f=db.f[t.getAttribute("data-phview")]; if(!f) return;
+  openModal('<img src="'+f.data+'" style="width:100%;border-radius:14px;display:block"><div style="font-size:14px;color:var(--mut);margin:8px 0">'+fd(f.date)+(f.note?" · "+esc(f.note):"")+'</div><div class="two"><button class="btn sec" id="phClose" style="margin-top:0">Zamknij</button><button class="btn" id="phDel" style="margin-top:0;background:var(--red)">Usuń zdjęcie</button></div>');
+  $("phClose").onclick=closeModal;
+  $("phDel").onclick=function(){ if(!confirm("Usunąć to zdjęcie?")) return; f.deleted=true; f.data=""; put("f",f); closeModal(); render(); toast("Usunięto zdjęcie"); };
+}, true);
+
 /* ---------- STRES CIEPLNY (THI) ---------- */
 function thiData(){ try{ var d=JSON.parse(localStorage.getItem("stado_thi")||"null"); return d && d.day===today() ? d : null; }catch(e){ return null; } }
 function loadTHI(force){
@@ -1217,7 +1255,7 @@ function exportCsv(){
   animals(true).map(info).forEach(function(r){ var a=r.a; rows.push([a.nr||"",a.nrTmp?"tak":"",a.ear,a.name,a.born,a.sex==="M"?"M":"F",a.breed,a.mother,a.father,a.a2,r.status,r.lastCalv||"",r.dim!==undefined?r.dim:"",r.preg,r.expCalv||"",r.semen?SEMEN[r.semen].n:"",r.wMilk?r.wMilk.until:"",r.lastMilk?r.lastMilk.kg:""]); });
   saveOut("stado_"+today()+".csv", rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n"), "text/csv");
 }
-function exportJson(){ saveOut("stado_kopia_"+today()+".json", JSON.stringify({app:"stado",v:2,a:db.a,e:db.e,m:db.m,cfg:db.cfg}), "application/json"); }
+function exportJson(){ saveOut("stado_kopia_"+today()+".json", JSON.stringify({app:"stado",v:2,a:db.a,e:db.e,m:db.m,f:db.f,cfg:db.cfg}), "application/json"); }
 function parseCsv(t){
   t=t.replace(/^\ufeff/,""); var first=t.split(/\r?\n/)[0], sep=(first.split(";").length>=first.split(",").length)?";":(first.indexOf("\t")>=0?"\t":",");
   var rows=[], row=[], cur="", q=false;
@@ -1238,7 +1276,7 @@ function importText(text, name){
     try{ var j=JSON.parse(text); if(j.app!=="stado") throw 0;
       if(!confirm("Wczytać kopię zapasową? Rekordy z pliku zostaną dodane lub zastąpią starsze.")) return;
       var force=confirm("Czy przywrócić też to, co usunięto PO wykonaniu tej kopii?\n\nOK = przywróć dokładnie stan z kopii\nAnuluj = tylko dodaj brakujące i nowsze");
-      var n=0; ["a","e","m"].forEach(function(k){ db[k]=db[k]||{}; for(var id in (j[k]||{})){ var rec=j[k][id]; var ex=db[k][id];
+      var n=0; ["a","e","m","f"].forEach(function(k){ db[k]=db[k]||{}; for(var id in (j[k]||{})){ var rec=j[k][id]; var ex=db[k][id];
         if(force || !ex || (rec.updated||0)>(ex.updated||0)){ if(force) rec.updated=nowMs()+n; db[k][id]=rec; db.pending[k+":"+id]=rec.updated; n++; } } });
       if(j.e) for(var id2 in j.e){ if(j.e[id2].type==="milk") {} }
       migrateMilk(); bump(); persist(); scheduleSync(500); toast("Wczytano "+n+" rekordów"); render(); }catch(e){ toast("To nie jest kopia aplikacji Stado"); }
@@ -1315,15 +1353,15 @@ function xhr(method, path, body, cb){
   x.send(body?JSON.stringify(body):null);
 }
 function scheduleSync(ms){ clearTimeout(syncT); syncT=setTimeout(function(){ sync(false); }, ms||1000); }
-function markAllPending(){ ["a","e","m"].forEach(function(k){ for(var id in db[k]) db.pending[k+":"+id]=db[k][id].updated||1; }); }
+function markAllPending(){ ["a","e","m","f"].forEach(function(k){ for(var id in db[k]) db.pending[k+":"+id]=db[k][id].updated||1; }); }
 function sync(manual){
   var pend=Object.keys(db.pending).length;
   if(!db.cfg.server){ setSync("off", pend?pend+" zmian lokalnie":"lokalnie"); if(manual) toast("Najpierw wpisz adres serwera"); return; }
   if(syncing) return; syncing=true; setSync("off","synchronizuję…");
-  var changes=[], sent={}, cnt=0;
+  var changes=[], sent={}, cnt=0, bytes=0;
   for(var k in db.pending){ var kind=k.charAt(0), id=k.slice(2), rec=db[kind]&&db[kind][id];
     if(!rec){ delete db.pending[k]; continue; }
-    if(cnt>=1500) break; changes.push({k:kind, r:rec}); sent[k]=rec.updated; cnt++; }
+    if(cnt>=1500 || (bytes>2500000 && cnt>0)) break; changes.push({k:kind, r:rec}); sent[k]=rec.updated; cnt++; bytes+=(rec.data?rec.data.length:200); }
   var t0=Date.now();
   xhr("POST","/api/sync",{since:db.rev, dbId:db.dbId||"", changes:changes},function(err,j){
     syncing=false;

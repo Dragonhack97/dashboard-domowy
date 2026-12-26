@@ -33,13 +33,13 @@ def wczytaj():
         try:
             with open(PLIK, "r", encoding="utf-8") as f:
                 d = json.load(f)
-                d.setdefault("rev", 0); d.setdefault("a", {}); d.setdefault("e", {}); d.setdefault("m", {})
+                d.setdefault("rev", 0); d.setdefault("a", {}); d.setdefault("e", {}); d.setdefault("m", {}); d.setdefault("f", {})
                 d.setdefault("dbId", uuid.uuid4().hex[:12])
                 return d
         except Exception as ex:
             print("!! Nie mogę odczytać bazy:", ex)
             shutil.copy(PLIK, PLIK + ".uszkodzony-" + str(int(time.time())))
-    return {"rev": 0, "a": {}, "e": {}, "m": {}, "dbId": uuid.uuid4().hex[:12]}
+    return {"rev": 0, "a": {}, "e": {}, "m": {}, "f": {}, "dbId": uuid.uuid4().hex[:12]}
 
 dane = wczytaj()
 
@@ -113,7 +113,7 @@ class H(BaseHTTPRequestHandler):
             zmienione = 0
             for ch in req.get("changes", []):
                 k, r = ch.get("k"), ch.get("r")
-                if k not in ("a", "e", "m") or not isinstance(r, dict) or "id" not in r:
+                if k not in ("a", "e", "m", "f") or not isinstance(r, dict) or "id" not in r:
                     continue
                 ist = dane[k].get(r["id"])
                 if ist is None or (r.get("updated") or 0) >= (ist.get("updated") or 0):
@@ -125,8 +125,8 @@ class H(BaseHTTPRequestHandler):
                 zapisz()
                 print(time.strftime("%H:%M:%S"), "zapisano zmian:", zmienione, "od", self.client_address[0])
             out = []
-            for k in ("a", "e", "m"):
-                for r in dane[k].values():
+            for k in ("a", "e", "m", "f"):
+                for r in dane.get(k, {}).values():
                     if (r.get("_rev") or 0) > since:
                         out.append({"k": k, "r": r})
             self._json({"rev": dane["rev"], "dbId": dane["dbId"], "now": int(time.time()*1000), "changes": out})

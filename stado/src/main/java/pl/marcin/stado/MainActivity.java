@@ -28,6 +28,8 @@ import java.io.OutputStreamWriter;
 public class MainActivity extends Activity {
 
     private static final int REQ_FILE = 11;
+    private static final int REQ_CAM = 12;
+    private File camFile;
     private static final int REQ_PERM = 12;
     private WebView web;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -67,12 +69,27 @@ public class MainActivity extends Activity {
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (fileCb != null) fileCb.onReceiveValue(null);
-                fileCb = cb;
+                fileCb = cb; camFile = null;
+                String[] acc = p.getAcceptTypes();
+                boolean img = acc != null && acc.length > 0 && acc[0] != null && acc[0].startsWith("image");
+                if (img && p.isCaptureEnabled()) {
+                    try {
+                        File dir = new File(getCacheDir(), "foto"); dir.mkdirs();
+                        camFile = new File(dir, "foto_" + System.currentTimeMillis() + ".jpg");
+                        Uri out = Uri.parse("content://" + getPackageName() + ".foto/" + camFile.getName());
+                        Intent c = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                        c.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, out);
+                        c.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        c.setClipData(android.content.ClipData.newRawUri("foto", out));
+                        startActivityForResult(c, REQ_CAM);
+                        return true;
+                    } catch (Exception e) { camFile = null; /* brak aparatu – otwórz galerię */ }
+                }
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("*/*");
+                i.setType(img ? "image/*" : "*/*");
                 try {
-                    startActivityForResult(Intent.createChooser(i, "Wybierz plik"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(i, img ? "Wybierz zdjęcie" : "Wybierz plik"), REQ_FILE);
                 } catch (Exception e) {
                     fileCb = null;
                     return false;
@@ -106,6 +123,13 @@ public class MainActivity extends Activity {
         if (req == REQ_CREATE) {
             if (res == RESULT_OK && data != null && data.getData() != null) writeTo(data.getData());
             else { pendName = null; pendText = null; }
+            return;
+        }
+        if (req == REQ_CAM && fileCb != null) {
+            Uri[] r = null;
+            if (res == RESULT_OK && camFile != null && camFile.exists() && camFile.length() > 0) r = new Uri[]{Uri.fromFile(camFile)};
+            fileCb.onReceiveValue(r);
+            fileCb = null;
             return;
         }
         if (req == REQ_FILE && fileCb != null) {
