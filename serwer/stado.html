@@ -583,7 +583,7 @@ function renderCow(id){
   if(r.acidRisk) h+='<div class="alert" style="margin-top:10px">⚠ Tłuszcz niższy niż białko (tł/bi '+r.acidRisk.toFixed(2)+') – drugi raz z rzędu – możliwa kwasica żwacza (za mało włókna w dawce).</div>';
   if(r.milkDrop) h+='<div class="alert">📉 Spadek mleka o '+r.milkDrop+'% (ostatnio '+r.lastMilk.kg+' kg, średnio '+r.milkAvg.toFixed(1)+' kg). Sprawdź krowę.</div>';
   if(r.hoofCare) h+='<div class="alert" style="margin-top:10px">🦶 <b>Racice – do opieki</b>: '+esc([r.hoofCare.diag||"kiepskie racice",r.hoofCare.leg].filter(Boolean).join(" – "))+' (werkowanie '+fd(r.hoofCare.date)+'). Kontrola: '+fd(r.hoofCheck)+' ('+rel(r.hoofCheck)+')<div style="margin-top:8px"><button class="btn" id="hoofOk" style="padding:8px 12px">✔ Racice wyleczone</button> <button class="btn sec" id="hoofMore" style="padding:8px 12px">Przedłuż o 7 dni</button></div></div>';
-  h+='<div class="kv"><div><span>Status</span>'+r.status+(r.dim!==undefined?" · "+r.dim+" dni laktacji":"")+'</div><div><span>Wiek</span>'+ageTxt(a.born)+(a.born?" ("+fd(a.born)+")":"")+'</div>'+
+  h+='<div class="kv"><div><span>Status</span>'+r.status+(r.dim!==undefined?" · "+r.dim+" dni laktacji":"")+'</div><div><span>Wiek</span>'+ageTxt(a.born)+(a.born?" ("+fd(a.born)+")":"")+(a.birthKg?" · masa przy urodzeniu "+a.birthKg+" kg":"")+'</div>'+
     '<div><span>Rasa</span>'+esc(a.breed||"–")+'</div><div><span>Beta-kazeina</span>'+A2L[a.a2||""]+'</div>'+
     (a.defects?'<div><span>Defekty genetyczne</span>'+esc(a.defects==="Brak defektów gen."?"brak":a.defects+" (nosiciel – nie kryj buhajem z tym samym defektem)")+'</div>':'')+
     (a.solStatus?'<div><span>Status w SOL</span>'+esc(a.solStatus)+'</div>':'')+
@@ -651,7 +651,7 @@ function testTxt(e){ var p=[];
   if(+e.urea) p.push('mocznik '+e.urea); if(+e.fat&&+e.prot) p.push('tł/bi '+(e.fat/e.prot).toFixed(2)); return p.join(' · '); }
 function evText(e){
   var s="<b>"+ET[e.type].n+"</b>";
-  if(e.type==="calving") s+='<small>'+(e.calfSex==="M"?"byczek":(e.calfSex==="X"?"cielę martwe / brak":(e.calfSex==="U"?"cielę (płeć nieznana)":"jałówka")))+(e.calfEar?" "+esc(e.calfEar):"")+(e.hard?" · poród trudny":"")+(e.src==="SOL"?" · z SOL":(e.irz?" · zgłoszone IRZ ✓":" · <span style=\"color:var(--warn)\">niezgłoszone do IRZ</span>"))+'</small>';
+  if(e.type==="calving") s+='<small>'+(e.calfSex==="M"?"byczek":(e.calfSex==="X"?"cielę martwe / brak":(e.calfSex==="U"?"cielę (płeć nieznana)":"jałówka")))+(e.calfEar?" "+esc(e.calfEar):"")+(e.calfKg?" · "+e.calfKg+" kg":"")+(e.calfKg2?" + "+e.calfKg2+" kg":"")+(e.hard?" · poród trudny":"")+(e.src==="SOL"?" · z SOL":(e.irz?" · zgłoszone IRZ ✓":" · <span style=\"color:var(--warn)\">niezgłoszone do IRZ</span>"))+'</small>';
   if(e.type==="insem") s+='<small>buhaj: '+esc(e.bull||"–")+(e.bullA2?" (A2A2)":"")+" · nasienie "+SEMEN[e.semen||"konw"].n+(e.who?" · "+esc(e.who):"")+'</small>';
   if(e.type==="preg") s+='<small>'+(e.result==="+"?"cielna":"niecielna")+(e.who?" · "+esc(e.who):"")+'</small>';
   if(e.type==="treat"||e.type==="vacc") s+='<small>'+esc([e.diag,e.drug,e.dose,e.route].filter(Boolean).join(" – "))+(parseFloat(e.milkDays)?" · karencja mleko "+e.milkDays+" dni":"")+(parseFloat(e.calvDays)?" · "+e.calvDays+" dni po wycieleniu":"")+(parseFloat(e.meatDays)?" · mięso "+e.meatDays+" dni":"")+(e.vet?" · "+esc(e.vet):"")+'</small>';
@@ -785,7 +785,9 @@ function openEventForm(list, type, ev){
     if(!ev && r.semen && r.semen!=="konw") h+='<div style="font-size:13px;color:var(--mut);margin-top:8px">Inseminacja: nasienie '+SEMEN[r.semen].n+(r.lastInsBull?', buhaj '+esc(r.lastInsBull):'')+'</div>';
     if(r.dryTube && !ev) h+='<div class="alert red" style="margin-top:10px">💊 Ta krowa dostała lek zasuszeniowy ('+esc(r.dryTube.drug||"")+'). Po zapisaniu wycielenia aplikacja pokaże karencję mleka: '+esc(r.dryTube.days)+' dni.</div>';
     h+='<label class="f">Płeć cielęcia</label>'+seg("eCSex",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe / brak"]],defSex)+
-      (!ev?'<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eTwin" style="width:auto;margin-right:8px"> Bliźnięta</label><div id="twinBox" style="display:none"><label class="f">Płeć drugiego cielęcia</label>'+seg("eCSex2",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe"]],"M")+'<div style="font-size:12px;color:var(--warn)">Jałówka z bliźniąt różnopłciowych to często frymartynka (bezpłodna) – warto zbadać.</div></div>':'')+
+      (!ev?'<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eTwin" style="width:auto;margin-right:8px"> Bliźnięta</label><div id="twinBox" style="display:none"><label class="f">Płeć drugiego cielęcia</label>'+seg("eCSex2",[["F","♀ jałówka"],["M","♂ byczek"],["X","martwe"]],"M")+'<label class="f">Masa drugiego cielęcia (kg) *</label><input type="number" id="eCalfKg2" inputmode="decimal" step="0.5" min="5" max="90" placeholder="np. 38"><div style="font-size:12px;color:var(--warn)">Jałówka z bliźniąt różnopłciowych to często frymartynka (bezpłodna) – warto zbadać.</div></div>':'')+
+      '<label class="f">Masa cielęcia (kg) *</label><input type="number" id="eCalfKg" inputmode="decimal" step="0.5" min="5" max="90" placeholder="np. 40" value="'+esc(e.calfKg||"")+'">'+
+      '<div style="font-size:12px;color:var(--mut);margin-top:4px">Wymagane. Cielę HF waży zwykle 35–45 kg. Jeśli nie ważyłeś – wpisz szacunek (np. z miarki na obwód klatki).</div>'+
       '<label class="f">Kolczyk cielęcia (można dopisać później)</label><input type="text" id="eCalfEar" value="'+esc(e.calfEar||"")+'" placeholder="PL…">'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eHard" style="width:auto;margin-right:8px"'+(e.hard?" checked":"")+'> Poród trudny / z pomocą</label>'+
       '<label class="f" style="display:flex;align-items:center"><input type="checkbox" id="eIrz" style="width:auto;margin-right:8px"'+(e.irz?" checked":"")+'> Zgłoszone do IRZplus</label>'+
@@ -843,6 +845,8 @@ function openEventForm(list, type, ev){
     var date=$("eDate").value||today();
     if(date>today() && type!=="note"){ if(!confirm("Data jest w przyszłości. Zapisać mimo to?")) return; }
     if(type==="milk" && !$("eKg").value){ toast("Wpisz ilość mleka"); return; }
+    if(type==="calving" && segVal("eCSex")!=="X"){ var kg=+$("eCalfKg").value; if(!(kg>=5 && kg<=90)){ toast("Wpisz masę cielęcia (5–90 kg)"); $("eCalfKg").focus(); return; } }
+    if(type==="calving" && $("eTwin") && $("eTwin").checked && segVal("eCSex2")!=="X"){ var kg2=+$("eCalfKg2").value; if(!(kg2>=5 && kg2<=90)){ toast("Wpisz masę drugiego cielęcia"); $("eCalfKg2").focus(); return; } }
     list.forEach(function(an, idx){
       var rec=ev||{id:uid(),aid:an.id,type:type};
       if(type==="hoof"){ rec.who=$("eWho").value.trim(); rec.problem = multi ? !!hoofBad[idx] : segVal("eHoof")==="bad";
@@ -851,7 +855,7 @@ function openEventForm(list, type, ev){
       if(type==="heat") rec.tod=segVal("eTod")||"am";
       if(type==="insem"){ rec.bull=$("eBull").value.trim(); rec.bullA2=$("eBullA2").checked; rec.who=$("eWho").value.trim(); rec.semen=segVal("eSem")||"konw"; }
       if(type==="preg"){ rec.result= multi ? (pregNeg[idx]?"-":"+") : segVal("eRes"); rec.who=$("eWho").value.trim(); }
-      if(type==="calving"){ rec.calfSex=segVal("eCSex"); rec.calfEar=$("eCalfEar").value.replace(/\s/g,"").toUpperCase(); rec.hard=$("eHard").checked; rec.irz=$("eIrz").checked; }
+      if(type==="calving"){ rec.calfSex=segVal("eCSex"); rec.calfEar=$("eCalfEar").value.replace(/\s/g,"").toUpperCase(); rec.hard=$("eHard").checked; rec.irz=$("eIrz").checked; rec.calfKg=$("eCalfKg").value?+$("eCalfKg").value:null; if($("eTwin")&&$("eTwin").checked) rec.calfKg2=$("eCalfKg2").value?+$("eCalfKg2").value:null; }
       if(type==="treat"||type==="vacc"){ rec.diag=$("eDiag").value.trim(); rec.drug=$("eDrug").value.trim(); rec.milkDays=$("eMilk").value; rec.meatDays=$("eMeat").value;
         rec.calvDays=$("eCalv").value; rec.dose=$("eDose").value.trim(); rec.route=$("eRoute").value; rec.batch=$("eBatch").value.trim(); rec.vet=$("eVet").value.trim(); }
       if(type==="milk") rec.kg=$("eKg").value;
@@ -861,9 +865,9 @@ function openEventForm(list, type, ev){
       if(type==="calving" && !ev && $("eAddCalf") && $("eAddCalf").checked && rec.calfSex!=="X"){
         var ins=info(an).ev.filter(function(x){return x.type==="insem" && x.date<rec.date;}).pop();
         var calf={id:uid(), nr:firstFree(true), nrTmp:true, ear:rec.calfEar, name:"", born:rec.date, sex:rec.calfSex, mother:an.ear||"", father:ins?ins.bull||"":"", breed:an.breed||"",
-          a2:"", notes:(an.a2==="A2A2"&&ins&&ins.bullA2)?"Matka i ojciec A2A2 – prawdopodobnie A2A2 (potwierdź badaniem)":""};
+          a2:"", birthKg:rec.calfKg||null, notes:(an.a2==="A2A2"&&ins&&ins.bullA2)?"Matka i ojciec A2A2 – prawdopodobnie A2A2 (potwierdź badaniem)":""};
         put("a",calf);
-        if($("eTwin") && $("eTwin").checked && segVal("eCSex2")!=="X"){ var c2={}; for(var kk in calf) c2[kk]=calf[kk]; c2.id=uid(); c2.ear=""; c2.sex=segVal("eCSex2"); c2.nr=firstFree(true); c2.notes="bliźnię"+(calf.sex!==c2.sex?" różnopłciowe – sprawdź frymartynizm":""); put("a",c2); rec.twins=true; put("e",rec); }
+        if($("eTwin") && $("eTwin").checked && segVal("eCSex2")!=="X"){ var c2={}; for(var kk in calf) c2[kk]=calf[kk]; c2.id=uid(); c2.ear=""; c2.sex=segVal("eCSex2"); c2.birthKg=rec.calfKg2||null; c2.nr=firstFree(true); c2.notes="bliźnię"+(calf.sex!==c2.sex?" różnopłciowe – sprawdź frymartynizm":""); put("a",c2); rec.twins=true; put("e",rec); }
       }
     });
     closeModal(); toast("Zapisano: "+ET[type].n+(multi?" · "+list.length+" szt.":"")); render(); scheduleAlerts();
